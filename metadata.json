@@ -1,0 +1,6 @@
+{
+  "name": "Alpha Premier Group - Daily Progress & Operations Hub",
+  "description": "Automated task tracking, daily progress report (DPR) generation, real estate listing & inquiry logging, and team productivity hub for Alpha Premier Group.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
