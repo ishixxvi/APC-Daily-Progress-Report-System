@@ -545,6 +545,9 @@ export function parseModuleBackupJson(rawJson: string): DprModuleBackup {
     exportedAt: typeof candidate.exportedAt === 'string' ? candidate.exportedAt : new Date().toISOString(),
     data: {
       tasks: data.tasks,
+      ...(isInternProfileArray(data.internDirectory)
+        ? { internDirectory: data.internDirectory }
+        : {}),
       internRoster: data.internRoster,
       archivedInterns: isStringArray(data.archivedInterns) ? data.archivedInterns : [],
       employeeNumbers: isStringRecord(data.employeeNumbers)

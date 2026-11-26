@@ -546,7 +546,7 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     }
 
     return rows;
-  }, [startDate, endDate, tasks, selectedIntern]);
+  }, [startDate, endDate, tasks, selectedIntern, selectedDisplayName, selectedEmployeeNo]);
 
   // Period display string
   const formattedPeriodRange = useMemo(() => {
