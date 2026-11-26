@@ -30,6 +30,8 @@ import { MONTH_NAMES } from '../data/defaultTasks';
 import {
   DEFAULT_INTERN_DIRECTORY,
   findInternProfile,
+  formatInternApgId,
+  parseInternApgId,
 } from '../data/internDirectory';
 import {
   convertBulletsToParagraph,
@@ -450,6 +452,12 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
       ).trim(),
     [selectedProfile, employeeNumbers, selectedDisplayName, selectedIntern]
   );
+
+  const selectedFormattedEmpNo = useMemo(() => {
+    if (!selectedEmployeeNo) return '';
+    const { year } = parseInternApgId(selectedProfile);
+    return formatInternApgId(year, selectedEmployeeNo);
+  }, [selectedProfile, selectedEmployeeNo]);
 
   // Set of YYYY-MM-DD dates where the selected intern has logged tasks (for calendar dots)
   const internTaskDateSet = useMemo(() => {
@@ -1359,13 +1367,13 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                   </span>
                 )}
               </div>
-              {selectedEmployeeNo && (
+              {selectedFormattedEmpNo && (
                 <div className="flex items-center gap-1.5 text-[11px] text-zinc-600">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
-                    ID No.:
+                    Emp. No.:
                   </span>
                   <span className="px-2 py-0.5 rounded bg-[#121316] text-[#F5DC86] font-mono font-bold">
-                    {selectedEmployeeNo}
+                    {selectedFormattedEmpNo}
                   </span>
                 </div>
               )}

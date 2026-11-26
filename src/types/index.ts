@@ -3,7 +3,7 @@ export type TaskStatus = 'In progress' | 'Blocked' | 'Completed';
 export type InternStatus = 'Active' | 'Completed';
 
 export interface InternProfile {
-  employee_no: string;   // Primary Unique Key (e.g., "104", "LEGACY-01")
+  employee_no: string;   // Primary Unique Key (e.g., "104", "89")
   full_name: string;     // Formal full name for document headers (e.g., "Kizziah Ishi De Guerto")
   display_name: string;  // Short name / nickname for tables & pickers (e.g., "ISHI")
   role: string;          // Role / Position subtitle for Turnover header (e.g., "IT / Marketing Associate")

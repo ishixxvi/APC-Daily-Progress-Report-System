@@ -27,9 +27,12 @@ import {
   APBACKUP_ACTIVE_INTERNS,
   DEFAULT_INTERN_DIRECTORY,
   findInternProfile,
+  formatInternApgId,
   formatTitleCaseName,
+  getFirstName,
   getNextLegacyPlaceholderId,
   getNextNumericEmployeeNo,
+  parseInternApgId,
 } from './data/internDirectory';
 import { TaskTable, PersonTaskGroup } from './components/TaskTable';
 import { WeeklySchoolReportModal } from './components/WeeklySchoolReport';
@@ -181,8 +184,46 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     saveInternDirectory(internDirectory);
   }, [internDirectory]);
 
-  // Ensure any person appearing in `tasks` who is missing from `internDirectory` gets a clean LEGACY-XX placeholder profile
+  // Ensure any person appearing in `tasks` who is missing from `internDirectory` gets an available ID from 89 downwards,
+  // and restore original display_name if any task had an employeeNo linked
   useEffect(() => {
+    const profileByEmpNo = new Map<string, InternProfile>();
+    internDirectory.forEach((p) => {
+      const empKey = p.employee_no.trim().toUpperCase();
+      if (empKey) profileByEmpNo.set(empKey, p);
+    });
+
+    const needsTaskRevert = tasks.some((t) => {
+      if (!t.employeeNo) return false;
+      const empUpper = t.employeeNo.trim().toUpperCase();
+      if (empUpper.startsWith('LEGACY-')) return true;
+      const matched = profileByEmpNo.get(empUpper);
+      return Boolean(
+        matched && t.assignedPerson.trim().toUpperCase() !== matched.display_name.trim().toUpperCase()
+      );
+    });
+
+    if (needsTaskRevert) {
+      setTasks((prev) =>
+        prev.map((t) => {
+          if (!t.employeeNo) return t;
+          const empUpper = t.employeeNo.trim().toUpperCase();
+          if (empUpper.startsWith('LEGACY-')) {
+            const matched = findInternProfile(internDirectory, t.assignedPerson);
+            return { ...t, employeeNo: matched?.employee_no };
+          }
+          const matched = profileByEmpNo.get(empUpper);
+          if (
+            matched &&
+            t.assignedPerson.trim().toUpperCase() !== matched.display_name.trim().toUpperCase()
+          ) {
+            return { ...t, assignedPerson: matched.display_name.trim().toUpperCase() };
+          }
+          return t;
+        })
+      );
+    }
+
     const knownDisplay = new Set(internDirectory.map((p) => p.display_name.trim().toUpperCase()));
     const knownEmpNo = new Set(internDirectory.map((p) => p.employee_no.trim().toUpperCase()));
     const missingNames: string[] = [];
@@ -213,8 +254,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
       const existingDisplay = new Set(next.map((p) => p.display_name.trim().toUpperCase()));
       for (const rawName of missingNames.sort((a, b) => a.localeCompare(b))) {
         if (!existingDisplay.has(rawName)) {
+          const nextId = getNextLegacyPlaceholderId(next);
           next.push({
-            employee_no: getNextLegacyPlaceholderId(next),
+            employee_no: nextId,
+            user_id: formatInternApgId('2026', nextId),
             full_name: formatTitleCaseName(rawName),
             display_name: rawName,
             role: 'Intern',
@@ -269,6 +312,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
   const [newRosterInput, setNewRosterInput] = useState<string>('');
   const [newRosterFullName, setNewRosterFullName] = useState<string>('');
   const [newRosterRole, setNewRosterRole] = useState<string>('');
+  const [newRosterYear, setNewRosterYear] = useState<string>('2026');
   const [newRosterEmpNo, setNewRosterEmpNo] = useState<string>('');
   const [manageSearchQuery, setManageSearchQuery] = useState<string>('');
   const [manageStatusTab, setManageStatusTab] = useState<'Active' | 'Completed' | 'All'>('Active');
@@ -600,64 +644,100 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     }
   };
 
-  // Add new intern to active directory (never creates empty rows or alters past months)
+  // Add new intern to active directory (auto-extracts First Name from Full Name for newly added interns; preserves existing nicknames)
   const handleAddInternToRoster = (
-    displayNameInput: string,
+    fullNameInput: string,
     empNoInput?: string,
-    fullNameInput?: string,
-    roleInput?: string
+    roleInput?: string,
+    yearInput?: string
   ) => {
-    const cleanDisplay = displayNameInput.trim().toUpperCase();
+    const trimmedFullName = (fullNameInput || '').trim();
+    const cleanDisplay = getFirstName(trimmedFullName);
     if (!cleanDisplay) return;
 
+    const cleanYear = (yearInput || '2026').replace(/\D/g, '').slice(0, 4) || '2026';
+    const cleanEmpNo = (empNoInput || '')
+      .trim()
+      .replace(/^APG-\d{1,4}-/i, '')
+      .replace(/[^a-zA-Z0-9_-]/g, '');
+
     const existing = internDirectory.find(
-      (p) => p.display_name.trim().toUpperCase() === cleanDisplay
+      (p) =>
+        (cleanEmpNo && p.employee_no.trim().toUpperCase() === cleanEmpNo.toUpperCase()) ||
+        p.full_name.trim().toUpperCase() === trimmedFullName.toUpperCase() ||
+        p.display_name.trim().toUpperCase() === trimmedFullName.toUpperCase()
     );
     if (existing && existing.status === 'Active') {
-      setRosterFeedback(`${cleanDisplay} is already in the active intern directory.`);
+      setRosterFeedback(`${existing.full_name} (${existing.display_name}) is already in the active intern directory.`);
       setTimeout(() => setRosterFeedback(null), 3000);
       return;
     }
 
-    const cleanEmpNo = (empNoInput || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-
     if (existing && existing.status === 'Completed') {
+      const resolvedEmpNo = cleanEmpNo || existing.employee_no;
+      const existingYear = parseInternApgId(existing).year;
+      const resolvedYear = yearInput?.trim() ? cleanYear : existingYear;
+      const formattedUserId = formatInternApgId(resolvedYear, resolvedEmpNo);
+      const resolvedFullName = trimmedFullName || existing.full_name;
       setInternDirectory((prev) =>
         prev.map((p) =>
-          p.display_name.trim().toUpperCase() === cleanDisplay
+          p === existing
             ? {
                 ...p,
                 status: 'Active',
-                employee_no: cleanEmpNo || p.employee_no,
-                full_name: (fullNameInput || '').trim() || p.full_name,
+                employee_no: resolvedEmpNo,
+                user_id: formattedUserId,
+                full_name: resolvedFullName,
                 role: (roleInput || '').trim() || p.role,
               }
             : p
         )
       );
-      setRosterFeedback(`Restored ${cleanDisplay} to the active intern directory.`);
+      setRosterFeedback(`Restored ${resolvedFullName} (${formattedUserId}) to the active intern directory.`);
     } else {
       const assignedEmpNo = cleanEmpNo || getNextNumericEmployeeNo(internDirectory);
+      const formattedUserId = formatInternApgId(cleanYear, assignedEmpNo);
       const newProfile: InternProfile = {
         employee_no: assignedEmpNo,
+        user_id: formattedUserId,
         display_name: cleanDisplay,
-        full_name: (fullNameInput || '').trim() || formatTitleCaseName(cleanDisplay),
+        full_name: trimmedFullName || formatTitleCaseName(cleanDisplay),
         role: (roleInput || '').trim() || 'Intern Associate',
         status: 'Active',
         source: 'custom',
       };
       setInternDirectory((prev) => [...prev, newProfile]);
-      setRosterFeedback(`Added ${cleanDisplay} (#${assignedEmpNo}) to the active intern directory.`);
+      setRosterFeedback(
+        `Added ${newProfile.full_name} (${formattedUserId} · Display Name: ${cleanDisplay}) to the active intern directory.`
+      );
     }
 
     setNewRosterInput('');
     setNewRosterFullName('');
     setNewRosterRole('');
+    setNewRosterYear('2026');
     setNewRosterEmpNo('');
     setTimeout(() => setRosterFeedback(null), 3500);
   };
 
-  // Inline update any field on an InternProfile (Employee No., Display Name, Full Name, Role, or Status)
+  // Inline update the 4-digit year segment in `APG-<YEAR>-<EMP_NO>`
+  const handleUpdateInternApgYear = (targetIndex: number, rawYear: string) => {
+    const current = internDirectory[targetIndex];
+    if (!current) return;
+    const cleanYear = rawYear.replace(/\D/g, '').slice(0, 4);
+    setInternDirectory((prev) =>
+      prev.map((p, idx) =>
+        idx === targetIndex
+          ? {
+              ...p,
+              user_id: `APG-${cleanYear}-${p.employee_no}`,
+            }
+          : p
+      )
+    );
+  };
+
+  // Inline update any field on an InternProfile (preserves existing nicknames for the 55 existing interns; auto-updates display_name for custom newly-added interns)
   const handleUpdateInternProfileField = (
     targetIndex: number,
     field: keyof InternProfile,
@@ -666,42 +746,68 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     const current = internDirectory[targetIndex];
     if (!current) return;
 
-    if (field === 'display_name') {
-      const oldDisplay = current.display_name.trim().toUpperCase();
-      const nextDisplay = rawValue.toUpperCase();
-      setInternDirectory((prev) =>
-        prev.map((p, idx) => (idx === targetIndex ? { ...p, display_name: nextDisplay } : p))
-      );
-      if (nextDisplay.trim() && oldDisplay && nextDisplay.trim() !== oldDisplay) {
-        const cleanNext = nextDisplay.trim();
+    if (field === 'full_name') {
+      if (current.source === 'custom') {
+        const oldDisplay = current.display_name.trim().toUpperCase();
+        const derivedFirst = getFirstName(rawValue) || oldDisplay;
         const empNoUpper = current.employee_no.trim().toUpperCase();
-        setTasks((prevTasks) =>
-          prevTasks.map((t) => {
-            const matchByEmp =
-              Boolean(empNoUpper) &&
-              Boolean(t.employeeNo) &&
-              t.employeeNo!.trim().toUpperCase() === empNoUpper;
-            const matchByName = t.assignedPerson.trim().toUpperCase() === oldDisplay;
-            if (matchByEmp || matchByName) {
-              return {
-                ...t,
-                assignedPerson: cleanNext,
-                employeeNo: current.employee_no,
-              };
-            }
-            return t;
-          })
+
+        setInternDirectory((prev) =>
+          prev.map((p, idx) =>
+            idx === targetIndex
+              ? {
+                  ...p,
+                  full_name: rawValue,
+                  display_name: derivedFirst,
+                }
+              : p
+          )
+        );
+
+        if (derivedFirst && oldDisplay && derivedFirst !== oldDisplay) {
+          setTasks((prevTasks) =>
+            prevTasks.map((t) => {
+              const matchByEmp =
+                Boolean(empNoUpper) &&
+                Boolean(t.employeeNo) &&
+                t.employeeNo!.trim().toUpperCase() === empNoUpper;
+              const matchByName = t.assignedPerson.trim().toUpperCase() === oldDisplay;
+              if (matchByEmp || matchByName) {
+                return {
+                  ...t,
+                  assignedPerson: derivedFirst,
+                  employeeNo: current.employee_no,
+                };
+              }
+              return t;
+            })
+          );
+        }
+      } else {
+        setInternDirectory((prev) =>
+          prev.map((p, idx) => (idx === targetIndex ? { ...p, full_name: rawValue } : p))
         );
       }
       return;
     }
 
     if (field === 'employee_no') {
-      const cleanVal = rawValue.replace(/[^a-zA-Z0-9_-]/g, '');
+      const cleanVal = rawValue
+        .replace(/^APG-\d{1,4}-/i, '')
+        .replace(/[^a-zA-Z0-9_-]/g, '');
       const oldEmpNo = current.employee_no.trim().toUpperCase();
       const dispUpper = current.display_name.trim().toUpperCase();
+      const { year } = parseInternApgId(current);
       setInternDirectory((prev) =>
-        prev.map((p, idx) => (idx === targetIndex ? { ...p, employee_no: cleanVal } : p))
+        prev.map((p, idx) =>
+          idx === targetIndex
+            ? {
+                ...p,
+                employee_no: cleanVal,
+                user_id: `APG-${year}-${cleanVal}`,
+              }
+            : p
+        )
       );
       if (cleanVal) {
         setTasks((prevTasks) =>
@@ -2156,7 +2262,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
             if (e.target === e.currentTarget) setIsManageRosterOpen(false);
           }}
         >
-          <div className="rounded-[18px] border border-[#D8C17E] bg-[#E7E9ED] p-[3px] shadow-2xl max-w-4xl w-full text-zinc-900">
+          <div className="rounded-[18px] border border-[#D8C17E] bg-[#E7E9ED] p-[3px] shadow-2xl max-w-5xl w-full text-zinc-900">
             <div className="bg-white rounded-[14px] overflow-hidden flex flex-col max-h-[90dvh] sm:max-h-[86vh]">
               <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#F7E297] to-[#8A640D] shrink-0" />
               <div className="px-4 sm:px-5 py-3 sm:py-3.5 bg-obsidian-luxury border-b-2 border-[#D4AF37] flex items-center justify-between shrink-0">
@@ -2181,7 +2287,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 {/* Simple, professional note */}
                 <div className="bg-[#FAF8F2] border border-[#E5DAB8] rounded-lg px-3 py-2 text-[11px] text-zinc-600 leading-relaxed flex flex-wrap items-center justify-between gap-2">
                   <span>
-                    Click any field below to update an intern&apos;s details. Interns marked as{' '}
+                    Click any field below to update an intern&apos;s details (including the year or number in{' '}
+                    <strong className="text-zinc-800 font-mono">APG-2026-EMP NO.</strong>). Interns marked as{' '}
                     <strong className="text-zinc-800">Completed</strong> are hidden from the daily attendance list while all their past logs and reports remain saved.
                   </span>
                   <button
@@ -2200,59 +2307,72 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   </div>
                 )}
 
-                {/* Add New Intern Form (Employee No., Display Name, Full Name, Role) */}
+                {/* Add New Intern Form (Compact APG-YYYY-EMP NO., Full Name, Wide Role/Position — First Name auto-extracted) */}
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
                     handleAddInternToRoster(
-                      newRosterInput,
-                      newRosterEmpNo,
                       newRosterFullName,
-                      newRosterRole
+                      newRosterEmpNo,
+                      newRosterRole,
+                      newRosterYear
                     );
                   }}
-                  className="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 bg-[#FAF8F2] border border-zinc-200/90 p-2 rounded-xl"
+                  className="grid grid-cols-1 sm:grid-cols-[132px_minmax(220px,1.2fr)_minmax(230px,1.3fr)_124px] items-center gap-2 bg-[#FAF8F2] border border-zinc-200/90 p-2 rounded-xl"
                 >
-                  <input
-                    type="text"
-                    value={newRosterEmpNo}
-                    onChange={(e) => setNewRosterEmpNo(e.target.value.replace(/[^a-zA-Z0-9_-]/g, ''))}
-                    placeholder={getNextNumericEmployeeNo(internDirectory)}
-                    aria-label="New intern employee number"
-                    title="Employee No. (auto-assigned if left blank)"
-                    className="sm:col-span-2 text-xs font-bold tabular-nums text-center px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-zinc-900 placeholder:text-zinc-400 focus:outline-hidden focus:border-[#C59B22]"
-                  />
-                  <input
-                    type="text"
-                    autoCapitalize="characters"
-                    value={newRosterInput}
-                    onChange={(e) => setNewRosterInput(e.target.value.toUpperCase())}
-                    placeholder="Nickname (e.g. ISHI)"
-                    aria-label="New intern display name"
-                    className="sm:col-span-2 text-xs uppercase font-bold px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-zinc-900 placeholder:normal-case placeholder:font-normal placeholder:text-zinc-400 focus:outline-hidden focus:border-[#C59B22]"
-                  />
+                  <div
+                    className="flex items-center justify-center px-1.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-[11px] font-mono font-bold tabular-nums text-zinc-900 focus-within:border-[#C59B22]"
+                    title="Emp. No. format: APG-YEAR-EMP NO. (edit Year or Emp. No.)"
+                  >
+                    <span className="text-zinc-400 select-none shrink-0">APG-</span>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={4}
+                      value={newRosterYear}
+                      onChange={(e) => setNewRosterYear(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                      placeholder="2026"
+                      aria-label="New intern year"
+                      title="Year (e.g. 2026)"
+                      className="w-[30px] bg-transparent text-center text-zinc-900 placeholder:text-zinc-400 focus:outline-hidden focus:underline"
+                    />
+                    <span className="text-zinc-400 select-none shrink-0">-</span>
+                    <input
+                      type="text"
+                      value={newRosterEmpNo}
+                      onChange={(e) =>
+                        setNewRosterEmpNo(
+                          e.target.value.replace(/^APG-\d{1,4}-/i, '').replace(/[^a-zA-Z0-9_-]/g, '')
+                        )
+                      }
+                      placeholder={getNextNumericEmployeeNo(internDirectory)}
+                      aria-label="New intern employee number"
+                      title="Emp. No. (auto-assigned if left blank)"
+                      className="w-[30px] bg-transparent text-center text-[#8A650C] placeholder:text-zinc-400 focus:outline-hidden focus:underline"
+                    />
+                  </div>
                   <input
                     type="text"
                     value={newRosterFullName}
                     onChange={(e) => setNewRosterFullName(e.target.value)}
-                    placeholder="Full Name"
+                    placeholder="Full Name (e.g. Kizziah Ishi C. De Guerto)"
                     aria-label="New intern full name"
-                    className="sm:col-span-4 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-zinc-900 placeholder:text-zinc-400 focus:outline-hidden focus:border-[#C59B22]"
+                    className="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-zinc-900 placeholder:text-zinc-400 focus:outline-hidden focus:border-[#C59B22]"
                   />
                   <input
                     type="text"
                     value={newRosterRole}
                     onChange={(e) => setNewRosterRole(e.target.value)}
-                    placeholder="Position / Role"
+                    placeholder="Role / Position (e.g. IT / Marketing Associate)"
                     aria-label="New intern role or position"
-                    className="sm:col-span-2 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-zinc-900 placeholder:text-zinc-400 focus:outline-hidden focus:border-[#C59B22]"
+                    className="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-zinc-900 placeholder:text-zinc-400 focus:outline-hidden focus:border-[#C59B22]"
                   />
                   <button
                     type="submit"
-                    disabled={!newRosterInput.trim()}
-                    className="sm:col-span-2 justify-center px-3 py-1.5 text-xs font-bold text-zinc-950 bg-gradient-to-r from-[#F7E192] via-[#D4AF37] to-[#C29720] hover:brightness-105 disabled:opacity-45 rounded-lg transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer shadow-[0_2px_10px_rgba(212,175,55,0.28)] ring-1 ring-[#B58B18]/45"
+                    disabled={!newRosterFullName.trim()}
+                    className="justify-center px-2.5 py-1.5 text-xs font-bold text-zinc-950 bg-gradient-to-r from-[#F7E192] via-[#D4AF37] to-[#C29720] hover:brightness-105 disabled:opacity-45 rounded-lg transition-all flex items-center gap-1 whitespace-nowrap cursor-pointer shadow-[0_2px_10px_rgba(212,175,55,0.28)] ring-1 ring-[#B58B18]/45"
                   >
-                    <Plus className="w-3.5 h-3.5 text-zinc-950 stroke-[2.25]" />
+                    <Plus className="w-3.5 h-3.5 text-zinc-950 stroke-[2.25] shrink-0" />
                     <span>Add Intern</span>
                   </button>
                 </form>
@@ -2300,7 +2420,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       type="text"
                       value={manageSearchQuery}
                       onChange={(e) => setManageSearchQuery(e.target.value)}
-                      placeholder="Search intern by ID, name, or role..."
+                      placeholder="Search by Emp. No. (e.g. APG-2026-104), full name, or role..."
                       className="w-full text-xs pl-8 pr-8 py-1.5 rounded-xl border border-zinc-200 bg-[#FAF9F5] focus:bg-white text-zinc-900 placeholder:text-zinc-400 focus:outline-hidden focus:border-[#C9A227]"
                     />
                     {manageSearchQuery && (
@@ -2316,13 +2436,12 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 </div>
               </div>
 
-              {/* Sticky Column Labels Header (Desktop) */}
-              <div className="hidden sm:grid sm:grid-cols-12 items-center gap-2 px-6 py-2 bg-[#FAF8F2] border-b border-[#E5DAB8] text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0">
-                <span className="col-span-2 text-center">ID No.</span>
-                <span className="col-span-2">Nickname</span>
-                <span className="col-span-4">Full Name</span>
-                <span className="col-span-2">Role / Position</span>
-                <span className="col-span-2 text-right pr-6">Status</span>
+              {/* Sticky Column Labels Header (Desktop) — 4 Clean Columns (Emp. No., Full Name, Role / Position, Status) */}
+              <div className="hidden sm:grid sm:grid-cols-[132px_minmax(220px,1.2fr)_minmax(230px,1.3fr)_124px] items-center gap-2 px-6 py-2 bg-[#FAF8F2] border-b border-[#E5DAB8] text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0">
+                <span className="text-center">Emp. No.</span>
+                <span>Full Name</span>
+                <span>Role / Position</span>
+                <span className="text-right pr-6">Status</span>
               </div>
 
               {/* ONE Single Scrollable Intern List Container (Zero Nested Scrollbars) */}
@@ -2336,8 +2455,13 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       }
                       if (!manageSearchQuery.trim()) return true;
                       const q = manageSearchQuery.toLowerCase();
+                      const { formattedId } = parseInternApgId(profile);
+                      const firstName = getFirstName(profile.full_name).toLowerCase();
                       return (
                         profile.employee_no.toLowerCase().includes(q) ||
+                        formattedId.toLowerCase().includes(q) ||
+                        (profile.user_id || '').toLowerCase().includes(q) ||
+                        firstName.includes(q) ||
                         profile.display_name.toLowerCase().includes(q) ||
                         profile.full_name.toLowerCase().includes(q) ||
                         profile.role.toLowerCase().includes(q)
@@ -2347,7 +2471,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       if (manageStatusTab === 'All' && a.profile.status !== b.profile.status) {
                         return a.profile.status === 'Active' ? -1 : 1;
                       }
-                      return a.profile.display_name.localeCompare(b.profile.display_name);
+                      return a.profile.full_name.localeCompare(b.profile.full_name);
                     });
 
                   if (filteredInterns.length === 0) {
@@ -2360,51 +2484,59 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
 
                   return filteredInterns.map(({ profile, idx }) => {
                     const isActive = profile.status === 'Active';
+                    const { year: idYear } = parseInternApgId(profile);
                     return (
                       <div
                         key={`intern-row-${idx}`}
-                        className={`grid grid-cols-1 sm:grid-cols-12 items-center gap-2 px-2.5 py-1.5 rounded-xl border text-xs transition-colors ${
+                        className={`grid grid-cols-1 sm:grid-cols-[132px_minmax(220px,1.2fr)_minmax(230px,1.3fr)_124px] items-center gap-2 px-2.5 py-1.5 rounded-xl border text-xs transition-colors ${
                           isActive
                             ? 'bg-white border-zinc-200/90 hover:border-[#D8C17E] text-zinc-900 shadow-2xs'
                             : 'bg-white/85 border-zinc-200/80 text-zinc-700'
                         }`}
                       >
-                        <input
-                          type="text"
-                          value={profile.employee_no}
-                          onChange={(e) =>
-                            handleUpdateInternProfileField(idx, 'employee_no', e.target.value)
-                          }
-                          aria-label={`Employee number for ${profile.display_name}`}
-                          title="Employee No. (Primary Unique Key)"
-                          placeholder="ID No."
-                          className={`sm:col-span-2 px-2 py-1 text-[11px] font-mono font-bold tabular-nums text-center rounded-lg border focus:bg-white focus:outline-hidden ${
+                        <div
+                          title={`Employee No.: APG-${idYear}-${profile.employee_no} (click Year or Emp. No. to edit)`}
+                          className={`flex items-center justify-center px-1.5 py-1 text-[11px] font-mono font-bold tabular-nums rounded-lg border transition-colors ${
                             isActive
-                              ? 'text-[#8A650C] bg-[#FFFBEA] border-[#DFC67A] focus:border-[#B5891C]'
-                              : 'text-zinc-600 bg-zinc-100 border-zinc-200 focus:text-zinc-950 focus:border-[#C59B22]'
+                              ? 'text-[#8A650C] bg-[#FFFBEA] border-[#DFC67A] focus-within:bg-white focus-within:border-[#B5891C]'
+                              : 'text-zinc-600 bg-zinc-100 border-zinc-200 focus-within:bg-white focus-within:text-zinc-950 focus-within:border-[#C59B22]'
                           }`}
-                        />
-                        <input
-                          type="text"
-                          value={profile.display_name}
-                          onChange={(e) =>
-                            handleUpdateInternProfileField(idx, 'display_name', e.target.value)
-                          }
-                          aria-label={`Display name for ${profile.full_name}`}
-                          title="Nickname / Display Name"
-                          placeholder="Nickname"
-                          className="sm:col-span-2 px-2.5 py-1 text-xs font-display font-bold uppercase text-zinc-950 bg-[#FAF9F6] border border-zinc-200/80 rounded-lg focus:bg-white focus:outline-hidden focus:border-[#B5891C]"
-                        />
+                        >
+                          <span className="text-zinc-400 select-none shrink-0">APG-</span>
+                          <input
+                            type="text"
+                            inputMode="numeric"
+                            maxLength={4}
+                            value={idYear}
+                            onChange={(e) => handleUpdateInternApgYear(idx, e.target.value)}
+                            aria-label={`ID year for ${profile.full_name}`}
+                            title="Year (e.g. 2026)"
+                            placeholder="2026"
+                            className="w-[30px] bg-transparent text-center focus:outline-hidden focus:underline"
+                          />
+                          <span className="text-zinc-400 select-none shrink-0">-</span>
+                          <input
+                            type="text"
+                            value={profile.employee_no}
+                            onChange={(e) =>
+                              handleUpdateInternProfileField(idx, 'employee_no', e.target.value)
+                            }
+                            aria-label={`Employee number for ${profile.full_name}`}
+                            title="Emp. No. (Primary Unique Key)"
+                            placeholder="No."
+                            className="w-[30px] bg-transparent text-center focus:outline-hidden focus:underline"
+                          />
+                        </div>
                         <input
                           type="text"
                           value={profile.full_name}
                           onChange={(e) =>
                             handleUpdateInternProfileField(idx, 'full_name', e.target.value)
                           }
-                          aria-label={`Full name for ${profile.display_name}`}
-                          title="Full Name (used in formal report headers)"
+                          aria-label={`Full name for ${profile.full_name}`}
+                          title={`Full Name (Display Name: ${profile.display_name})`}
                           placeholder="Full Name"
-                          className="sm:col-span-4 px-2.5 py-1 text-xs font-medium text-zinc-900 bg-white border border-zinc-200/80 rounded-lg focus:outline-hidden focus:border-[#B5891C]"
+                          className="px-2.5 py-1 text-xs font-medium text-zinc-900 bg-white border border-zinc-200/80 rounded-lg focus:outline-hidden focus:border-[#B5891C]"
                         />
                         <input
                           type="text"
@@ -2412,19 +2544,19 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           onChange={(e) =>
                             handleUpdateInternProfileField(idx, 'role', e.target.value)
                           }
-                          aria-label={`Role for ${profile.display_name}`}
-                          title="Role / Position"
+                          aria-label={`Role for ${profile.full_name}`}
+                          title={profile.role || 'Role / Position'}
                           placeholder="Role / Position"
-                          className="sm:col-span-2 px-2.5 py-1 text-[11px] font-medium text-zinc-700 bg-white border border-zinc-200/80 rounded-lg focus:text-zinc-950 focus:outline-hidden focus:border-[#B5891C]"
+                          className="px-2.5 py-1 text-xs font-medium text-zinc-800 bg-white border border-zinc-200/80 rounded-lg focus:text-zinc-950 focus:outline-hidden focus:border-[#B5891C]"
                         />
-                        <div className="sm:col-span-2 flex items-center justify-end gap-1.5">
+                        <div className="flex items-center justify-end gap-1">
                           <select
                             value={profile.status}
                             onChange={(e) =>
                               handleUpdateInternProfileField(idx, 'status', e.target.value)
                             }
-                            aria-label={`Status for ${profile.display_name}`}
-                            className={`flex-1 min-w-0 px-2 py-1 text-[11px] font-bold rounded-lg border cursor-pointer focus:outline-hidden ${
+                            aria-label={`Status for ${profile.full_name}`}
+                            className={`flex-1 min-w-0 px-1.5 py-1 text-[11px] font-bold rounded-lg border cursor-pointer focus:outline-hidden ${
                               isActive
                                 ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
                                 : 'border-zinc-300 bg-zinc-100 text-zinc-700'
@@ -2436,18 +2568,18 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           {isActive ? (
                             <button
                               type="button"
-                              onClick={() => handleArchiveIntern(profile.display_name)}
+                              onClick={() => handleArchiveIntern(profile.employee_no)}
                               className="text-zinc-400 hover:text-amber-700 hover:bg-amber-50 rounded-lg p-1 transition-colors cursor-pointer shrink-0"
-                              title={`Move ${profile.display_name} to Completed`}
+                              title={`Move ${profile.full_name} to Completed`}
                             >
                               <X className="w-3.5 h-3.5" />
                             </button>
                           ) : (
                             <button
                               type="button"
-                              onClick={() => handleRestoreIntern(profile.display_name)}
+                              onClick={() => handleRestoreIntern(profile.employee_no)}
                               className="text-[#9A7410] hover:text-zinc-950 hover:bg-[#FFFBEA] rounded-lg p-1 transition-colors cursor-pointer shrink-0"
-                              title={`Restore ${profile.display_name} to Active`}
+                              title={`Restore ${profile.full_name} to Active`}
                             >
                               <RotateCw className="w-3.5 h-3.5" />
                             </button>

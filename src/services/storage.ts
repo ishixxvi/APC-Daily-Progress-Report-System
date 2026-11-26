@@ -1,8 +1,11 @@
 import { InternProfile, InternStatus, InternTurnoverDocument, TaskRecord, TaskStatus } from '../types';
 import {
   DEFAULT_INTERN_DIRECTORY,
+  formatInternApgId,
   formatTitleCaseName,
+  getFirstName,
   getNextLegacyPlaceholderId,
+  parseInternApgId,
 } from '../data/internDirectory';
 
 /**
@@ -285,6 +288,7 @@ export function loadInternDirectory(historicalDisplayNames: string[] = []): Inte
 
   let directory: InternProfile[];
   let upgradedMiddleInitials = false;
+  let upgradedLegacyIds = false;
 
   if (!needsApbackupMigration && isInternProfileArray(stored) && stored.length > 0) {
     directory = stored.map((p) => {
@@ -344,8 +348,55 @@ export function loadInternDirectory(historicalDisplayNames: string[] = []): Inte
     markMigrationFlag('syncedApbackup20261125');
   }
 
+  // Map of canonical employee_no -> original nickname for the 55 built-in interns
+  const canonicalDisplayByEmpNo = new Map<string, string>(
+    DEFAULT_INTERN_DIRECTORY.map((p) => [
+      p.employee_no.trim().toUpperCase(),
+      p.display_name.trim().toUpperCase(),
+    ])
+  );
+
+  // Upgrade any remaining `LEGACY-XX` placeholder IDs to numbers from 89 downwards (89, 88, 87...) if not yet owned,
+  // preserve original nicknames for all 55 existing interns, and ensure canonical `APG-<YEAR>-<EMP_NO>` user_id
+  for (let i = 0; i < directory.length; i++) {
+    const empUpper = directory[i].employee_no.trim().toUpperCase();
+    if (!empUpper || empUpper.startsWith('LEGACY-')) {
+      const nextNo = getNextLegacyPlaceholderId(directory);
+      const { year } = parseInternApgId(directory[i]);
+      directory[i] = {
+        ...directory[i],
+        employee_no: nextNo,
+        user_id: formatInternApgId(year, nextNo),
+      };
+      upgradedLegacyIds = true;
+    } else {
+      const { year, empNo, formattedId } = parseInternApgId(directory[i]);
+      const canonicalDisplay =
+        directory[i].source !== 'custom'
+          ? canonicalDisplayByEmpNo.get(empNo.toUpperCase())
+          : undefined;
+      const targetDisplay =
+        canonicalDisplay ||
+        directory[i].display_name.trim().toUpperCase() ||
+        getFirstName(directory[i].full_name);
+      if (
+        directory[i].user_id !== formattedId ||
+        directory[i].employee_no !== empNo ||
+        directory[i].display_name !== targetDisplay
+      ) {
+        directory[i] = {
+          ...directory[i],
+          display_name: targetDisplay,
+          employee_no: empNo,
+          user_id: formatInternApgId(year, empNo),
+        };
+        upgradedLegacyIds = true;
+      }
+    }
+  }
+
   // Ensure any historical/older intern found in DPR tasks who is missing from the directory
-  // automatically receives a clean LEGACY-XX placeholder ID, default role 'Intern', and status 'Completed'
+  // automatically receives an available number from 89 downwards, default role 'Intern', and status 'Completed'
   const knownDisplaySet = new Set(directory.map((p) => p.display_name.trim().toUpperCase()));
   const unmappedHistorical = Array.from(
     new Set(
@@ -363,11 +414,16 @@ export function loadInternDirectory(historicalDisplayNames: string[] = []): Inte
     )
   ).sort((a, b) => a.localeCompare(b));
 
-  let changed = needsApbackupMigration || !isInternProfileArray(stored) || upgradedMiddleInitials;
+  let changed =
+    needsApbackupMigration ||
+    !isInternProfileArray(stored) ||
+    upgradedMiddleInitials ||
+    upgradedLegacyIds;
   for (const legacyName of unmappedHistorical) {
     const nextLegacyId = getNextLegacyPlaceholderId(directory);
     directory.push({
       employee_no: nextLegacyId,
+      user_id: formatInternApgId('2026', nextLegacyId),
       full_name: formatTitleCaseName(legacyName),
       display_name: legacyName,
       role: 'Intern',

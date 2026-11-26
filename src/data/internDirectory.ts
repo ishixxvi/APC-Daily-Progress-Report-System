@@ -311,7 +311,8 @@ export const APBACKUP_COMPLETED_INTERNS: InternProfile[] = [
 
 export const LEGACY_DPR_INTERNS: InternProfile[] = [
   {
-    employee_no: 'LEGACY-01',
+    employee_no: '89',
+    user_id: 'APG-2026-89',
     full_name: 'Alecks',
     display_name: 'ALECKS',
     role: 'Intern',
@@ -319,7 +320,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-02',
+    employee_no: '88',
+    user_id: 'APG-2026-88',
     full_name: 'Bea',
     display_name: 'BEA',
     role: 'Intern',
@@ -327,7 +329,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-03',
+    employee_no: '87',
+    user_id: 'APG-2026-87',
     full_name: 'Carl',
     display_name: 'CARL',
     role: 'Intern',
@@ -335,7 +338,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-04',
+    employee_no: '86',
+    user_id: 'APG-2026-86',
     full_name: 'Cristina',
     display_name: 'CRISTINA',
     role: 'Intern',
@@ -343,7 +347,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-05',
+    employee_no: '85',
+    user_id: 'APG-2026-85',
     full_name: 'Elle',
     display_name: 'ELLE',
     role: 'Intern',
@@ -351,7 +356,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-06',
+    employee_no: '84',
+    user_id: 'APG-2026-84',
     full_name: 'Emjhay',
     display_name: 'EMJHAY',
     role: 'Intern',
@@ -359,7 +365,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-07',
+    employee_no: '83',
+    user_id: 'APG-2026-83',
     full_name: 'Janelle',
     display_name: 'JANELLE',
     role: 'Intern',
@@ -367,7 +374,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-08',
+    employee_no: '82',
+    user_id: 'APG-2026-82',
     full_name: 'Jaymee',
     display_name: 'JAYMEE',
     role: 'Intern',
@@ -375,7 +383,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-09',
+    employee_no: '81',
+    user_id: 'APG-2026-81',
     full_name: 'Jessa',
     display_name: 'JESSA',
     role: 'Intern',
@@ -383,7 +392,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-10',
+    employee_no: '80',
+    user_id: 'APG-2026-80',
     full_name: 'Joshua',
     display_name: 'JOSHUA',
     role: 'Intern',
@@ -391,7 +401,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-11',
+    employee_no: '79',
+    user_id: 'APG-2026-79',
     full_name: 'Ken',
     display_name: 'KEN',
     role: 'Intern',
@@ -399,7 +410,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-12',
+    employee_no: '78',
+    user_id: 'APG-2026-78',
     full_name: 'Kristel',
     display_name: 'KRISTEL',
     role: 'Intern',
@@ -407,7 +419,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-13',
+    employee_no: '77',
+    user_id: 'APG-2026-77',
     full_name: 'Michelle',
     display_name: 'MICHELLE',
     role: 'Intern',
@@ -415,7 +428,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-14',
+    employee_no: '76',
+    user_id: 'APG-2026-76',
     full_name: 'Princess',
     display_name: 'PRINCESS',
     role: 'Intern',
@@ -423,7 +437,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-15',
+    employee_no: '75',
+    user_id: 'APG-2026-75',
     full_name: 'Raiah',
     display_name: 'RAIAH',
     role: 'Intern',
@@ -431,7 +446,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-16',
+    employee_no: '74',
+    user_id: 'APG-2026-74',
     full_name: 'Ralph',
     display_name: 'RALPH',
     role: 'Intern',
@@ -439,7 +455,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-17',
+    employee_no: '73',
+    user_id: 'APG-2026-73',
     full_name: 'Randell',
     display_name: 'RANDELL',
     role: 'Intern',
@@ -447,7 +464,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-18',
+    employee_no: '72',
+    user_id: 'APG-2026-72',
     full_name: 'Rex',
     display_name: 'REX',
     role: 'Intern',
@@ -455,7 +473,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-19',
+    employee_no: '71',
+    user_id: 'APG-2026-71',
     full_name: 'Rona',
     display_name: 'RONA',
     role: 'Intern',
@@ -463,7 +482,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-20',
+    employee_no: '70',
+    user_id: 'APG-2026-70',
     full_name: 'Sierra',
     display_name: 'SIERRA',
     role: 'Intern',
@@ -471,7 +491,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-21',
+    employee_no: '69',
+    user_id: 'APG-2026-69',
     full_name: 'Son',
     display_name: 'SON',
     role: 'Intern',
@@ -479,7 +500,8 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
     source: 'legacy',
   },
   {
-    employee_no: 'LEGACY-22',
+    employee_no: '68',
+    user_id: 'APG-2026-68',
     full_name: 'Vince',
     display_name: 'VINCE',
     role: 'Intern',
@@ -494,6 +516,100 @@ export const DEFAULT_INTERN_DIRECTORY: InternProfile[] = [
   ...LEGACY_DPR_INTERNS,
 ];
 
+/**
+ * Extracts strictly the first word before the first space in a Full Name,
+ * trimmed and converted to uppercase (e.g., "Kizziah Ishi C. De Guerto" -> "KIZZIAH",
+ * "John Frederick Ruiz" -> "JOHN", "Ar-Jee Felizarte" -> "AR-JEE").
+ */
+export function getFirstName(fullName: string): string {
+  const trimmed = (fullName || '').trim();
+  if (!trimmed) return '';
+  return trimmed.split(/\s+/)[0].toUpperCase();
+}
+
+/**
+ * Historical nickname / short-name aliases from legacy DPR logs mapped to canonical `employee_no`
+ * so 100% of past tasks, Weekly School Reports, and Intern Turnover drafts remain linked when
+ * using the auto-extracted First Name.
+ */
+export const HISTORICAL_NAME_TO_EMP_NO: Record<string, string> = {
+  DEIGN: '102',
+  LORRAINE: '103',
+  ISHI: '104',
+  KIZZIAH: '104',
+  NARCISO: '105',
+  NARCI: '105',
+  MITCHI: '106',
+  MARGAUX: '107',
+  RAINEER: '108',
+  RAIN: '108',
+  ELAIZAH: '109',
+  BIANCA: '110',
+  ELLAINE: '111',
+  'MA.': '111',
+  FREDERIK: '112',
+  FREDERICK: '112',
+  FRED: '112',
+  JOHN: '112',
+  ARJEE: '113',
+  'AR-JEE': '113',
+  NOEME: '114',
+  ALLAENA: '115',
+  MARICON: '116',
+  LHOIZE: '117',
+  JENNIRILLE: '117',
+  SOPHIA: '118',
+  MELANIE: '119',
+  JHON: '120',
+  RAPHAEL: '121',
+  RAPH: '121',
+  JOHNMARE: '121',
+  CJ: '122',
+  CHRISTOPHER: '122',
+  LORD: '123',
+  PRINCE: '124',
+  KYLA: '125',
+  ROCEL: '126',
+  JOSEPH: '092',
+  KHRISTELLE: '094',
+  JANNELA: '095',
+  MARY: '097',
+  KURT: '098',
+  JEREMY: '099',
+  KYLLE: '100',
+  KHEMUEL: '101',
+  ALECKS: '89',
+  BEA: '88',
+  CARL: '87',
+  CRISTINA: '86',
+  ELLE: '85',
+  EMJHAY: '84',
+  JANELLE: '83',
+  JAYMEE: '82',
+  JESSA: '81',
+  JOSHUA: '80',
+  KEN: '79',
+  KRISTEL: '78',
+  MICHELLE: '77',
+  PRINCESS: '76',
+  RAIAH: '75',
+  RALPH: '74',
+  RANDELL: '73',
+  REX: '72',
+  RONA: '71',
+  SIERRA: '70',
+  SON: '69',
+  VINCE: '68',
+};
+
+export function getHistoricalAliasesForEmpNo(employeeNo: string): string[] {
+  const target = (employeeNo || '').trim().toUpperCase();
+  if (!target) return [];
+  return Object.entries(HISTORICAL_NAME_TO_EMP_NO)
+    .filter(([, emp]) => emp.toUpperCase() === target)
+    .map(([alias]) => alias);
+}
+
 export function formatTitleCaseName(raw: string): string {
   return raw
     .trim()
@@ -506,13 +622,40 @@ export function formatTitleCaseName(raw: string): string {
     .join(' ');
 }
 
+export function formatInternApgId(yearInput: string | number | undefined, empNoInput: string): string {
+  const cleanYear = String(yearInput ?? '2026').replace(/\D/g, '') || '2026';
+  const cleanEmp = (empNoInput || '').trim().replace(/^APG-\d{4}-/i, '');
+  return cleanEmp ? `APG-${cleanYear}-${cleanEmp}` : `APG-${cleanYear}-`;
+}
+
+export function parseInternApgId(
+  profile?: Pick<InternProfile, 'employee_no' | 'user_id'> | null
+): { year: string; empNo: string; formattedId: string } {
+  if (!profile) {
+    return { year: '2026', empNo: '', formattedId: '' };
+  }
+  const rawUserId = (profile.user_id || '').trim();
+  const userMatch = rawUserId.match(/^APG-(\d{1,4})-(.*)$/i);
+  const rawEmp = (profile.employee_no || '').trim();
+  const empMatch = rawEmp.match(/^APG-(\d{1,4})-(.*)$/i);
+
+  const year = userMatch ? userMatch[1] : empMatch ? empMatch[1] : '2026';
+  const empNo = empMatch ? empMatch[2] : rawEmp;
+  const formattedId = empNo ? `APG-${year}-${empNo}` : '';
+  return { year, empNo, formattedId };
+}
+
 export function findInternByEmployeeNo(
   directory: InternProfile[],
   employeeNo: string
 ): InternProfile | undefined {
   const target = (employeeNo || '').trim().toUpperCase();
   if (!target) return undefined;
-  return directory.find((p) => p.employee_no.trim().toUpperCase() === target);
+  return directory.find(
+    (p) =>
+      p.employee_no.trim().toUpperCase() === target ||
+      (p.user_id && p.user_id.trim().toUpperCase() === target)
+  );
 }
 
 export function findInternByDisplayName(
@@ -532,23 +675,36 @@ export function findInternProfile(
   if (!target) return undefined;
   return (
     directory.find((p) => p.employee_no.trim().toUpperCase() === target) ||
+    directory.find((p) => p.user_id && p.user_id.trim().toUpperCase() === target) ||
     directory.find((p) => p.display_name.trim().toUpperCase() === target) ||
     directory.find((p) => p.full_name.trim().toUpperCase() === target)
   );
 }
 
+/**
+ * Assigns the next available employee number starting from 89 downwards (89, 88, 87, ...),
+ * skipping any number already owned by someone in the directory.
+ */
 export function getNextLegacyPlaceholderId(directory: InternProfile[]): string {
-  let maxLegacy = 0;
+  const usedNumbers = new Set<number>();
   for (const p of directory) {
-    const m = p.employee_no.trim().toUpperCase().match(/^LEGACY-(\d+)$/);
-    if (m) {
-      const n = parseInt(m[1], 10);
-      if (!Number.isNaN(n) && n > maxLegacy) {
-        maxLegacy = n;
-      }
+    const raw = p.employee_no.trim().toUpperCase();
+    if (!raw || raw.startsWith('LEGACY-')) continue;
+    const digits = raw.replace(/\D/g, '');
+    if (!digits) continue;
+    const n = parseInt(digits, 10);
+    if (!Number.isNaN(n)) {
+      usedNumbers.add(n);
     }
   }
-  return `LEGACY-${String(maxLegacy + 1).padStart(2, '0')}`;
+  let candidate = 89;
+  while (candidate >= 1 && usedNumbers.has(candidate)) {
+    candidate--;
+  }
+  if (candidate >= 1) {
+    return String(candidate);
+  }
+  return getNextNumericEmployeeNo(directory);
 }
 
 export function getNextNumericEmployeeNo(directory: InternProfile[]): string {

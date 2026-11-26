@@ -12,9 +12,14 @@ export {
   APBACKUP_COMPLETED_INTERNS,
   LEGACY_DPR_INTERNS,
   DEFAULT_INTERN_DIRECTORY,
+  HISTORICAL_NAME_TO_EMP_NO,
+  getFirstName,
+  getHistoricalAliasesForEmpNo,
   findInternByEmployeeNo,
   findInternByDisplayName,
   findInternProfile,
+  formatInternApgId,
+  parseInternApgId,
 } from './data/internDirectory';
 export {
   storageService,
