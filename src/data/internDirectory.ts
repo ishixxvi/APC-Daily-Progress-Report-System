@@ -1,0 +1,566 @@
+import { InternProfile } from '../types';
+
+/**
+ * Local static Intern Directory extracted from `attendance-backup-20261125-064032.apbackup`
+ * combined with legacy/graduated DPR interns from March–August 2026.
+ *
+ * Strictly local — zero connection to any live Firebase or external database.
+ */
+export const APBACKUP_ACTIVE_INTERNS: InternProfile[] = [
+  {
+    employee_no: '102',
+    user_id: 'APG-2026-102',
+    full_name: 'Deign Grey O. Lazaro',
+    display_name: 'DEIGN',
+    role: 'IT / Admin',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '103',
+    user_id: 'APG-2026-103',
+    full_name: 'Lorraine Isabel B. Cabigon',
+    display_name: 'LORRAINE',
+    role: 'IT Admin',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '104',
+    user_id: 'APG-2026-104',
+    full_name: 'Kizziah Ishi C. De Guerto',
+    display_name: 'ISHI',
+    role: 'IT / Marketing Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '105',
+    user_id: 'APG-2026-105',
+    full_name: 'Narciso Jose B. Lontoc',
+    display_name: 'NARCISO',
+    role: 'IT / Marketing Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '107',
+    user_id: 'APG-2026-107',
+    full_name: 'Margaux Zyann J. Delaog',
+    display_name: 'MARGAUX',
+    role: 'IT / Marketing Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '108',
+    user_id: 'APG-2026-108',
+    full_name: 'Raineer C. Rosado',
+    display_name: 'RAINEER',
+    role: 'IT / Marketing Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '112',
+    user_id: 'APG-2026-112',
+    full_name: 'John Frederick Ruiz',
+    display_name: 'FREDERIK',
+    role: 'Marketing Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '113',
+    user_id: 'APG-2026-113',
+    full_name: 'Ar-Jee Felizarte',
+    display_name: 'ARJEE',
+    role: 'Marketing Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '114',
+    user_id: 'APG-2026-114',
+    full_name: 'Noeme P. Diola',
+    display_name: 'NOEME',
+    role: 'Accounting Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '115',
+    user_id: 'APG-2026-115',
+    full_name: 'Allaena Nicole E. Vizon',
+    display_name: 'ALLAENA',
+    role: 'Marketing Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '116',
+    user_id: 'APG-2026-116',
+    full_name: 'Maricon C. Danao',
+    display_name: 'MARICON',
+    role: 'Admin Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '117',
+    user_id: 'APG-2026-117',
+    full_name: 'Jennirille Lhoize S. Cordova',
+    display_name: 'LHOIZE',
+    role: 'HR Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '118',
+    user_id: 'APG-2026-118',
+    full_name: 'Sophia Marielle A. Urbano',
+    display_name: 'SOPHIA',
+    role: 'HR Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '119',
+    user_id: 'APG-2026-119',
+    full_name: 'Melanie F. Garcia',
+    display_name: 'MELANIE',
+    role: 'HR Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '120',
+    user_id: 'APG-2026-120',
+    full_name: 'Jhon Yhonon D. Regaspi',
+    display_name: 'JHON',
+    role: 'HR Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '121',
+    user_id: 'APG-2026-121',
+    full_name: 'Johnmare Raphael J. Rodriguez',
+    display_name: 'RAPHAEL',
+    role: 'IT Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '122',
+    user_id: 'APG-2026-122',
+    full_name: 'Christopher Joseph V. Aureo',
+    display_name: 'CJ',
+    role: 'IT Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '123',
+    user_id: 'APG-2026-123',
+    full_name: 'Lord L. Bartolome',
+    display_name: 'LORD',
+    role: 'IT Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '124',
+    user_id: 'APG-2026-124',
+    full_name: 'Prince Lorenz P. Luang',
+    display_name: 'PRINCE',
+    role: 'IT Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '125',
+    user_id: 'APG-2026-125',
+    full_name: 'Kyla Mae B. Sevilla',
+    display_name: 'KYLA',
+    role: 'HR Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '126',
+    user_id: 'APG-2026-126',
+    full_name: 'Rocel Ann N. Ramon',
+    display_name: 'ROCEL',
+    role: 'HR Associate',
+    status: 'Active',
+    source: 'apbackup',
+  },
+];
+
+export const APBACKUP_COMPLETED_INTERNS: InternProfile[] = [
+  {
+    employee_no: '092',
+    user_id: 'APG-2026-092',
+    full_name: 'Joseph Amandy',
+    display_name: 'JOSEPH',
+    role: 'IT Associate',
+    status: 'Completed',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '094',
+    user_id: 'APG-2026-094',
+    full_name: 'Rona Khristelle Angelique Pacada',
+    display_name: 'KHRISTELLE',
+    role: 'HR / Marketing Associate',
+    status: 'Completed',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '095',
+    user_id: 'APG-2026-095',
+    full_name: 'Jannela Pasacay',
+    display_name: 'JANNELA',
+    role: 'Marketing Associate',
+    status: 'Completed',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '097',
+    user_id: 'APG-2026-097',
+    full_name: 'Mary Antonette Yaguel',
+    display_name: 'MARY',
+    role: 'Marketing Associate',
+    status: 'Completed',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '098',
+    user_id: 'APG-2026-098',
+    full_name: 'Kurt Lawrenz De Leon',
+    display_name: 'KURT',
+    role: 'Marketing Associate',
+    status: 'Completed',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '099',
+    user_id: 'APG-2026-099',
+    full_name: 'Jeremy Bugarin',
+    display_name: 'JEREMY',
+    role: 'Marketing Associate',
+    status: 'Completed',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '100',
+    user_id: 'APG-2026-100',
+    full_name: 'Kylle Ricio',
+    display_name: 'KYLLE',
+    role: 'Marketing Associate',
+    status: 'Completed',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '101',
+    user_id: 'APG-2026-101',
+    full_name: 'Khemuel Rosh Timkang',
+    display_name: 'KHEMUEL',
+    role: 'IT Associate',
+    status: 'Completed',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '106',
+    user_id: 'APG-2026-106',
+    full_name: 'Mitchi Hashidate',
+    display_name: 'MITCHI',
+    role: 'Marketing Associate',
+    status: 'Completed',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '109',
+    user_id: 'APG-2026-109',
+    full_name: 'Elaizah Jane Altiche',
+    display_name: 'ELAIZAH',
+    role: 'Admin / Marketing Associate',
+    status: 'Completed',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '110',
+    user_id: 'APG-2026-110',
+    full_name: 'Bianca Marie Antoy',
+    display_name: 'BIANCA',
+    role: 'Admin / Marketing Associate',
+    status: 'Completed',
+    source: 'apbackup',
+  },
+  {
+    employee_no: '111',
+    user_id: 'APG-2026-111',
+    full_name: 'Ma. Ellaine Zapico',
+    display_name: 'ELLAINE',
+    role: 'Admin / Marketing Associate',
+    status: 'Completed',
+    source: 'apbackup',
+  },
+];
+
+export const LEGACY_DPR_INTERNS: InternProfile[] = [
+  {
+    employee_no: 'LEGACY-01',
+    full_name: 'Alecks',
+    display_name: 'ALECKS',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-02',
+    full_name: 'Bea',
+    display_name: 'BEA',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-03',
+    full_name: 'Carl',
+    display_name: 'CARL',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-04',
+    full_name: 'Cristina',
+    display_name: 'CRISTINA',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-05',
+    full_name: 'Elle',
+    display_name: 'ELLE',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-06',
+    full_name: 'Emjhay',
+    display_name: 'EMJHAY',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-07',
+    full_name: 'Janelle',
+    display_name: 'JANELLE',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-08',
+    full_name: 'Jaymee',
+    display_name: 'JAYMEE',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-09',
+    full_name: 'Jessa',
+    display_name: 'JESSA',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-10',
+    full_name: 'Joshua',
+    display_name: 'JOSHUA',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-11',
+    full_name: 'Ken',
+    display_name: 'KEN',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-12',
+    full_name: 'Kristel',
+    display_name: 'KRISTEL',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-13',
+    full_name: 'Michelle',
+    display_name: 'MICHELLE',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-14',
+    full_name: 'Princess',
+    display_name: 'PRINCESS',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-15',
+    full_name: 'Raiah',
+    display_name: 'RAIAH',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-16',
+    full_name: 'Ralph',
+    display_name: 'RALPH',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-17',
+    full_name: 'Randell',
+    display_name: 'RANDELL',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-18',
+    full_name: 'Rex',
+    display_name: 'REX',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-19',
+    full_name: 'Rona',
+    display_name: 'RONA',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-20',
+    full_name: 'Sierra',
+    display_name: 'SIERRA',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-21',
+    full_name: 'Son',
+    display_name: 'SON',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+  {
+    employee_no: 'LEGACY-22',
+    full_name: 'Vince',
+    display_name: 'VINCE',
+    role: 'Intern',
+    status: 'Completed',
+    source: 'legacy',
+  },
+];
+
+export const DEFAULT_INTERN_DIRECTORY: InternProfile[] = [
+  ...APBACKUP_ACTIVE_INTERNS,
+  ...APBACKUP_COMPLETED_INTERNS,
+  ...LEGACY_DPR_INTERNS,
+];
+
+export function formatTitleCaseName(raw: string): string {
+  return raw
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => {
+      if (word.length <= 2 && /^[A-Z]+$/.test(word)) return word;
+      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    })
+    .join(' ');
+}
+
+export function findInternByEmployeeNo(
+  directory: InternProfile[],
+  employeeNo: string
+): InternProfile | undefined {
+  const target = (employeeNo || '').trim().toUpperCase();
+  if (!target) return undefined;
+  return directory.find((p) => p.employee_no.trim().toUpperCase() === target);
+}
+
+export function findInternByDisplayName(
+  directory: InternProfile[],
+  displayName: string
+): InternProfile | undefined {
+  const target = (displayName || '').trim().toUpperCase();
+  if (!target) return undefined;
+  return directory.find((p) => p.display_name.trim().toUpperCase() === target);
+}
+
+export function findInternProfile(
+  directory: InternProfile[],
+  identifier: string
+): InternProfile | undefined {
+  const target = (identifier || '').trim().toUpperCase();
+  if (!target) return undefined;
+  return (
+    directory.find((p) => p.employee_no.trim().toUpperCase() === target) ||
+    directory.find((p) => p.display_name.trim().toUpperCase() === target) ||
+    directory.find((p) => p.full_name.trim().toUpperCase() === target)
+  );
+}
+
+export function getNextLegacyPlaceholderId(directory: InternProfile[]): string {
+  let maxLegacy = 0;
+  for (const p of directory) {
+    const m = p.employee_no.trim().toUpperCase().match(/^LEGACY-(\d+)$/);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if (!Number.isNaN(n) && n > maxLegacy) {
+        maxLegacy = n;
+      }
+    }
+  }
+  return `LEGACY-${String(maxLegacy + 1).padStart(2, '0')}`;
+}
+
+export function getNextNumericEmployeeNo(directory: InternProfile[]): string {
+  let maxNum = 126;
+  for (const p of directory) {
+    const raw = p.employee_no.trim().toUpperCase();
+    if (raw.startsWith('LEGACY-')) continue;
+    const digits = raw.replace(/\D/g, '');
+    const parsed = parseInt(digits, 10);
+    if (!Number.isNaN(parsed) && parsed > maxNum && parsed < 10000) {
+      maxNum = parsed;
+    }
+  }
+  return String(maxNum + 1);
+}

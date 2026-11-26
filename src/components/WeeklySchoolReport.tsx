@@ -1,0 +1,1628 @@
+import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
+import {
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  FileText,
+  GraduationCap,
+  RotateCcw,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import { jsPDF } from 'jspdf';
+import autoTable from 'jspdf-autotable';
+import {
+  AlignmentType,
+  BorderStyle,
+  Document,
+  Packer,
+  Paragraph,
+  ShadingType,
+  Table,
+  TableCell,
+  TableRow,
+  TextRun,
+  WidthType,
+} from 'docx';
+import { InternProfile, TaskRecord } from '../types';
+import { MONTH_NAMES } from '../data/defaultTasks';
+import {
+  DEFAULT_INTERN_DIRECTORY,
+  findInternProfile,
+} from '../data/internDirectory';
+import {
+  convertBulletsToParagraph,
+  formatTasksAsBullets,
+  generateWholeWeekSummary,
+} from '../utils/narrativeGenerator';
+import {
+  loadSchoolReportEdits,
+  saveSchoolReportEdits,
+} from '../services/storage';
+
+interface WeeklySchoolReportModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  tasks: TaskRecord[];
+  internRoster: string[];
+  archivedInterns?: string[];
+  employeeNumbers?: Record<string, string>;
+  internDirectory?: InternProfile[];
+  initialYear: number;
+  initialMonth: number;
+  initialDay: number | 'all';
+}
+
+interface SchoolReportDayRow {
+  dateKey: string; // YYYY-MM-DD
+  formattedDate: string; // e.g., June 29, 2026
+  dayName: string; // e.g., Monday
+  loggedTasks: TaskRecord[];
+  defaultBullets: string;
+}
+
+function toIsoDate(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function parseIsoDate(iso: string): Date {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1);
+}
+
+const WEEKDAY_SHORT_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const CALENDAR_HEADER_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+
+function formatPickerTriggerDate(iso: string): string {
+  if (!iso) return 'Select weekday';
+  const d = parseIsoDate(iso);
+  const shortMonth = MONTH_NAMES[d.getMonth()]?.slice(0, 3) || '';
+  const dowLabel = WEEKDAY_SHORT_LABELS[d.getDay()] || '';
+  return `${shortMonth} ${d.getDate()}, ${d.getFullYear()} (${dowLabel})`;
+}
+
+/**
+ * Compute Monday–Friday date range containing the given anchor date.
+ * If anchor lands on a weekend at the start of the month, advances to the first Monday.
+ */
+function getWorkweekRange(year: number, month: number, day: number): { start: string; end: string } {
+  const anchor = new Date(year, month - 1, day);
+  const dow = anchor.getDay(); // 0=Sun..6=Sat
+  let diffToMonday: number;
+  if (dow === 0) {
+    diffToMonday = day <= 2 ? 1 : -6;
+  } else if (dow === 6) {
+    diffToMonday = day === 1 ? 2 : -5;
+  } else {
+    diffToMonday = 1 - dow;
+  }
+  const monday = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() + diffToMonday);
+  const friday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 4);
+  return {
+    start: toIsoDate(monday),
+    end: toIsoDate(friday),
+  };
+}
+
+interface WeekdayDatePickerProps {
+  id: string;
+  label: string;
+  value: string;
+  minDate?: string;
+  rangeStart?: string;
+  rangeEnd?: string;
+  taskDateSet: Set<string>;
+  isOpen: boolean;
+  onToggle: () => void;
+  onClose: () => void;
+  onSelect: (isoDate: string) => void;
+  align?: 'left' | 'right';
+}
+
+const WeekdayDatePicker: React.FC<WeekdayDatePickerProps> = ({
+  id,
+  label,
+  value,
+  minDate,
+  rangeStart,
+  rangeEnd,
+  taskDateSet,
+  isOpen,
+  onToggle,
+  onClose,
+  onSelect,
+  align = 'left',
+}) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const initialDate = value ? parseIsoDate(value) : new Date();
+  const [viewYear, setViewYear] = useState<number>(initialDate.getFullYear());
+  const [viewMonth, setViewMonth] = useState<number>(initialDate.getMonth());
+
+  useEffect(() => {
+    if (isOpen && value) {
+      const parsed = parseIsoDate(value);
+      setViewYear(parsed.getFullYear());
+      setViewMonth(parsed.getMonth());
+    }
+  }, [isOpen, value]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        onClose();
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
+
+  const firstDayOfMonth = new Date(viewYear, viewMonth, 1).getDay();
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+  const handlePrevMonth = () => {
+    if (viewMonth === 0) {
+      setViewYear((y) => y - 1);
+      setViewMonth(11);
+    } else {
+      setViewMonth((m) => m - 1);
+    }
+  };
+
+  const handleNextMonth = () => {
+    if (viewMonth === 11) {
+      setViewYear((y) => y + 1);
+      setViewMonth(0);
+    } else {
+      setViewMonth((m) => m + 1);
+    }
+  };
+
+  return (
+    <div ref={containerRef} className="relative w-full sm:w-[162px] shrink-0 space-y-1 min-w-0">
+      <label
+        htmlFor={id}
+        className="block text-[10px] font-bold uppercase tracking-wider text-zinc-600 truncate"
+      >
+        {label}
+      </label>
+      <button
+        id={id}
+        type="button"
+        onClick={onToggle}
+        className={`w-full inline-flex items-center justify-between gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1.5 rounded-lg border bg-white text-xs font-semibold text-zinc-900 cursor-pointer transition-colors ${
+          isOpen
+            ? 'border-[#C9A227] ring-2 ring-[#C9A227]/20'
+            : 'border-zinc-300 hover:border-[#C9A227]'
+        }`}
+      >
+        <span className="truncate font-mono text-[11px]">{formatPickerTriggerDate(value)}</span>
+        <Calendar className="w-3.5 h-3.5 text-[#B5891C] shrink-0" />
+      </button>
+
+      {isOpen && (
+        <div
+          className={`absolute top-full mt-1.5 z-30 w-[260px] max-w-[calc(100vw-2.5rem)] rounded-xl bg-white border border-[#D8C17E] shadow-[0_12px_32px_rgba(18,19,22,0.18)] p-3 ${
+            align === 'right' ? 'right-0' : 'left-0'
+          }`}
+        >
+          {/* Month Navigation */}
+          <div className="flex items-center justify-between mb-2 pb-2 border-b border-[#EFE6CA]">
+            <button
+              type="button"
+              onClick={handlePrevMonth}
+              className="p-1 rounded-md hover:bg-[#FAF5E4] text-zinc-700 cursor-pointer transition-colors"
+              aria-label="Previous month"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <span className="font-display font-bold text-xs text-zinc-950">
+              {MONTH_NAMES[viewMonth]} {viewYear}
+            </span>
+            <button
+              type="button"
+              onClick={handleNextMonth}
+              className="p-1 rounded-md hover:bg-[#FAF5E4] text-zinc-700 cursor-pointer transition-colors"
+              aria-label="Next month"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Weekday Headers */}
+          <div className="grid grid-cols-7 gap-1 mb-1 text-center">
+            {CALENDAR_HEADER_LABELS.map((dayLbl, idx) => {
+              const isWknd = idx === 0 || idx === 6;
+              return (
+                <div
+                  key={dayLbl}
+                  className={`text-[10px] font-bold uppercase py-0.5 ${
+                    isWknd ? 'text-zinc-300' : 'text-zinc-500'
+                  }`}
+                >
+                  {dayLbl}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Calendar Day Cells (Sat & Sun strictly disabled) */}
+          <div className="grid grid-cols-7 gap-1">
+            {Array.from({ length: firstDayOfMonth }).map((_, idx) => (
+              <div key={`empty-${idx}`} className="h-7" />
+            ))}
+            {Array.from({ length: daysInMonth }, (_, i) => i + 1).map((dayNum) => {
+              const dateObj = new Date(viewYear, viewMonth, dayNum);
+              const dow = dateObj.getDay();
+              const isWeekend = dow === 0 || dow === 6;
+              const iso = toIsoDate(dateObj);
+              const isBeforeMin = Boolean(minDate && iso < minDate);
+              const isDisabled = isWeekend || isBeforeMin;
+              const isSelected = iso === value;
+              const isInRange = Boolean(
+                !isWeekend && rangeStart && rangeEnd && iso >= rangeStart && iso <= rangeEnd
+              );
+              const hasTasks = !isWeekend && taskDateSet.has(iso);
+
+              return (
+                <button
+                  key={iso}
+                  type="button"
+                  disabled={isDisabled}
+                  onClick={() => {
+                    if (isDisabled) return;
+                    onSelect(iso);
+                    onClose();
+                  }}
+                  title={
+                    isWeekend
+                      ? 'Weekend — No office hours (not selectable)'
+                      : isBeforeMin
+                      ? 'Before Start Date'
+                      : `${MONTH_NAMES[viewMonth]} ${dayNum}, ${viewYear}`
+                  }
+                  className={`relative h-7 rounded-md text-[11px] font-mono flex flex-col items-center justify-center transition-all ${
+                    isWeekend
+                      ? 'text-zinc-300 bg-zinc-50/80 cursor-not-allowed line-through decoration-zinc-300'
+                      : isBeforeMin
+                      ? 'text-zinc-300 cursor-not-allowed'
+                      : isSelected
+                      ? 'bg-gradient-to-b from-[#E2C267] to-[#B5891C] text-zinc-950 font-bold shadow-xs cursor-pointer'
+                      : isInRange
+                      ? 'bg-[#FFF5D6] text-[#8A650C] font-semibold hover:bg-[#F7E7B4] cursor-pointer'
+                      : 'text-zinc-800 hover:bg-[#FAF5E4] hover:text-[#8A650C] cursor-pointer'
+                  }`}
+                >
+                  <span>{dayNum}</span>
+                  {hasTasks && (
+                    <span
+                      className={`w-1 h-1 rounded-full -mt-0.5 ${
+                        isSelected ? 'bg-zinc-950' : 'bg-[#C9A227]'
+                      }`}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-2 pt-2 border-t border-[#EFE6CA] flex items-center justify-between text-[10px] text-zinc-500">
+            <span>Mon – Fri office days only</span>
+            <span className="text-zinc-400">Sat &amp; Sun disabled</span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+interface AutoResizeTextareaProps {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  className?: string;
+}
+
+const AutoResizeTextarea: React.FC<AutoResizeTextareaProps> = ({
+  value,
+  onChange,
+  placeholder,
+  className = '',
+}) => {
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const adjustHeight = useCallback(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${el.scrollHeight}px`;
+  }, []);
+
+  useLayoutEffect(() => {
+    adjustHeight();
+  }, [value, adjustHeight]);
+
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => {
+      adjustHeight();
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [adjustHeight]);
+
+  return (
+    <textarea
+      ref={textareaRef}
+      rows={1}
+      value={value}
+      onChange={(e) => {
+        onChange(e.target.value);
+        adjustHeight();
+      }}
+      placeholder={placeholder}
+      className={`overflow-hidden resize-none block ${className}`}
+    />
+  );
+};
+
+export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = ({
+  isOpen,
+  onClose,
+  tasks,
+  internRoster,
+  archivedInterns = [],
+  employeeNumbers = {},
+  internDirectory = DEFAULT_INTERN_DIRECTORY,
+  initialYear,
+  initialMonth,
+  initialDay,
+}) => {
+  // Split into Active Interns and Completed / Inactive Interns (includes archived + any intern with logged historical data)
+  const { activeInterns, pastInterns, allInterns } = useMemo(() => {
+    const activeSet = new Set<string>();
+    internRoster.forEach((n) => {
+      const clean = n.trim().toUpperCase();
+      if (clean) activeSet.add(clean);
+    });
+
+    const pastSet = new Set<string>();
+    archivedInterns.forEach((n) => {
+      const clean = n.trim().toUpperCase();
+      if (clean && clean !== 'GROUP TASK' && !activeSet.has(clean)) pastSet.add(clean);
+    });
+    tasks.forEach((t) => {
+      const clean = t.assignedPerson.trim().toUpperCase();
+      if (clean && clean !== 'GROUP TASK' && !activeSet.has(clean)) pastSet.add(clean);
+    });
+
+    const activeList = Array.from(activeSet).sort((a, b) => a.localeCompare(b));
+    const pastList = Array.from(pastSet).sort((a, b) => a.localeCompare(b));
+    return {
+      activeInterns: activeList,
+      pastInterns: pastList,
+      allInterns: [...activeList, ...pastList],
+    };
+  }, [internRoster, archivedInterns, tasks]);
+
+  const [selectedIntern, setSelectedIntern] = useState<string>('');
+  const [startDate, setStartDate] = useState<string>('');
+  const [endDate, setEndDate] = useState<string>('');
+  const [reportMode, setReportMode] = useState<'daily' | 'weekly'>('daily');
+  const [openPicker, setOpenPicker] = useState<'start' | 'end' | null>(null);
+  const [feedback, setFeedback] = useState<string | null>(null);
+  const [isExportingDocx, setIsExportingDocx] = useState<boolean>(false);
+
+  const selectedProfile = useMemo(
+    () => (selectedIntern ? findInternProfile(internDirectory, selectedIntern) : undefined),
+    [internDirectory, selectedIntern]
+  );
+
+  const selectedFullName = useMemo(
+    () => selectedProfile?.full_name?.trim() || selectedIntern || '—',
+    [selectedProfile, selectedIntern]
+  );
+
+  const selectedDisplayName = useMemo(
+    () => (selectedProfile?.display_name || selectedIntern || 'INTERN').trim().toUpperCase(),
+    [selectedProfile, selectedIntern]
+  );
+
+  const selectedEmployeeNo = useMemo(
+    () =>
+      (
+        selectedProfile?.employee_no ||
+        employeeNumbers[selectedDisplayName] ||
+        employeeNumbers[(selectedIntern || '').trim().toUpperCase()] ||
+        ''
+      ).trim(),
+    [selectedProfile, employeeNumbers, selectedDisplayName, selectedIntern]
+  );
+
+  // Set of YYYY-MM-DD dates where the selected intern has logged tasks (for calendar dots)
+  const internTaskDateSet = useMemo(() => {
+    const set = new Set<string>();
+    if (!selectedIntern) return set;
+    const upper = selectedDisplayName;
+    const empNoUpper = selectedEmployeeNo.toUpperCase();
+    tasks.forEach((t) => {
+      const matchesEmpNo =
+        Boolean(empNoUpper) &&
+        Boolean(t.employeeNo) &&
+        t.employeeNo!.trim().toUpperCase() === empNoUpper;
+      if (matchesEmpNo || t.assignedPerson.trim().toUpperCase() === upper) {
+        const y = t.year;
+        const m = String(t.month).padStart(2, '0');
+        const d = String(t.day).padStart(2, '0');
+        set.add(`${y}-${m}-${d}`);
+      }
+    });
+    return set;
+  }, [tasks, selectedIntern, selectedDisplayName, selectedEmployeeNo]);
+
+  // User-edited activities keyed by `${INTERN}::${YYYY-MM-DD}`
+  const [customActivities, setCustomActivities] = useState<Record<string, string>>(() =>
+    loadSchoolReportEdits()
+  );
+
+  useEffect(() => {
+    saveSchoolReportEdits(customActivities);
+  }, [customActivities]);
+
+  // Sync default intern and workweek range whenever the modal opens
+  useEffect(() => {
+    if (!isOpen) return;
+    const anchorDay = initialDay === 'all' ? 1 : initialDay;
+    const range = getWorkweekRange(initialYear, initialMonth, anchorDay);
+    setStartDate(range.start);
+    setEndDate(range.end);
+    setOpenPicker(null);
+    setFeedback(null);
+
+    if (!selectedIntern || !allInterns.includes(selectedIntern)) {
+      const matchOnAnchor = tasks.find(
+        (t) => t.year === initialYear && t.month === initialMonth && t.day === anchorDay
+      );
+      setSelectedIntern(
+        matchOnAnchor ? matchOnAnchor.assignedPerson.trim().toUpperCase() : allInterns[0] || ''
+      );
+    }
+  }, [isOpen, initialYear, initialMonth, initialDay, allInterns, tasks, selectedIntern]);
+
+  // Build rows for the selected intern within [startDate, endDate]
+  const reportRows = useMemo<SchoolReportDayRow[]>(() => {
+    if (!startDate || !endDate || !selectedIntern) return [];
+    const start = parseIsoDate(startDate);
+    const end = parseIsoDate(endDate);
+    if (start > end) return [];
+
+    const rows: SchoolReportDayRow[] = [];
+    const cursor = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    let safety = 0;
+
+    while (cursor <= end && safety < 31) {
+      safety++;
+      const y = cursor.getFullYear();
+      const m = cursor.getMonth() + 1;
+      const d = cursor.getDate();
+      const dow = cursor.getDay();
+      const isWeekend = dow === 0 || dow === 6;
+
+      const empNoUpper = selectedEmployeeNo.toUpperCase();
+      const dayTasks = tasks.filter((t) => {
+        if (t.year !== y || t.month !== m || t.day !== d) return false;
+        if (empNoUpper && t.employeeNo && t.employeeNo.trim().toUpperCase() === empNoUpper) {
+          return true;
+        }
+        return t.assignedPerson.trim().toUpperCase() === selectedDisplayName;
+      });
+
+      // Strictly Mon–Fri office days only (exclude Saturday and Sunday)
+      if (!isWeekend) {
+        const formattedDate = `${MONTH_NAMES[m - 1]} ${d}, ${y}`;
+        const dayName = cursor.toLocaleDateString('en-US', { weekday: 'long' });
+        rows.push({
+          dateKey: toIsoDate(cursor),
+          formattedDate,
+          dayName,
+          loggedTasks: dayTasks,
+          defaultBullets: formatTasksAsBullets(dayTasks),
+        });
+      }
+
+      cursor.setDate(cursor.getDate() + 1);
+    }
+
+    return rows;
+  }, [startDate, endDate, tasks, selectedIntern]);
+
+  // Period display string
+  const formattedPeriodRange = useMemo(() => {
+    if (!startDate || !endDate) return '';
+    const s = parseIsoDate(startDate);
+    const e = parseIsoDate(endDate);
+    const sLabel = `${MONTH_NAMES[s.getMonth()]} ${s.getDate()}, ${s.getFullYear()}`;
+    const eLabel = `${MONTH_NAMES[e.getMonth()]} ${e.getDate()}, ${e.getFullYear()}`;
+    return sLabel === eLabel ? sLabel : `${sLabel} – ${eLabel}`;
+  }, [startDate, endDate]);
+
+  // Combined tasks & metrics across the selected Mon–Fri date range for Whole Week Summary mode
+  const allWeekTasks = useMemo(
+    () => reportRows.flatMap((r) => r.loggedTasks),
+    [reportRows]
+  );
+
+  const weeklyTotals = useMemo(() => {
+    let listings = 0;
+    let inquiries = 0;
+    allWeekTasks.forEach((t) => {
+      listings += t.listingsCount || 0;
+      inquiries += t.inquiriesCount || 0;
+    });
+    return { listings, inquiries };
+  }, [allWeekTasks]);
+
+  const defaultWeeklySummary = useMemo(
+    () => generateWholeWeekSummary(allWeekTasks, formattedPeriodRange),
+    [allWeekTasks, formattedPeriodRange]
+  );
+
+  if (!isOpen) return null;
+
+  const getCellKey = (dateKey: string) => `${selectedIntern}::${dateKey}`;
+  const weeklySummaryKey = `${selectedIntern}::WEEK::${startDate}::${endDate}`;
+
+  const getActivityText = (row: SchoolReportDayRow): string => {
+    const key = getCellKey(row.dateKey);
+    if (Object.prototype.hasOwnProperty.call(customActivities, key)) {
+      return customActivities[key];
+    }
+    return row.defaultBullets;
+  };
+
+  const handleActivityChange = (dateKey: string, value: string) => {
+    const key = getCellKey(dateKey);
+    setCustomActivities((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const weeklySummaryText = Object.prototype.hasOwnProperty.call(
+    customActivities,
+    weeklySummaryKey
+  )
+    ? customActivities[weeklySummaryKey]
+    : defaultWeeklySummary;
+
+  const handleWeeklySummaryChange = (value: string) => {
+    setCustomActivities((prev) => ({ ...prev, [weeklySummaryKey]: value }));
+  };
+
+  const handleRegenerateWeeklySummary = () => {
+    setCustomActivities((prev) => {
+      const next = { ...prev };
+      delete next[weeklySummaryKey];
+      return next;
+    });
+    setFeedback('Regenerated Whole Week Summary from logged daily tasks.');
+    setTimeout(() => setFeedback(null), 3000);
+  };
+
+  const filledDaysCount = reportRows.filter((row) => getActivityText(row).trim().length > 0).length;
+
+  // Convert ALL visible rows to cohesive narrative paragraphs
+  const handleConvertAllToParagraph = () => {
+    let convertedCount = 0;
+    setCustomActivities((prev) => {
+      const next = { ...prev };
+      reportRows.forEach((row, idx) => {
+        const key = getCellKey(row.dateKey);
+        const current = Object.prototype.hasOwnProperty.call(prev, key)
+          ? prev[key]
+          : row.defaultBullets;
+        if (current.trim()) {
+          next[key] = convertBulletsToParagraph(current, idx);
+          convertedCount++;
+        }
+      });
+      return next;
+    });
+
+    if (convertedCount > 0) {
+      setFeedback(
+        `Converted ${convertedCount} day${convertedCount === 1 ? '' : 's'} into formal narrative paragraphs.`
+      );
+    } else {
+      setFeedback('No logged activities found in this date range to convert.');
+    }
+    setTimeout(() => setFeedback(null), 3500);
+  };
+
+  // Reset visible rows back to original daily report bullets
+  const handleResetToBullets = () => {
+    setCustomActivities((prev) => {
+      const next = { ...prev };
+      reportRows.forEach((row) => {
+        delete next[getCellKey(row.dateKey)];
+      });
+      return next;
+    });
+    setFeedback('Restored original bullet points from Daily Progress Report.');
+    setTimeout(() => setFeedback(null), 3000);
+  };
+
+  // Export clean formal PDF for university submission
+  const handleDownloadPdf = () => {
+    if (reportRows.length === 0) return;
+
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const marginX = 40;
+
+    // Gold top hairline
+    doc.setFillColor(201, 162, 39);
+    doc.rect(marginX, 34, pageWidth - marginX * 2, 3, 'F');
+
+    // Header
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(14);
+    doc.setTextColor(18, 19, 22);
+    doc.text('WEEKLY INTERNSHIP ACCOMPLISHMENT REPORT', pageWidth / 2, 58, { align: 'center' });
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.5);
+    doc.setTextColor(138, 101, 12);
+    doc.text('ALPHA PREMIER GROUP OF COMPANIES', pageWidth / 2, 74, { align: 'center' });
+
+    // Metadata block
+    doc.setDrawColor(216, 193, 126);
+    doc.setFillColor(255, 251, 234);
+    doc.roundedRect(marginX, 88, pageWidth - marginX * 2, 46, 4, 4, 'FD');
+
+    doc.setFontSize(9.5);
+    doc.setTextColor(60, 60, 68);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Intern Name:', marginX + 12, 106);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(18, 19, 22);
+    doc.text(selectedFullName, marginX + 82, 106);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(60, 60, 68);
+    doc.text('Period Covered:', marginX + 12, 124);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(18, 19, 22);
+    doc.text(formattedPeriodRange, marginX + 96, 124);
+
+    // Table: Daily Breakdown (3-col) OR Whole Week Summary (2-col single row)
+    if (reportMode === 'weekly') {
+      const summaryContent =
+        weeklySummaryText.trim() || 'No recorded activities for the selected period.';
+
+      autoTable(doc, {
+        startY: 148,
+        margin: { left: marginX, right: marginX },
+        head: [['WEEK PERIOD', 'WEEKLY ACCOMPLISHMENT SUMMARY']],
+        body: [[formattedPeriodRange, summaryContent]],
+        theme: 'grid',
+        headStyles: {
+          fillColor: [18, 19, 22],
+          textColor: [238, 208, 120],
+          fontStyle: 'bold',
+          fontSize: 9,
+          halign: 'left',
+          cellPadding: 8,
+        },
+        styles: {
+          font: 'helvetica',
+          fontSize: 9.5,
+          cellPadding: 9,
+          textColor: [24, 24, 27],
+          lineColor: [212, 212, 216],
+          lineWidth: 0.5,
+          valign: 'top',
+          overflow: 'linebreak',
+        },
+        columnStyles: {
+          0: { cellWidth: 140, fontStyle: 'bold' },
+          1: { cellWidth: pageWidth - marginX * 2 - 140 },
+        },
+      });
+    } else {
+      const bodyRows = reportRows.map((row) => [
+        row.formattedDate,
+        row.dayName,
+        getActivityText(row).trim() || 'No recorded activities.',
+      ]);
+
+      autoTable(doc, {
+        startY: 148,
+        margin: { left: marginX, right: marginX },
+        head: [['DATE', 'DAY', 'ACTIVITIES']],
+        body: bodyRows,
+        theme: 'grid',
+        headStyles: {
+          fillColor: [18, 19, 22],
+          textColor: [238, 208, 120],
+          fontStyle: 'bold',
+          fontSize: 9,
+          halign: 'left',
+          cellPadding: 7,
+        },
+        styles: {
+          font: 'helvetica',
+          fontSize: 9,
+          cellPadding: 7,
+          textColor: [24, 24, 27],
+          lineColor: [212, 212, 216],
+          lineWidth: 0.5,
+          valign: 'top',
+          overflow: 'linebreak',
+        },
+        columnStyles: {
+          0: { cellWidth: 96, fontStyle: 'bold' },
+          1: { cellWidth: 74 },
+          2: { cellWidth: pageWidth - marginX * 2 - 170 },
+        },
+      });
+    }
+
+    // Signature Block
+    const docWithTable = doc as unknown as { lastAutoTable?: { finalY: number } };
+    let sigY = (docWithTable.lastAutoTable?.finalY ?? 450) + 46;
+    const pageHeight = doc.internal.pageSize.getHeight();
+    if (sigY + 60 > pageHeight - 36) {
+      doc.addPage();
+      sigY = 72;
+    }
+
+    doc.setDrawColor(120, 120, 128);
+    doc.setLineWidth(0.7);
+    doc.line(marginX, sigY + 26, marginX + 185, sigY + 26);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(18, 19, 22);
+    doc.text(selectedFullName || 'Intern Signature', marginX, sigY + 40);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.5);
+    doc.setTextColor(100, 100, 108);
+    doc.text('Prepared by (Student Intern)', marginX, sigY + 52);
+
+    const rightSigX = pageWidth - marginX - 185;
+    doc.line(rightSigX, sigY + 26, pageWidth - marginX, sigY + 26);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(18, 19, 22);
+    doc.text('Immediate Supervisor', rightSigX, sigY + 40);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.5);
+    doc.setTextColor(100, 100, 108);
+    doc.text('Noted & Verified by · Alpha Premier Group', rightSigX, sigY + 52);
+
+    const safeName = selectedDisplayName.replace(/[^A-Z0-9\s_-]/gi, '').replace(/\s+/g, ' ');
+    const empNo = selectedEmployeeNo.replace(/[^A-Z0-9_-]/gi, '');
+    const idPrefix = empNo ? `${empNo}-${safeName}` : safeName;
+    const reportSuffix = reportMode === 'weekly' ? 'Weekly Summary' : 'Weekly Progress';
+    const filename = `${idPrefix}-${reportSuffix}.pdf`;
+    doc.save(filename);
+    setFeedback(`Downloaded ${filename}`);
+    setTimeout(() => setFeedback(null), 3500);
+  };
+
+  // Export clean native Microsoft Word (.docx) document for university submission
+  const handleDownloadDocx = async () => {
+    if (reportRows.length === 0 || isExportingDocx) return;
+    setIsExportingDocx(true);
+
+    try {
+      const tableBorder = {
+        style: BorderStyle.SINGLE,
+        size: 4,
+        color: 'D4D4D8',
+      };
+
+      const headerCols =
+        reportMode === 'weekly'
+          ? [
+              { label: 'WEEK PERIOD', width: 28 },
+              { label: 'WEEKLY ACCOMPLISHMENT SUMMARY', width: 72 },
+            ]
+          : [
+              { label: 'DATE', width: 20 },
+              { label: 'DAY', width: 15 },
+              { label: 'ACTIVITIES', width: 65 },
+            ];
+
+      const headerRow = new TableRow({
+        tableHeader: true,
+        children: headerCols.map(
+          (col) =>
+            new TableCell({
+              width: { size: col.width, type: WidthType.PERCENTAGE },
+              shading: { type: ShadingType.CLEAR, color: 'auto', fill: '121316' },
+              margins: { top: 120, bottom: 120, left: 150, right: 150 },
+              borders: {
+                top: tableBorder,
+                bottom: { style: BorderStyle.SINGLE, size: 12, color: 'C9A227' },
+                left: tableBorder,
+                right: tableBorder,
+              },
+              children: [
+                new Paragraph({
+                  children: [
+                    new TextRun({
+                      text: col.label,
+                      bold: true,
+                      color: 'EED078',
+                      font: 'Calibri',
+                      size: 20,
+                    }),
+                  ],
+                }),
+              ],
+            })
+        ),
+      });
+
+      const dataRows =
+        reportMode === 'weekly'
+          ? [
+              new TableRow({
+                children: [
+                  new TableCell({
+                    width: { size: 28, type: WidthType.PERCENTAGE },
+                    shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'FAFAF8' },
+                    margins: { top: 140, bottom: 140, left: 150, right: 150 },
+                    borders: {
+                      top: tableBorder,
+                      bottom: tableBorder,
+                      left: { style: BorderStyle.SINGLE, size: 18, color: 'C9A227' },
+                      right: tableBorder,
+                    },
+                    children: [
+                      new Paragraph({
+                        children: [
+                          new TextRun({
+                            text: formattedPeriodRange,
+                            bold: true,
+                            font: 'Calibri',
+                            size: 20,
+                            color: '18181B',
+                          }),
+                        ],
+                      }),
+                    ],
+                  }),
+                  new TableCell({
+                    width: { size: 72, type: WidthType.PERCENTAGE },
+                    margins: { top: 140, bottom: 140, left: 150, right: 150 },
+                    borders: {
+                      top: tableBorder,
+                      bottom: tableBorder,
+                      left: tableBorder,
+                      right: tableBorder,
+                    },
+                    children: (
+                      weeklySummaryText.trim() ||
+                      'No recorded activities for the selected period.'
+                    )
+                      .split('\n')
+                      .map(
+                        (line) =>
+                          new Paragraph({
+                            spacing: { after: 80 },
+                            children: [
+                              new TextRun({
+                                text: line,
+                                font: 'Calibri',
+                                size: 20,
+                                color: '18181B',
+                              }),
+                            ],
+                          })
+                      ),
+                  }),
+                ],
+              }),
+            ]
+          : reportRows.map((row) => {
+              const activityText = getActivityText(row).trim() || 'No recorded activities.';
+              const activityParagraphs = activityText.split('\n').map(
+                (line) =>
+                  new Paragraph({
+                    spacing: { after: 60 },
+                    children: [
+                      new TextRun({
+                        text: line,
+                        font: 'Calibri',
+                        size: 20,
+                        color: '18181B',
+                      }),
+                    ],
+                  })
+              );
+
+              return new TableRow({
+                children: [
+                  new TableCell({
+                    width: { size: 20, type: WidthType.PERCENTAGE },
+                    shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'FAFAF8' },
+                    margins: { top: 110, bottom: 110, left: 150, right: 150 },
+                    borders: {
+                      top: tableBorder,
+                      bottom: tableBorder,
+                      left: { style: BorderStyle.SINGLE, size: 18, color: 'C9A227' },
+                      right: tableBorder,
+                    },
+                    children: [
+                      new Paragraph({
+                        children: [
+                          new TextRun({
+                            text: row.formattedDate,
+                            bold: true,
+                            font: 'Calibri',
+                            size: 20,
+                            color: '18181B',
+                          }),
+                        ],
+                      }),
+                    ],
+                  }),
+                  new TableCell({
+                    width: { size: 15, type: WidthType.PERCENTAGE },
+                    margins: { top: 110, bottom: 110, left: 150, right: 150 },
+                    borders: {
+                      top: tableBorder,
+                      bottom: tableBorder,
+                      left: tableBorder,
+                      right: tableBorder,
+                    },
+                    children: [
+                      new Paragraph({
+                        children: [
+                          new TextRun({
+                            text: row.dayName,
+                            font: 'Calibri',
+                            size: 20,
+                            color: '27272A',
+                          }),
+                        ],
+                      }),
+                    ],
+                  }),
+                  new TableCell({
+                    width: { size: 65, type: WidthType.PERCENTAGE },
+                    margins: { top: 110, bottom: 110, left: 150, right: 150 },
+                    borders: {
+                      top: tableBorder,
+                      bottom: tableBorder,
+                      left: tableBorder,
+                      right: tableBorder,
+                    },
+                    children: activityParagraphs,
+                  }),
+                ],
+              });
+            });
+
+      const doc = new Document({
+        sections: [
+          {
+            properties: {
+              page: {
+                margin: { top: 900, right: 900, bottom: 900, left: 900 },
+              },
+            },
+            children: [
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { after: 60 },
+                children: [
+                  new TextRun({
+                    text: 'WEEKLY INTERNSHIP ACCOMPLISHMENT REPORT',
+                    bold: true,
+                    font: 'Calibri',
+                    size: 28,
+                    color: '121316',
+                  }),
+                ],
+              }),
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { after: 240 },
+                children: [
+                  new TextRun({
+                    text: 'ALPHA PREMIER GROUP OF COMPANIES',
+                    bold: true,
+                    font: 'Calibri',
+                    size: 20,
+                    color: '8A650C',
+                  }),
+                ],
+              }),
+              new Paragraph({
+                spacing: { after: 60 },
+                children: [
+                  new TextRun({ text: 'Intern Name: ', bold: true, font: 'Calibri', size: 21 }),
+                  new TextRun({ text: selectedFullName, font: 'Calibri', size: 21 }),
+                ],
+              }),
+              new Paragraph({
+                spacing: { after: 220 },
+                children: [
+                  new TextRun({ text: 'Period Covered: ', bold: true, font: 'Calibri', size: 21 }),
+                  new TextRun({ text: formattedPeriodRange, font: 'Calibri', size: 21 }),
+                ],
+              }),
+              new Table({
+                width: { size: 100, type: WidthType.PERCENTAGE },
+                rows: [headerRow, ...dataRows],
+              }),
+              new Paragraph({ spacing: { before: 480, after: 40 }, children: [] }),
+              new Table({
+                width: { size: 100, type: WidthType.PERCENTAGE },
+                borders: {
+                  top: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+                  bottom: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+                  left: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+                  right: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+                  insideHorizontal: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+                  insideVertical: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+                },
+                rows: [
+                  new TableRow({
+                    children: [
+                      new TableCell({
+                        width: { size: 50, type: WidthType.PERCENTAGE },
+                        children: [
+                          new Paragraph({
+                            spacing: { after: 40 },
+                            children: [
+                              new TextRun({
+                                text: '______________________________',
+                                font: 'Calibri',
+                                size: 20,
+                                color: '71717A',
+                              }),
+                            ],
+                          }),
+                          new Paragraph({
+                            children: [
+                              new TextRun({
+                                text: selectedFullName || 'Student Intern',
+                                bold: true,
+                                font: 'Calibri',
+                                size: 20,
+                              }),
+                            ],
+                          }),
+                          new Paragraph({
+                            children: [
+                              new TextRun({
+                                text: 'Prepared by (Student Intern)',
+                                font: 'Calibri',
+                                size: 18,
+                                color: '71717A',
+                              }),
+                            ],
+                          }),
+                        ],
+                      }),
+                      new TableCell({
+                        width: { size: 50, type: WidthType.PERCENTAGE },
+                        children: [
+                          new Paragraph({
+                            alignment: AlignmentType.RIGHT,
+                            spacing: { after: 40 },
+                            children: [
+                              new TextRun({
+                                text: '______________________________',
+                                font: 'Calibri',
+                                size: 20,
+                                color: '71717A',
+                              }),
+                            ],
+                          }),
+                          new Paragraph({
+                            alignment: AlignmentType.RIGHT,
+                            children: [
+                              new TextRun({
+                                text: 'Immediate Supervisor',
+                                bold: true,
+                                font: 'Calibri',
+                                size: 20,
+                              }),
+                            ],
+                          }),
+                          new Paragraph({
+                            alignment: AlignmentType.RIGHT,
+                            children: [
+                              new TextRun({
+                                text: 'Noted & Verified by · Alpha Premier Group',
+                                font: 'Calibri',
+                                size: 18,
+                                color: '71717A',
+                              }),
+                            ],
+                          }),
+                        ],
+                      }),
+                    ],
+                  }),
+                ],
+              }),
+            ],
+          },
+        ],
+      });
+
+      const blob = await Packer.toBlob(doc);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const safeName = selectedDisplayName.replace(/[^A-Z0-9\s_-]/gi, '').replace(/\s+/g, ' ');
+      const empNo = selectedEmployeeNo.replace(/[^A-Z0-9_-]/gi, '');
+      const idPrefix = empNo ? `${empNo}-${safeName}` : safeName;
+      const reportSuffix = reportMode === 'weekly' ? 'Weekly Summary' : 'Weekly Progress';
+      const filename = `${idPrefix}-${reportSuffix}.docx`;
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      setFeedback(`Downloaded ${filename}`);
+      setTimeout(() => setFeedback(null), 3500);
+    } finally {
+      setIsExportingDocx(false);
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-zinc-950/55 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="rounded-[18px] border border-[#D8C17E] bg-[#E7E9ED] p-[3px] shadow-2xl max-w-5xl w-full text-zinc-900">
+        <div className="bg-white rounded-[14px] overflow-hidden flex flex-col max-h-[94dvh] sm:max-h-[88vh]">
+          {/* Gold Top Hairline */}
+          <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#F7E297] to-[#8A640D] shrink-0" />
+
+          {/* Modal Header (Matching Download Progress Report Modal) */}
+          <div className="px-3.5 sm:px-5 py-3 sm:py-3.5 bg-obsidian-luxury border-b-2 border-[#D4AF37] flex items-center justify-between shrink-0">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#F7E192] to-[#C29720] text-zinc-950 flex items-center justify-center shrink-0">
+                <GraduationCap className="w-4 h-4 stroke-[2.25]" />
+              </div>
+              <span className="font-display font-bold text-xs tracking-wider text-[#F5DC86] uppercase truncate">
+                WEEKLY SCHOOL REPORT
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="text-zinc-400 hover:text-white cursor-pointer transition-colors shrink-0 ml-2"
+              title="Close"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Modal Body */}
+          <div className="p-3 sm:p-5 flex flex-col gap-2.5 sm:gap-3 text-xs overflow-hidden flex-1">
+            {/* Compact Responsive Controls Row */}
+            <div className="relative z-20 bg-[#FAF8F2] border border-[#E5DAB8] rounded-xl p-2.5 sm:p-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-end gap-2 sm:gap-2.5 shrink-0">
+              {/* Intern Name */}
+              <div className="w-full sm:flex-1 sm:min-w-[160px] space-y-1">
+                <label
+                  htmlFor="modal-school-intern"
+                  className="block text-[10px] font-bold uppercase tracking-wider text-zinc-600"
+                >
+                  Intern Name
+                </label>
+                <select
+                  id="modal-school-intern"
+                  value={selectedIntern}
+                  onChange={(e) => {
+                    setSelectedIntern(e.target.value);
+                    setFeedback(null);
+                  }}
+                  className="w-full px-3 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs font-bold uppercase text-zinc-950 cursor-pointer focus:outline-hidden focus:border-[#C9A227]"
+                >
+                  <optgroup label={`Active Interns (${activeInterns.length})`}>
+                    {activeInterns.map((name) => (
+                      <option key={name} value={name} className="bg-white text-zinc-950">
+                        {name}
+                      </option>
+                    ))}
+                  </optgroup>
+                  {pastInterns.length > 0 && (
+                    <optgroup label={`Completed / Archived Interns (${pastInterns.length})`}>
+                      {pastInterns.map((name) => (
+                        <option key={name} value={name} className="bg-white text-zinc-600">
+                          {name} (Completed)
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                </select>
+              </div>
+
+              {/* Start & End Date Pickers (Side-by-side on mobile, inline on sm+) */}
+              <div className="grid grid-cols-2 gap-2 sm:contents">
+                <WeekdayDatePicker
+                  id="modal-school-start"
+                  label="Start Date (Mon–Fri)"
+                  value={startDate}
+                  rangeStart={startDate}
+                  rangeEnd={endDate}
+                  taskDateSet={internTaskDateSet}
+                  isOpen={openPicker === 'start'}
+                  onToggle={() => setOpenPicker((prev) => (prev === 'start' ? null : 'start'))}
+                  onClose={() => setOpenPicker((prev) => (prev === 'start' ? null : prev))}
+                  onSelect={(val) => {
+                    setStartDate(val);
+                    if (val && endDate && val > endDate) {
+                      const parsed = parseIsoDate(val);
+                      const daysUntilFri = 5 - parsed.getDay();
+                      const friday = new Date(
+                        parsed.getFullYear(),
+                        parsed.getMonth(),
+                        parsed.getDate() + Math.max(0, daysUntilFri)
+                      );
+                      setEndDate(toIsoDate(friday));
+                    }
+                    setFeedback(null);
+                  }}
+                  align="left"
+                />
+
+                <WeekdayDatePicker
+                  id="modal-school-end"
+                  label="End Date (Mon–Fri)"
+                  value={endDate}
+                  minDate={startDate}
+                  rangeStart={startDate}
+                  rangeEnd={endDate}
+                  taskDateSet={internTaskDateSet}
+                  isOpen={openPicker === 'end'}
+                  onToggle={() => setOpenPicker((prev) => (prev === 'end' ? null : 'end'))}
+                  onClose={() => setOpenPicker((prev) => (prev === 'end' ? null : prev))}
+                  onSelect={(val) => {
+                    setEndDate(val);
+                    setFeedback(null);
+                  }}
+                  align="right"
+                />
+              </div>
+
+              {/* Convert Bullets to Paragraph + Reset (or Regenerate Summary in Weekly mode) */}
+              <div className="flex items-center gap-1.5 shrink-0 w-full sm:w-auto sm:ml-auto">
+                {reportMode === 'daily' ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={handleConvertAllToParagraph}
+                      disabled={filledDaysCount === 0}
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-gradient-to-b from-[#E2C267] via-[#CCA43B] to-[#B5891C] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all shadow-xs ring-1 ring-[#B5891C]/40 whitespace-nowrap cursor-pointer"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-zinc-950 shrink-0" />
+                      <span className="truncate">Convert Bullets to Paragraph</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleResetToBullets}
+                      className="p-1.5 rounded-lg bg-white hover:bg-zinc-100 text-zinc-600 border border-zinc-300 transition-colors cursor-pointer shrink-0"
+                      title="Reset back to original daily bullets"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleRegenerateWeeklySummary}
+                    disabled={allWeekTasks.length === 0}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-gradient-to-b from-[#E2C267] via-[#CCA43B] to-[#B5891C] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all shadow-xs ring-1 ring-[#B5891C]/40 whitespace-nowrap cursor-pointer"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 text-zinc-950 shrink-0" />
+                    <span>Regenerate Weekly Summary</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Formal Document Header Preview Strip (Displays Full Name, Role & Employee No.) */}
+            <div className="bg-[#FFFBEA] border border-[#D8C17E] rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                  Full Name:
+                </span>
+                <span className="font-display font-bold text-xs sm:text-sm text-zinc-950 truncate">
+                  {selectedFullName}
+                </span>
+                {selectedProfile?.role && (
+                  <span className="text-[11px] font-semibold text-[#8A650C] bg-white border border-[#DFC67A] px-2 py-0.5 rounded-full">
+                    {selectedProfile.role}
+                  </span>
+                )}
+              </div>
+              {selectedEmployeeNo && (
+                <div className="flex items-center gap-1.5 text-[11px] text-zinc-600">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                    ID No.:
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-[#121316] text-[#F5DC86] font-mono font-bold">
+                    {selectedEmployeeNo}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Two-Tab Mode Toggle: Daily Breakdown (Mon–Fri) vs Whole Week Summary */}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 shrink-0">
+              <div className="grid grid-cols-2 sm:inline-flex items-center p-0.5 rounded-lg bg-[#F4EFE0] border border-[#E2D4AA]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReportMode('daily');
+                    setFeedback(null);
+                  }}
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-md text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap truncate ${
+                    reportMode === 'daily'
+                      ? 'bg-[#121316] text-[#F2D379] shadow-xs'
+                      : 'text-zinc-700 hover:text-zinc-950'
+                  }`}
+                >
+                  Daily Breakdown (Mon–Fri)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReportMode('weekly');
+                    setFeedback(null);
+                  }}
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-md text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap truncate ${
+                    reportMode === 'weekly'
+                      ? 'bg-[#121316] text-[#F2D379] shadow-xs'
+                      : 'text-zinc-700 hover:text-zinc-950'
+                  }`}
+                >
+                  Whole Week Summary
+                </button>
+              </div>
+
+              {(weeklyTotals.listings > 0 || weeklyTotals.inquiries > 0) && (
+                <div className="flex items-center gap-2 text-[11px] text-zinc-600">
+                  <span className="px-2 py-0.5 rounded-md bg-[#FFFBEA] border border-[#DFC67A] font-semibold text-[#8A650C]">
+                    Week Totals: {weeklyTotals.listings} Listing{weeklyTotals.listings === 1 ? '' : 's'} · {weeklyTotals.inquiries} Inquir{weeklyTotals.inquiries === 1 ? 'y' : 'ies'}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {feedback && (
+              <div className="bg-emerald-50 text-emerald-800 border border-emerald-300 px-3 py-1.5 rounded-lg text-center font-semibold shrink-0">
+                ✓ {feedback}
+              </div>
+            )}
+
+            {/* Preview Area: Responsive Cards (< md) + Formal Table (>= md) */}
+            {reportMode === 'daily' ? (
+              <div className="border border-zinc-200 rounded-xl overflow-hidden flex-1 flex flex-col min-h-[180px]">
+                {/* Mobile Stacked Daily Cards (< md) */}
+                <div className="md:hidden overflow-y-auto flex-1 divide-y divide-zinc-200 bg-white">
+                  {reportRows.length > 0 ? (
+                    reportRows.map((row) => {
+                      const textValue = getActivityText(row);
+                      return (
+                        <div key={`m-sr-${row.dateKey}`} className="bg-white">
+                          <div className="px-3 py-2 bg-[#FAFAF8] border-b border-zinc-200/70 shadow-[inset_3px_0_0_#C9A227] flex items-center justify-between gap-2">
+                            <span className="font-display font-bold text-zinc-950 text-xs">
+                              {row.formattedDate}
+                            </span>
+                            <span className="text-[11px] font-semibold text-[#8A650C] bg-[#FFFBEA] border border-[#DFC67A] px-2 py-0.5 rounded-full">
+                              {row.dayName}
+                            </span>
+                          </div>
+                          <div className="p-2.5">
+                            <AutoResizeTextarea
+                              value={textValue}
+                              onChange={(val) => handleActivityChange(row.dateKey, val)}
+                              placeholder="No tasks logged. Tap to type activities..."
+                              className="w-full min-h-[44px] text-xs leading-relaxed text-zinc-900 placeholder:text-zinc-400 bg-white focus:bg-white border border-zinc-200/80 focus:border-[#C9A227] focus:ring-2 focus:ring-[#D4AF37]/20 rounded-lg px-2.5 py-2 focus:outline-hidden transition-colors"
+                            />
+                          </div>
+                        </div>
+                      );
+                    })
+                  ) : (
+                    <div className="py-10 px-4 text-center text-zinc-500 text-xs">
+                      Select a valid Start Date and End Date to preview activities.
+                    </div>
+                  )}
+                </div>
+
+                {/* Desktop & Tablet Table (>= md) */}
+                <div className="hidden md:block overflow-y-auto overflow-x-auto flex-1">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead className="sticky top-0 z-10">
+                      <tr className="bg-[#121316] text-[#EED078] font-display font-semibold text-[11px] uppercase tracking-wider border-b-[2px] border-[#C9A227]">
+                        <th className="py-2.5 px-3.5 w-36 min-w-[130px] border-r border-white/10">
+                          DATE
+                        </th>
+                        <th className="py-2.5 px-3 w-28 min-w-[100px] border-r border-white/10">
+                          DAY
+                        </th>
+                        <th className="py-2.5 px-3.5 min-w-[300px]">
+                          ACTIVITIES
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {reportRows.length > 0 ? (
+                        reportRows.map((row) => {
+                          const textValue = getActivityText(row);
+
+                          return (
+                            <tr
+                              key={row.dateKey}
+                              className="bg-white align-top border-b border-zinc-200/80 last:border-b-0"
+                            >
+                              <td className="py-3 pl-3.5 pr-2.5 font-display font-bold text-zinc-950 shadow-[inset_3px_0_0_#C9A227] border-r border-zinc-200/70 bg-[#FAFAF8] whitespace-nowrap">
+                                {row.formattedDate}
+                              </td>
+                              <td className="py-3 px-3 font-semibold text-zinc-700 border-r border-zinc-200/70 bg-white whitespace-nowrap">
+                                {row.dayName}
+                              </td>
+                              <td className="py-2 px-3 bg-white">
+                                <AutoResizeTextarea
+                                  value={textValue}
+                                  onChange={(val) => handleActivityChange(row.dateKey, val)}
+                                  placeholder="No tasks logged. Click to type activities..."
+                                  className="w-full min-h-[38px] text-xs leading-relaxed text-zinc-900 placeholder:text-zinc-400 bg-white hover:bg-[#FAF9F6] focus:bg-white border border-transparent hover:border-zinc-200 focus:border-[#C9A227] focus:ring-2 focus:ring-[#D4AF37]/20 rounded-lg px-2.5 py-1.5 focus:outline-hidden transition-colors"
+                                />
+                              </td>
+                            </tr>
+                          );
+                        })
+                      ) : (
+                        <tr>
+                          <td colSpan={3} className="py-10 text-center text-zinc-500 text-xs">
+                            Select a valid Start Date and End Date to preview activities.
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ) : (
+              <div className="border border-zinc-200 rounded-xl overflow-hidden flex-1 flex flex-col min-h-[180px]">
+                {/* Mobile Stacked Whole Week Summary (< md) */}
+                <div className="md:hidden overflow-y-auto flex-1 bg-white">
+                  <div className="px-3.5 py-2.5 bg-[#FAFAF8] border-b border-zinc-200/80 shadow-[inset_3px_0_0_#C9A227] space-y-0.5">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#8A650C]">
+                      Week Period
+                    </div>
+                    <div className="font-display font-bold text-zinc-950 text-xs">
+                      {formattedPeriodRange || '—'}
+                    </div>
+                    <div className="text-[11px] text-zinc-500">
+                      {reportRows.length} office day{reportRows.length === 1 ? '' : 's'} (Mon–Fri) · {filledDaysCount} with entries
+                    </div>
+                  </div>
+                  <div className="p-3 space-y-1.5">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-600">
+                      Weekly Accomplishment Summary
+                    </div>
+                    <AutoResizeTextarea
+                      value={weeklySummaryText}
+                      onChange={handleWeeklySummaryChange}
+                      placeholder="No tasks logged in this week range. Tap to write a weekly summary paragraph..."
+                      className="w-full min-h-[90px] text-xs leading-relaxed text-zinc-900 placeholder:text-zinc-400 bg-white border border-zinc-200 focus:border-[#C9A227] focus:ring-2 focus:ring-[#D4AF37]/20 rounded-lg px-3 py-2.5 focus:outline-hidden transition-colors"
+                    />
+                    <p className="text-[11px] text-zinc-500">
+                      You can directly edit this combined weekly narrative paragraph before downloading Word (.docx) or PDF.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Desktop & Tablet Table (>= md) */}
+                <div className="hidden md:block overflow-y-auto overflow-x-auto flex-1">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead className="sticky top-0 z-10">
+                      <tr className="bg-[#121316] text-[#EED078] font-display font-semibold text-[11px] uppercase tracking-wider border-b-[2px] border-[#C9A227]">
+                        <th className="py-2.5 px-4 w-56 min-w-[200px] border-r border-white/10">
+                          WEEK PERIOD
+                        </th>
+                        <th className="py-2.5 px-4 min-w-[340px]">
+                          WEEKLY ACCOMPLISHMENT SUMMARY
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr className="bg-white align-top">
+                        <td className="py-4 pl-4 pr-3 shadow-[inset_3px_0_0_#C9A227] border-r border-zinc-200/70 bg-[#FAFAF8] space-y-2">
+                          <div className="font-display font-bold text-zinc-950 leading-snug">
+                            {formattedPeriodRange || '—'}
+                          </div>
+                          <div className="text-[11px] text-zinc-500">
+                            {reportRows.length} office day{reportRows.length === 1 ? '' : 's'} (Mon–Fri) · {filledDaysCount} with entries
+                          </div>
+                        </td>
+                        <td className="py-3 px-4 bg-white">
+                          <AutoResizeTextarea
+                            value={weeklySummaryText}
+                            onChange={handleWeeklySummaryChange}
+                            placeholder="No tasks logged in this week range. Click to write a weekly summary paragraph..."
+                            className="w-full min-h-[72px] text-xs leading-relaxed text-zinc-900 placeholder:text-zinc-400 bg-white hover:bg-[#FAF9F6] focus:bg-white border border-zinc-200 focus:border-[#C9A227] focus:ring-2 focus:ring-[#D4AF37]/20 rounded-lg px-3 py-2.5 focus:outline-hidden transition-colors"
+                          />
+                          <p className="mt-1.5 text-[11px] text-zinc-500">
+                            You can directly edit this combined weekly narrative paragraph before downloading Word (.docx) or PDF.
+                          </p>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {/* Footer Buttons: Download Word (.docx), Download PDF, Close */}
+            <div className="pt-2.5 border-t border-zinc-200 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 shrink-0">
+              <span className="text-[11px] text-zinc-500 truncate">
+                {selectedIntern || '—'} · <strong className="text-zinc-800">{formattedPeriodRange}</strong> ·{' '}
+                {reportMode === 'weekly'
+                  ? 'Whole Week Summary'
+                  : `${filledDaysCount}/${reportRows.length} days with entries`}
+              </span>
+
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:ml-auto">
+                <button
+                  type="button"
+                  onClick={handleDownloadDocx}
+                  disabled={reportRows.length === 0 || isExportingDocx}
+                  className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold bg-[#121316] hover:bg-zinc-800 disabled:opacity-45 text-[#F2D379] border border-[#C9A227]/70 rounded-lg transition-all cursor-pointer shadow-xs"
+                >
+                  <FileText className="w-3.5 h-3.5 text-[#E5C158] shrink-0" />
+                  <span className="truncate">{isExportingDocx ? 'Generating...' : 'Download Word (.docx)'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleDownloadPdf}
+                  disabled={reportRows.length === 0}
+                  className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold bg-gradient-to-r from-[#F7E192] via-[#D4AF37] to-[#C29720] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all cursor-pointer shadow-xs ring-1 ring-[#B58B18]/45"
+                >
+                  <Download className="w-3.5 h-3.5 text-zinc-950 stroke-[2.25] shrink-0" />
+                  <span className="truncate">Download PDF</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="col-span-2 sm:col-span-1 px-4 py-2 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-semibold text-xs cursor-pointer transition-colors"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
