@@ -1,12 +1,15 @@
 import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import {
   Calendar,
+  Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Download,
   FileText,
   GraduationCap,
   RotateCcw,
+  Search,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -40,7 +43,9 @@ import {
 } from '../utils/narrativeGenerator';
 import {
   loadSchoolReportEdits,
-  saveSchoolReportEdits,
+  queryTasksByInternDateRange,
+  queryTasksByInternHistory,
+  saveInternSchoolReportEditAtomic,
 } from '../services/storage';
 
 interface WeeklySchoolReportModalProps {
@@ -259,7 +264,7 @@ const WeekdayDatePicker: React.FC<WeekdayDatePickerProps> = ({
             })}
           </div>
 
-          {/* Calendar Day Cells (Sat & Sun strictly disabled) */}
+          {/* Calendar Day Cells (Sat & Sun strictly disabled · Solid Gold = Real-Time Today · Light Gold = Logged Tasks · No Dots) */}
           <div className="grid grid-cols-7 gap-1">
             {Array.from({ length: firstDayOfMonth }).map((_, idx) => (
               <div key={`empty-${idx}`} className="h-7" />
@@ -269,6 +274,8 @@ const WeekdayDatePicker: React.FC<WeekdayDatePickerProps> = ({
               const dow = dateObj.getDay();
               const isWeekend = dow === 0 || dow === 6;
               const iso = toIsoDate(dateObj);
+              const todayIso = toIsoDate(new Date());
+              const isRealToday = iso === todayIso;
               const isBeforeMin = Boolean(minDate && iso < minDate);
               const isDisabled = isWeekend || isBeforeMin;
               const isSelected = iso === value;
@@ -292,28 +299,31 @@ const WeekdayDatePicker: React.FC<WeekdayDatePickerProps> = ({
                       ? 'Weekend — No office hours (not selectable)'
                       : isBeforeMin
                       ? 'Before Start Date'
+                      : isRealToday
+                      ? `Today · ${MONTH_NAMES[viewMonth]} ${dayNum}, ${viewYear}`
                       : `${MONTH_NAMES[viewMonth]} ${dayNum}, ${viewYear}`
                   }
-                  className={`relative h-7 rounded-md text-[11px] font-mono flex flex-col items-center justify-center transition-all ${
+                  className={`relative h-7 rounded-md text-[11px] font-mono flex items-center justify-center transition-all ${
                     isWeekend
                       ? 'text-zinc-300 bg-zinc-50/80 cursor-not-allowed line-through decoration-zinc-300'
                       : isBeforeMin
                       ? 'text-zinc-300 cursor-not-allowed'
+                      : isRealToday
+                      ? `bg-gradient-to-b from-[#E2C267] to-[#B5891C] text-zinc-950 font-bold shadow-xs cursor-pointer ${
+                          isSelected ? 'ring-2 ring-zinc-950' : ''
+                        }`
                       : isSelected
-                      ? 'bg-gradient-to-b from-[#E2C267] to-[#B5891C] text-zinc-950 font-bold shadow-xs cursor-pointer'
+                      ? `${
+                          hasTasks || isInRange ? 'bg-[#FFF6D6]' : 'bg-[#FAF5E4]'
+                        } text-zinc-950 font-bold ring-2 ring-[#121316] border border-[#C9A227] cursor-pointer`
+                      : hasTasks
+                      ? 'bg-[#FFF6D6] text-[#7A5908] font-semibold border border-[#E5C975]/75 hover:bg-[#F5E4AE] cursor-pointer'
                       : isInRange
-                      ? 'bg-[#FFF5D6] text-[#8A650C] font-semibold hover:bg-[#F7E7B4] cursor-pointer'
+                      ? 'bg-[#FFF9E6] text-[#8A650C] font-medium hover:bg-[#F7E7B4] cursor-pointer'
                       : 'text-zinc-800 hover:bg-[#FAF5E4] hover:text-[#8A650C] cursor-pointer'
                   }`}
                 >
                   <span>{dayNum}</span>
-                  {hasTasks && (
-                    <span
-                      className={`w-1 h-1 rounded-full -mt-0.5 ${
-                        isSelected ? 'bg-zinc-950' : 'bg-[#C9A227]'
-                      }`}
-                    />
-                  )}
                 </button>
               );
             })}
@@ -420,12 +430,61 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
   }, [internRoster, archivedInterns, tasks]);
 
   const [selectedIntern, setSelectedIntern] = useState<string>('');
+  const [isInternDropdownOpen, setIsInternDropdownOpen] = useState<boolean>(false);
+  const [internSearchQuery, setInternSearchQuery] = useState<string>('');
+  const [isTypingInternSearch, setIsTypingInternSearch] = useState<boolean>(false);
+  const internDropdownRef = useRef<HTMLDivElement | null>(null);
+  const internInputRef = useRef<HTMLInputElement | null>(null);
   const [startDate, setStartDate] = useState<string>('');
   const [endDate, setEndDate] = useState<string>('');
   const [reportMode, setReportMode] = useState<'daily' | 'weekly'>('daily');
   const [openPicker, setOpenPicker] = useState<'start' | 'end' | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [isExportingDocx, setIsExportingDocx] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!isInternDropdownOpen) return;
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (
+        internDropdownRef.current &&
+        !internDropdownRef.current.contains(e.target as Node)
+      ) {
+        setIsInternDropdownOpen(false);
+        setIsTypingInternSearch(false);
+        setInternSearchQuery('');
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsInternDropdownOpen(false);
+        setIsTypingInternSearch(false);
+        setInternSearchQuery('');
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isInternDropdownOpen]);
+
+  const filteredActiveInterns = useMemo(() => {
+    const q = isTypingInternSearch ? internSearchQuery.trim().toLowerCase() : '';
+    if (!q) return activeInterns;
+    return activeInterns.filter((name) => {
+      const profile = findInternProfile(internDirectory, name);
+      const empNo = (profile?.employee_no || employeeNumbers[name] || '').toLowerCase();
+      const formattedId = profile ? parseInternApgId(profile).formattedId.toLowerCase() : '';
+      const fullName = (profile?.full_name || '').toLowerCase();
+      return (
+        name.toLowerCase().includes(q) ||
+        fullName.includes(q) ||
+        empNo.includes(q) ||
+        formattedId.includes(q)
+      );
+    });
+  }, [activeInterns, internDirectory, employeeNumbers, internSearchQuery, isTypingInternSearch]);
 
   const selectedProfile = useMemo(
     () => (selectedIntern ? findInternProfile(internDirectory, selectedIntern) : undefined),
@@ -459,35 +518,36 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     return formatInternApgId(year, selectedEmployeeNo);
   }, [selectedProfile, selectedEmployeeNo]);
 
+  // On-demand query: fetch only the selected intern's historical dates (indexed by employeeNo) when modal is open
+  const internHistoryTasks = useMemo(() => {
+    if (!isOpen || !selectedIntern) return [];
+    const fromRepo = queryTasksByInternHistory(selectedEmployeeNo, selectedDisplayName);
+    if (fromRepo.length > 0) return fromRepo;
+    const empNoUpper = selectedEmployeeNo.toUpperCase();
+    return tasks.filter((t) => {
+      if (empNoUpper && t.employeeNo && t.employeeNo.trim().toUpperCase() === empNoUpper) {
+        return true;
+      }
+      return t.assignedPerson.trim().toUpperCase() === selectedDisplayName;
+    });
+  }, [isOpen, selectedIntern, selectedEmployeeNo, selectedDisplayName, tasks]);
+
   // Set of YYYY-MM-DD dates where the selected intern has logged tasks (for calendar dots)
   const internTaskDateSet = useMemo(() => {
     const set = new Set<string>();
-    if (!selectedIntern) return set;
-    const upper = selectedDisplayName;
-    const empNoUpper = selectedEmployeeNo.toUpperCase();
-    tasks.forEach((t) => {
-      const matchesEmpNo =
-        Boolean(empNoUpper) &&
-        Boolean(t.employeeNo) &&
-        t.employeeNo!.trim().toUpperCase() === empNoUpper;
-      if (matchesEmpNo || t.assignedPerson.trim().toUpperCase() === upper) {
-        const y = t.year;
-        const m = String(t.month).padStart(2, '0');
-        const d = String(t.day).padStart(2, '0');
-        set.add(`${y}-${m}-${d}`);
-      }
+    internHistoryTasks.forEach((t) => {
+      const y = t.year;
+      const m = String(t.month).padStart(2, '0');
+      const d = String(t.day).padStart(2, '0');
+      set.add(`${y}-${m}-${d}`);
     });
     return set;
-  }, [tasks, selectedIntern, selectedDisplayName, selectedEmployeeNo]);
+  }, [internHistoryTasks]);
 
-  // User-edited activities keyed by `${INTERN}::${YYYY-MM-DD}`
+  // User-edited activities keyed per intern (`employeeNo` + `displayName` fallback) with debounced atomic writes
   const [customActivities, setCustomActivities] = useState<Record<string, string>>(() =>
     loadSchoolReportEdits()
   );
-
-  useEffect(() => {
-    saveSchoolReportEdits(customActivities);
-  }, [customActivities]);
 
   // Sync default intern and workweek range whenever the modal opens
   useEffect(() => {
@@ -497,24 +557,39 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     setStartDate(range.start);
     setEndDate(range.end);
     setOpenPicker(null);
+    setIsInternDropdownOpen(false);
+    setIsTypingInternSearch(false);
+    setInternSearchQuery('');
     setFeedback(null);
 
-    if (!selectedIntern || !allInterns.includes(selectedIntern)) {
+    if (!selectedIntern || !activeInterns.includes(selectedIntern)) {
       const matchOnAnchor = tasks.find(
-        (t) => t.year === initialYear && t.month === initialMonth && t.day === anchorDay
+        (t) =>
+          t.year === initialYear &&
+          t.month === initialMonth &&
+          t.day === anchorDay &&
+          activeInterns.includes(t.assignedPerson.trim().toUpperCase())
       );
       setSelectedIntern(
-        matchOnAnchor ? matchOnAnchor.assignedPerson.trim().toUpperCase() : allInterns[0] || ''
+        matchOnAnchor ? matchOnAnchor.assignedPerson.trim().toUpperCase() : activeInterns[0] || ''
       );
     }
-  }, [isOpen, initialYear, initialMonth, initialDay, allInterns, tasks, selectedIntern]);
+  }, [isOpen, initialYear, initialMonth, initialDay, activeInterns, tasks, selectedIntern]);
 
-  // Build rows for the selected intern within [startDate, endDate]
+  // Build rows for the selected intern within [startDate, endDate] using on-demand range query
   const reportRows = useMemo<SchoolReportDayRow[]>(() => {
-    if (!startDate || !endDate || !selectedIntern) return [];
+    if (!isOpen || !startDate || !endDate || !selectedIntern) return [];
     const start = parseIsoDate(startDate);
     const end = parseIsoDate(endDate);
     if (start > end) return [];
+
+    const rangeTasks = queryTasksByInternDateRange(
+      selectedEmployeeNo,
+      selectedDisplayName,
+      startDate,
+      endDate
+    );
+    const sourceTasks = rangeTasks.length > 0 ? rangeTasks : internHistoryTasks;
 
     const rows: SchoolReportDayRow[] = [];
     const cursor = new Date(start.getFullYear(), start.getMonth(), start.getDate());
@@ -529,7 +604,7 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
       const isWeekend = dow === 0 || dow === 6;
 
       const empNoUpper = selectedEmployeeNo.toUpperCase();
-      const dayTasks = tasks.filter((t) => {
+      const dayTasks = sourceTasks.filter((t) => {
         if (t.year !== y || t.month !== m || t.day !== d) return false;
         if (empNoUpper && t.employeeNo && t.employeeNo.trim().toUpperCase() === empNoUpper) {
           return true;
@@ -554,7 +629,15 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     }
 
     return rows;
-  }, [startDate, endDate, tasks, selectedIntern, selectedDisplayName, selectedEmployeeNo]);
+  }, [
+    isOpen,
+    startDate,
+    endDate,
+    selectedIntern,
+    selectedDisplayName,
+    selectedEmployeeNo,
+    internHistoryTasks,
+  ]);
 
   // Period display string
   const formattedPeriodRange = useMemo(() => {
@@ -589,13 +672,20 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
 
   if (!isOpen) return null;
 
-  const getCellKey = (dateKey: string) => `${selectedIntern}::${dateKey}`;
-  const weeklySummaryKey = `${selectedIntern}::WEEK::${startDate}::${endDate}`;
+  const empKeyPrefix = selectedEmployeeNo || selectedIntern;
+  const getCellKey = (dateKey: string) => `${empKeyPrefix}::${dateKey}`;
+  const getLegacyCellKey = (dateKey: string) => `${selectedIntern}::${dateKey}`;
+  const weeklySummaryKey = `${empKeyPrefix}::WEEK::${startDate}::${endDate}`;
+  const legacyWeeklySummaryKey = `${selectedIntern}::WEEK::${startDate}::${endDate}`;
 
   const getActivityText = (row: SchoolReportDayRow): string => {
     const key = getCellKey(row.dateKey);
     if (Object.prototype.hasOwnProperty.call(customActivities, key)) {
       return customActivities[key];
+    }
+    const legacyKey = getLegacyCellKey(row.dateKey);
+    if (Object.prototype.hasOwnProperty.call(customActivities, legacyKey)) {
+      return customActivities[legacyKey];
     }
     return row.defaultBullets;
   };
@@ -603,6 +693,7 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
   const handleActivityChange = (dateKey: string, value: string) => {
     const key = getCellKey(dateKey);
     setCustomActivities((prev) => ({ ...prev, [key]: value }));
+    saveInternSchoolReportEditAtomic(empKeyPrefix, key, value, 600);
   };
 
   const weeklySummaryText = Object.prototype.hasOwnProperty.call(
@@ -610,18 +701,24 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     weeklySummaryKey
   )
     ? customActivities[weeklySummaryKey]
+    : Object.prototype.hasOwnProperty.call(customActivities, legacyWeeklySummaryKey)
+    ? customActivities[legacyWeeklySummaryKey]
     : defaultWeeklySummary;
 
   const handleWeeklySummaryChange = (value: string) => {
     setCustomActivities((prev) => ({ ...prev, [weeklySummaryKey]: value }));
+    saveInternSchoolReportEditAtomic(empKeyPrefix, weeklySummaryKey, value, 600);
   };
 
   const handleRegenerateWeeklySummary = () => {
     setCustomActivities((prev) => {
       const next = { ...prev };
       delete next[weeklySummaryKey];
+      delete next[legacyWeeklySummaryKey];
       return next;
     });
+    saveInternSchoolReportEditAtomic(empKeyPrefix, weeklySummaryKey, null, 150);
+    saveInternSchoolReportEditAtomic(empKeyPrefix, legacyWeeklySummaryKey, null, 150);
     setFeedback('Regenerated Whole Week Summary from logged daily tasks.');
     setTimeout(() => setFeedback(null), 3000);
   };
@@ -635,11 +732,16 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
       const next = { ...prev };
       reportRows.forEach((row, idx) => {
         const key = getCellKey(row.dateKey);
+        const legacyKey = getLegacyCellKey(row.dateKey);
         const current = Object.prototype.hasOwnProperty.call(prev, key)
           ? prev[key]
+          : Object.prototype.hasOwnProperty.call(prev, legacyKey)
+          ? prev[legacyKey]
           : row.defaultBullets;
         if (current.trim()) {
-          next[key] = convertBulletsToParagraph(current, idx);
+          const converted = convertBulletsToParagraph(current, idx);
+          next[key] = converted;
+          saveInternSchoolReportEditAtomic(empKeyPrefix, key, converted, 200);
           convertedCount++;
         }
       });
@@ -661,7 +763,12 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     setCustomActivities((prev) => {
       const next = { ...prev };
       reportRows.forEach((row) => {
-        delete next[getCellKey(row.dateKey)];
+        const key = getCellKey(row.dateKey);
+        const legacyKey = getLegacyCellKey(row.dateKey);
+        delete next[key];
+        delete next[legacyKey];
+        saveInternSchoolReportEditAtomic(empKeyPrefix, key, null, 150);
+        saveInternSchoolReportEditAtomic(empKeyPrefix, legacyKey, null, 150);
       });
       return next;
     });
@@ -1232,40 +1339,166 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
           <div className="p-3 sm:p-5 flex flex-col gap-2.5 sm:gap-3 text-xs overflow-hidden flex-1">
             {/* Compact Responsive Controls Row */}
             <div className="relative z-20 bg-[#FAF8F2] border border-[#E5DAB8] rounded-xl p-2.5 sm:p-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-end gap-2 sm:gap-2.5 shrink-0">
-              {/* Intern Name */}
-              <div className="w-full sm:flex-1 sm:min-w-[160px] space-y-1">
+              {/* Intern Name (Searchable & Browseable Active Interns Dropdown) */}
+              <div
+                ref={internDropdownRef}
+                className="relative w-full sm:flex-1 sm:min-w-[200px] space-y-1"
+              >
                 <label
                   htmlFor="modal-school-intern"
                   className="block text-[10px] font-bold uppercase tracking-wider text-zinc-600"
                 >
                   Intern Name
                 </label>
-                <select
-                  id="modal-school-intern"
-                  value={selectedIntern}
-                  onChange={(e) => {
-                    setSelectedIntern(e.target.value);
-                    setFeedback(null);
-                  }}
-                  className="w-full px-3 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs font-bold uppercase text-zinc-950 cursor-pointer focus:outline-hidden focus:border-[#C9A227]"
-                >
-                  <optgroup label={`Active Interns (${activeInterns.length})`}>
-                    {activeInterns.map((name) => (
-                      <option key={name} value={name} className="bg-white text-zinc-950">
-                        {name}
-                      </option>
-                    ))}
-                  </optgroup>
-                  {pastInterns.length > 0 && (
-                    <optgroup label={`Completed / Archived Interns (${pastInterns.length})`}>
-                      {pastInterns.map((name) => (
-                        <option key={name} value={name} className="bg-white text-zinc-600">
-                          {name} (Completed)
-                        </option>
-                      ))}
-                    </optgroup>
-                  )}
-                </select>
+                <div className="relative flex items-center">
+                  <input
+                    ref={internInputRef}
+                    id="modal-school-intern"
+                    type="text"
+                    autoComplete="off"
+                    value={isTypingInternSearch ? internSearchQuery : selectedIntern}
+                    onFocus={() => {
+                      setIsInternDropdownOpen(true);
+                      setOpenPicker(null);
+                    }}
+                    onClick={() => {
+                      setIsInternDropdownOpen(true);
+                      setOpenPicker(null);
+                    }}
+                    onChange={(e) => {
+                      setIsTypingInternSearch(true);
+                      setInternSearchQuery(e.target.value);
+                      setIsInternDropdownOpen(true);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (filteredActiveInterns.length > 0) {
+                          const chosen = filteredActiveInterns[0];
+                          setSelectedIntern(chosen);
+                          setIsInternDropdownOpen(false);
+                          setIsTypingInternSearch(false);
+                          setInternSearchQuery('');
+                          setFeedback(null);
+                          internInputRef.current?.blur();
+                        }
+                      }
+                    }}
+                    placeholder="Select intern or type name / Emp. No...."
+                    className={`w-full pl-3 pr-14 py-1.5 rounded-lg border bg-white text-xs font-bold uppercase text-zinc-950 placeholder:normal-case placeholder:font-medium placeholder:text-zinc-400 focus:outline-hidden transition-colors ${
+                      isInternDropdownOpen
+                        ? 'border-[#C9A227] ring-2 ring-[#C9A227]/20'
+                        : 'border-zinc-300 hover:border-[#C9A227]'
+                    }`}
+                  />
+                  <div className="absolute right-1.5 flex items-center gap-0.5">
+                    {(isTypingInternSearch ? internSearchQuery : selectedIntern) && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setIsTypingInternSearch(true);
+                          setInternSearchQuery('');
+                          setIsInternDropdownOpen(true);
+                          setOpenPicker(null);
+                          internInputRef.current?.focus();
+                        }}
+                        className="p-1 text-zinc-400 hover:text-zinc-800 rounded-md transition-colors cursor-pointer"
+                        title="Clear to search another intern"
+                        aria-label="Clear intern search"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsInternDropdownOpen((prev) => {
+                          const next = !prev;
+                          if (!next) {
+                            setIsTypingInternSearch(false);
+                            setInternSearchQuery('');
+                          }
+                          return next;
+                        });
+                        setOpenPicker(null);
+                      }}
+                      className="p-1 text-zinc-500 hover:text-[#8A650C] rounded-md transition-colors cursor-pointer"
+                      title="Browse active interns"
+                      aria-label="Toggle active interns dropdown"
+                    >
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                          isInternDropdownOpen ? 'rotate-180 text-[#8A650C]' : ''
+                        }`}
+                      />
+                    </button>
+                  </div>
+                </div>
+
+                {isInternDropdownOpen && (
+                  <div className="absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl border border-[#D8C17E] bg-white shadow-[0_14px_34px_rgba(15,23,42,0.16)] overflow-hidden">
+                    <div className="px-3 py-1.5 bg-[#FAF8F2] border-b border-[#EFE6CA] flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                      <span>Active Interns ({filteredActiveInterns.length})</span>
+                      <span>Click or press Enter</span>
+                    </div>
+                    <div className="max-h-56 overflow-y-auto p-1.5 space-y-1">
+                      {filteredActiveInterns.length > 0 ? (
+                        filteredActiveInterns.map((name) => {
+                          const profile = findInternProfile(internDirectory, name);
+                          const empNo = (
+                            profile?.employee_no ||
+                            employeeNumbers[name] ||
+                            ''
+                          ).trim();
+                          const formattedEmp = empNo
+                            ? formatInternApgId(parseInternApgId(profile).year, empNo)
+                            : '';
+                          const isCurrent = name === selectedIntern;
+
+                          return (
+                            <button
+                              key={name}
+                              type="button"
+                              onClick={() => {
+                                setSelectedIntern(name);
+                                setIsInternDropdownOpen(false);
+                                setIsTypingInternSearch(false);
+                                setInternSearchQuery('');
+                                setFeedback(null);
+                              }}
+                              className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs transition-colors cursor-pointer ${
+                                isCurrent
+                                  ? 'bg-[#FFFBEA] border border-[#D9C27C] text-zinc-950 font-bold'
+                                  : 'hover:bg-[#FAF8F2] text-zinc-800 border border-transparent'
+                              }`}
+                            >
+                              <div className="min-w-0">
+                                <div className="font-bold uppercase text-zinc-950 truncate">
+                                  {name}
+                                </div>
+                                {profile?.full_name && (
+                                  <div className="text-[10px] text-zinc-500 font-normal truncate">
+                                    {profile.full_name}
+                                  </div>
+                                )}
+                              </div>
+                              {formattedEmp && (
+                                <span className="px-1.5 py-0.5 rounded bg-[#FAF8F2] border border-[#E5DAB8] font-mono font-bold text-[10px] text-[#8A650C] shrink-0">
+                                  {formattedEmp}
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })
+                      ) : (
+                        <div className="py-6 px-3 text-center text-xs text-zinc-500">
+                          No active intern matches &ldquo;{internSearchQuery}&rdquo;.
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Start & End Date Pickers (Side-by-side on mobile, inline on sm+) */}

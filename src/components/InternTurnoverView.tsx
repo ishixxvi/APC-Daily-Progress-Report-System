@@ -2,6 +2,7 @@ import React, { useState, useEffect, useLayoutEffect, useMemo, useRef } from 're
 import {
   Bold,
   Check,
+  ChevronDown,
   ClipboardCheck,
   Download,
   FileText,
@@ -36,11 +37,14 @@ import {
 import {
   DEFAULT_INTERN_DIRECTORY,
   findInternProfile,
+  formatInternApgId,
+  parseInternApgId,
 } from '../data/internDirectory';
 import { compileInternTurnover } from '../utils/turnoverCompiler';
 import {
   loadInternTurnovers,
-  saveInternTurnovers,
+  queryTasksByInternHistory,
+  saveInternTurnoverAtomic,
 } from '../services/storage';
 
 interface InternTurnoverViewProps {
@@ -623,8 +627,57 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
   );
 
   const [selectedIntern, setSelectedIntern] = useState<string>(
-    () => activeInterns[0] || archivedInterns[0] || ''
+    () => activeInterns[0] || ''
   );
+  const [isInternDropdownOpen, setIsInternDropdownOpen] = useState<boolean>(false);
+  const [internSearchQuery, setInternSearchQuery] = useState<string>('');
+  const [isTypingInternSearch, setIsTypingInternSearch] = useState<boolean>(false);
+  const internDropdownRef = useRef<HTMLDivElement | null>(null);
+  const internInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (!isInternDropdownOpen) return;
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (
+        internDropdownRef.current &&
+        !internDropdownRef.current.contains(e.target as Node)
+      ) {
+        setIsInternDropdownOpen(false);
+        setIsTypingInternSearch(false);
+        setInternSearchQuery('');
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsInternDropdownOpen(false);
+        setIsTypingInternSearch(false);
+        setInternSearchQuery('');
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isInternDropdownOpen]);
+
+  const filteredActiveInterns = useMemo(() => {
+    const q = isTypingInternSearch ? internSearchQuery.trim().toLowerCase() : '';
+    if (!q) return activeInterns;
+    return activeInterns.filter((name) => {
+      const profile = findInternProfile(internDirectory, name);
+      const empNo = (profile?.employee_no || employeeNumbers[name] || '').toLowerCase();
+      const formattedId = profile ? parseInternApgId(profile).formattedId.toLowerCase() : '';
+      const fullName = (profile?.full_name || '').toLowerCase();
+      return (
+        name.toLowerCase().includes(q) ||
+        fullName.includes(q) ||
+        empNo.includes(q) ||
+        formattedId.includes(q)
+      );
+    });
+  }, [activeInterns, internDirectory, employeeNumbers, internSearchQuery, isTypingInternSearch]);
 
   const selectedProfile = useMemo(
     () => (selectedIntern ? findInternProfile(internDirectory, selectedIntern) : undefined),
@@ -676,11 +729,16 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Compile stats for the currently selected intern (always reflects complete historical logs)
+  // On-demand query: fetch only the currently selected intern's historical logs (filtered by employeeNo) when Intern Turnover is open
   const compiledMeta = useMemo(() => {
-    if (!selectedIntern) return null;
-    return compileInternTurnover(selectedIntern, tasks, internDirectory);
-  }, [selectedIntern, tasks, internDirectory]);
+    if (!isOpen || !selectedIntern) return null;
+    const internLogs = queryTasksByInternHistory(
+      selectedProfile?.employee_no,
+      selectedProfile?.display_name || selectedIntern
+    );
+    const sourceLogs = internLogs.length > 0 ? internLogs : tasks;
+    return compileInternTurnover(selectedIntern, sourceLogs, internDirectory);
+  }, [isOpen, selectedIntern, selectedProfile, tasks, internDirectory]);
 
   // Sync storage on open and load saved draft (or auto-compiled rows) for the selected intern
   useEffect(() => {
@@ -690,10 +748,9 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
     setSavedTurnovers(latestSaved);
 
     const validIntern =
-      selectedIntern &&
-      (activeInterns.includes(selectedIntern) || archivedInterns.includes(selectedIntern))
+      selectedIntern && activeInterns.includes(selectedIntern)
         ? selectedIntern
-        : activeInterns[0] || archivedInterns[0] || '';
+        : activeInterns[0] || '';
 
     if (validIntern !== selectedIntern) {
       setSelectedIntern(validIntern);
@@ -735,6 +792,9 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
       setHasUnsavedChanges(false);
     }
     setConfirmRecompile(false);
+    setIsInternDropdownOpen(false);
+    setIsTypingInternSearch(false);
+    setInternSearchQuery('');
     setSaveFeedback(null);
   }, [selectedIntern, isOpen, internDirectory]);
 
@@ -773,7 +833,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
     markDirty();
   };
 
-  // Persist customized turnover via namespaced `apg_dpr_*` storage service
+  // Persist customized turnover per-intern (keyed by employeeNo) so concurrent saves never overwrite each other
   const handleSaveTurnover = () => {
     if (!selectedIntern) return;
     const cleanRows: TurnoverRow[] = rows.map((r) => ({
@@ -781,18 +841,24 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
       jobTask: r.jobTask,
       turnoverTo: r.turnoverTo,
     }));
+    const empKey =
+      selectedProfile?.employee_no || employeeNumbers[selectedIntern] || undefined;
     const doc: InternTurnoverDocument = {
       internKey: selectedIntern,
-      employeeNo: selectedProfile?.employee_no || employeeNumbers[selectedIntern] || undefined,
+      employeeNo: empKey,
       fullName: fullName.trim() || selectedProfile?.full_name || selectedIntern,
       role: role.trim() || selectedProfile?.role || 'Intern Associate',
       rows: cleanRows,
       updatedAt: new Date().toISOString(),
       isSavedDraft: true,
     };
-    const nextMap = { ...savedTurnovers, [selectedIntern]: doc };
+    const nextMap = {
+      ...savedTurnovers,
+      [selectedIntern]: doc,
+      ...(empKey ? { [empKey.trim().toUpperCase()]: doc } : {}),
+    };
     setSavedTurnovers(nextMap);
-    const savedOk = saveInternTurnovers(nextMap);
+    const savedOk = saveInternTurnoverAtomic(doc, internDirectory);
     if (savedOk) {
       setHasUnsavedChanges(false);
       setSaveFeedback('Turnover saved');
@@ -802,10 +868,15 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
     }
   };
 
-  // Re-compile fresh from complete historical logs
+  // Re-compile fresh from on-demand historical logs for this intern
   const handleRecompileFromLogs = () => {
     if (!selectedIntern) return;
-    const fresh = compileInternTurnover(selectedIntern, tasks, internDirectory);
+    const internLogs = queryTasksByInternHistory(
+      selectedProfile?.employee_no,
+      selectedProfile?.display_name || selectedIntern
+    );
+    const sourceLogs = internLogs.length > 0 ? internLogs : tasks;
+    const fresh = compileInternTurnover(selectedIntern, sourceLogs, internDirectory);
     setFullName(selectedProfile?.full_name || fresh.fullName);
     setRole(selectedProfile?.role || fresh.role);
     setRows(fresh.rows);
@@ -1280,49 +1351,168 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
           {/* Modal Body */}
           <div className="p-3 sm:p-5 flex flex-col gap-2.5 sm:gap-3 text-xs overflow-hidden flex-1">
             {/* Sub-Header Controls Bar (Matching Weekly School Report) */}
-            <div className="bg-[#FAF8F2] border border-[#E5DAB8] rounded-xl p-2.5 sm:p-3 flex flex-col md:flex-row md:flex-wrap items-stretch md:items-end justify-between gap-2.5 sm:gap-3 shrink-0">
+            <div className="relative z-20 bg-[#FAF8F2] border border-[#E5DAB8] rounded-xl p-2.5 sm:p-3 flex flex-col md:flex-row md:flex-wrap items-stretch md:items-end justify-between gap-2.5 sm:gap-3 shrink-0">
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-end gap-2 sm:gap-2.5 flex-1 min-w-0">
-                {/* Intern Name Selector */}
-                <div className="w-full sm:flex-1 sm:min-w-[180px] sm:max-w-xs space-y-1">
+                {/* Intern Name Selector (Searchable & Browseable Active Interns Dropdown) */}
+                <div
+                  ref={internDropdownRef}
+                  className="relative w-full sm:flex-1 sm:min-w-[210px] sm:max-w-xs space-y-1"
+                >
                   <label
                     htmlFor="modal-turnover-intern"
                     className="block text-[10px] font-bold uppercase tracking-wider text-zinc-600"
                   >
                     Intern Name
                   </label>
-                  <select
-                    id="modal-turnover-intern"
-                    value={selectedIntern}
-                    onChange={(e) => setSelectedIntern(e.target.value)}
-                    className="w-full px-3 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs font-bold uppercase text-zinc-950 cursor-pointer focus:outline-hidden focus:border-[#C9A227]"
-                  >
-                    {activeInterns.length > 0 && (
-                      <optgroup label={`Active Interns (${activeInterns.length})`}>
-                        {activeInterns.map((name) => {
-                          const isSaved = Boolean(findSavedTurnoverForIntern(savedTurnovers, name));
-                          return (
-                            <option key={name} value={name} className="bg-white text-zinc-950">
-                              {name}
-                              {isSaved ? ' — SAVED' : ''}
-                            </option>
-                          );
-                        })}
-                      </optgroup>
-                    )}
-                    {archivedInterns.length > 0 && (
-                      <optgroup label={`Completed / Archived Interns (${archivedInterns.length})`}>
-                        {archivedInterns.map((name) => {
-                          const isSaved = Boolean(findSavedTurnoverForIntern(savedTurnovers, name));
-                          return (
-                            <option key={name} value={name} className="bg-white text-zinc-600">
-                              {name} (Completed)
-                              {isSaved ? ' — SAVED' : ''}
-                            </option>
-                          );
-                        })}
-                      </optgroup>
-                    )}
-                  </select>
+                  <div className="relative flex items-center">
+                    <input
+                      ref={internInputRef}
+                      id="modal-turnover-intern"
+                      type="text"
+                      autoComplete="off"
+                      value={isTypingInternSearch ? internSearchQuery : selectedIntern}
+                      onFocus={() => setIsInternDropdownOpen(true)}
+                      onClick={() => setIsInternDropdownOpen(true)}
+                      onChange={(e) => {
+                        setIsTypingInternSearch(true);
+                        setInternSearchQuery(e.target.value);
+                        setIsInternDropdownOpen(true);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          if (filteredActiveInterns.length > 0) {
+                            const chosen = filteredActiveInterns[0];
+                            setSelectedIntern(chosen);
+                            setIsInternDropdownOpen(false);
+                            setIsTypingInternSearch(false);
+                            setInternSearchQuery('');
+                            internInputRef.current?.blur();
+                          }
+                        }
+                      }}
+                      placeholder="Select intern or type name / Emp. No...."
+                      className={`w-full pl-3 pr-14 py-1.5 rounded-lg border bg-white text-xs font-bold uppercase text-zinc-950 placeholder:normal-case placeholder:font-medium placeholder:text-zinc-400 focus:outline-hidden transition-colors ${
+                        isInternDropdownOpen
+                          ? 'border-[#C9A227] ring-2 ring-[#C9A227]/20'
+                          : 'border-zinc-300 hover:border-[#C9A227]'
+                      }`}
+                    />
+                    <div className="absolute right-1.5 flex items-center gap-0.5">
+                      {(isTypingInternSearch ? internSearchQuery : selectedIntern) && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setIsTypingInternSearch(true);
+                            setInternSearchQuery('');
+                            setIsInternDropdownOpen(true);
+                            internInputRef.current?.focus();
+                          }}
+                          className="p-1 text-zinc-400 hover:text-zinc-800 rounded-md transition-colors cursor-pointer"
+                          title="Clear to search another intern"
+                          aria-label="Clear intern search"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsInternDropdownOpen((prev) => {
+                            const next = !prev;
+                            if (!next) {
+                              setIsTypingInternSearch(false);
+                              setInternSearchQuery('');
+                            }
+                            return next;
+                          });
+                        }}
+                        className="p-1 text-zinc-500 hover:text-[#8A650C] rounded-md transition-colors cursor-pointer"
+                        title="Browse active interns"
+                        aria-label="Toggle active interns dropdown"
+                      >
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                            isInternDropdownOpen ? 'rotate-180 text-[#8A650C]' : ''
+                          }`}
+                        />
+                      </button>
+                    </div>
+                  </div>
+
+                  {isInternDropdownOpen && (
+                    <div className="absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl border border-[#D8C17E] bg-white shadow-[0_14px_34px_rgba(15,23,42,0.16)] overflow-hidden">
+                      <div className="px-3 py-1.5 bg-[#FAF8F2] border-b border-[#EFE6CA] flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                        <span>Active Interns ({filteredActiveInterns.length})</span>
+                        <span>Click or press Enter</span>
+                      </div>
+                      <div className="max-h-56 overflow-y-auto p-1.5 space-y-1">
+                        {filteredActiveInterns.length > 0 ? (
+                          filteredActiveInterns.map((name) => {
+                            const profile = findInternProfile(internDirectory, name);
+                            const empNo = (
+                              profile?.employee_no ||
+                              employeeNumbers[name] ||
+                              ''
+                            ).trim();
+                            const formattedEmp = empNo
+                              ? formatInternApgId(parseInternApgId(profile).year, empNo)
+                              : '';
+                            const isSaved = Boolean(
+                              findSavedTurnoverForIntern(savedTurnovers, name)
+                            );
+                            const isCurrent = name === selectedIntern;
+
+                            return (
+                              <button
+                                key={name}
+                                type="button"
+                                onClick={() => {
+                                  setSelectedIntern(name);
+                                  setIsInternDropdownOpen(false);
+                                  setIsTypingInternSearch(false);
+                                  setInternSearchQuery('');
+                                }}
+                                className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs transition-colors cursor-pointer ${
+                                  isCurrent
+                                    ? 'bg-[#FFFBEA] border border-[#D9C27C] text-zinc-950 font-bold'
+                                    : 'hover:bg-[#FAF8F2] text-zinc-800 border border-transparent'
+                                }`}
+                              >
+                                <div className="min-w-0">
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="font-bold uppercase text-zinc-950 truncate">
+                                      {name}
+                                    </span>
+                                    {isSaved && (
+                                      <span className="px-1.5 py-0.2 rounded bg-emerald-50 border border-emerald-200 text-[9px] font-bold text-emerald-700 uppercase shrink-0">
+                                        Saved
+                                      </span>
+                                    )}
+                                  </div>
+                                  {profile?.full_name && (
+                                    <div className="text-[10px] text-zinc-500 font-normal truncate">
+                                      {profile.full_name}
+                                    </div>
+                                  )}
+                                </div>
+                                {formattedEmp && (
+                                  <span className="px-1.5 py-0.5 rounded bg-[#FAF8F2] border border-[#E5DAB8] font-mono font-bold text-[10px] text-[#8A650C] shrink-0">
+                                    {formattedEmp}
+                                  </span>
+                                )}
+                              </button>
+                            );
+                          })
+                        ) : (
+                          <div className="py-6 px-3 text-center text-xs text-zinc-500">
+                            No active intern matches &ldquo;{internSearchQuery}&rdquo;.
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Gold Re-compile from Logs Button (with inline confirmation if edits/draft exist) */}

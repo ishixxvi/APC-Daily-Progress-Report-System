@@ -98980,11 +98980,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Manila, 48 Malate Quirino Ave.",
-      "Marikina, 405 Gil Fernando Ave",
-      "Pasig City, 94 Kapitolyo",
-      "Antipolo, 70 Upper",
-      "Metro Manila, 280 Tandang Sora, Quezon City"
+      "[x] Manila, 48 Malate Quirino Ave.",
+      "[x] Marikina, 405 Gil Fernando Ave",
+      "[x] Pasig City, 94 Kapitolyo",
+      "[x] *Antipolo, 70 Upper",
+      "[x] Metro Manila, 280 Tandang Sora, Quezon City"
     ]
   },
   {
@@ -99052,11 +99052,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Virtual Office 2026",
-      "Parañaque, 200 San Dionisio",
-      "Quezon City, 105, 403 Maginhawa",
-      "Pasay, 151.56 Bay Prime",
-      "Cavite, 200 Bacoor"
+      "[x] Virtual Office 2026",
+      "[x] *Parañaque, 200 San Dionisio",
+      "[x] Quezon City, 105, 403 Maginhawa",
+      "[x] *Pasay, 151.56 Bay Prime",
+      "[x] Cavite, 200 Bacoor"
     ]
   },
   {
@@ -99072,31 +99072,31 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Makati, 360 680 1100 Brgy. Bel-Air (Deleted)",
-      "Makati, 1734-1791(High-Rise Zone) RCBC Plaza",
-      "Makati, 312-1718(Low-Rise Zone) RCBC Plaza",
-      "Makati, 209-1753(Mid-Rise Zone) RCBC Plaza",
-      "Makati, 1110 Brgy. Bel-Air (Deleted)",
-      "Makati, 1120 Gil Puyat Ave",
-      "Makati, 32 Centuria Medical",
-      "Makati, 50 Gil Puyat Ave",
-      "Makati, 60 Chino Roces Avenue",
-      "Makati, 79 Circuit",
-      "Makati, 81 Kamagong Street",
-      "Makati, 89 Valero Street Salcedo",
-      "Makati, 100 Valenzuela",
-      "Makati, 110 Poblacion",
-      "Makati, 110 San Antonio",
-      "Makati, 111.24 Corporate Center",
-      "Makati, 139 Salcedo Village",
-      "Makati, 149 (Deleted)",
-      "Makati, 149-1110 Brgy. Bel-Air (Deleted)",
-      "Makati, 149-1100 Brgy. Bel-Air",
-      "Makati, 150-800 Legaspi",
-      "Makati, 175 Poblacion",
-      "Makati, 187.22 Salcedo Village",
-      "Makati, 198 Arnaiz Avenue",
-      "Makati, 240.43 Century Diamond Tower"
+      "[x] Makati, 360 680 1100 Brgy. Bel-Air (Deleted)",
+      "[x] Makati, 1734-1791(High-Rise Zone) RCBC Plaza",
+      "[x] Makati, 312-1718(Low-Rise Zone) RCBC Plaza",
+      "[x] Makati, 209-1753(Mid-Rise Zone) RCBC Plaza",
+      "[x] Makati, 1110 Brgy. Bel-Air (Deleted)",
+      "[x] Makati, 1120 Gil Puyat Ave",
+      "[x] Makati, 32 Centuria Medical",
+      "[x] Makati, 50 Gil Puyat Ave",
+      "[x] Makati, 60 Chino Roces Avenue",
+      "[x] Makati, 79 Circuit",
+      "[x] Makati, 81 Kamagong Street",
+      "[x] Makati, 89 Valero Street Salcedo",
+      "[x] Makati, 100 Valenzuela",
+      "[x] Makati, 110 Poblacion",
+      "[x] Makati, 110 San Antonio",
+      "[x] Makati, 111.24 Corporate Center",
+      "[x] Makati, 139 Salcedo Village",
+      "[x] Makati, 149 (Deleted)",
+      "[x] Makati, 149-1110 Brgy. Bel-Air (Deleted)",
+      "[x] Makati, 149-1100 Brgy. Bel-Air",
+      "[x] Makati, 150-800 Legaspi",
+      "[x] Makati, 175 Poblacion",
+      "[x] Makati, 187.22 Salcedo Village",
+      "[x] Makati, 198 Arnaiz Avenue",
+      "[x] Makati, 240.43 Century Diamond Tower"
     ]
   },
   {
@@ -99125,12 +99125,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "(WAREHOUSE)",
-      "Bulacan, 1,749 Guiguinto",
-      "Bulacan, 1,008 San Jose Del Monte",
-      "Bulacan, 1,782 (Brgy. GayaGaya SJDM",
-      "Bocaue, 1,208 Brgy. Taal (Bulacan)",
-      "Bulacan, 440 Pandi"
+      "[x] (WAREHOUSE)",
+      "[x] Bulacan, 1,749 Guiguinto",
+      "[x] Bulacan, 1,008 San Jose Del Monte",
+      "[x] Bulacan, 1,782 (Brgy. GayaGaya SJDM",
+      "[x] Bocaue, 1,208 Brgy. Taal (Bulacan)",
+      "[x] Bulacan, 440 Pandi"
     ]
   },
   {
@@ -99172,9 +99172,9 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Parañaque City, 10,000 West Service Road",
-      "BGC, 63 Capital House",
-      "Quezon City, 150-245 Barangay Central"
+      "[x] Parañaque City, 10,000 West Service Road",
+      "[x] *BGC, 63 Capital House",
+      "[x] Quezon City, 150-245 Barangay Central"
     ]
   },
   {
@@ -99190,13 +99190,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "(WAREHOUSE)",
-      "Parañaque City, 10,000 West Service Road",
-      "Parañaque City, 5,095 East Service Road",
-      "(OFFICE SPACE)",
-      "BGC, 63 Capital House",
-      "(COMMERCIAL SPACE",
-      "Quezon City, 150-245 Barangay Central)"
+      "[x] (WAREHOUSE)",
+      "[x] Parañaque City, 10,000 West Service Road",
+      "[x] Parañaque City, 5,095 East Service Road",
+      "[x] (OFFICE SPACE)",
+      "[x] BGC, 63 Capital House",
+      "[x] (COMMERCIAL SPACE",
+      "[x] Quezon City, 150-245 Barangay Central)"
     ]
   },
   {
@@ -99264,8 +99264,8 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Makati, 60 Chino Roces Avenue",
-      "Makati, 79 Circuit"
+      "[x] Makati, 60 Chino Roces Avenue",
+      "[x] Makati, 79 Circuit"
     ]
   },
   {
@@ -99294,18 +99294,18 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Lorraine Zobel",
-      "Quezon City, 36 Brgy. Vasra",
-      "Makati, 1,110 Gil Puyat Avenue",
-      "Muntinlupa, 24 Viento at Cerca Alabang (Semi-Furnished)",
-      "Taguig, 70 Rizal Dr.",
-      "Pasig, 49 Shaw Blvd.",
-      "Belle Alpha",
-      "Cavite, 60  Dasmariñas City",
-      "Marikina, 75 San Roque",
-      "Pasig, 68.2 Pacific Place",
-      "BGC, 36 Verve Residences",
-      "Makati, 32 Callisto Tower"
+      "[x] Lorraine Zobel",
+      "[x] *Quezon City, 36 Brgy. Vasra",
+      "[x] Makati, 1,110 Gil Puyat Avenue",
+      "[x] *Muntinlupa, 24 Viento at Cerca Alabang (Semi-Furnished)",
+      "[x] *Taguig, 70 Rizal Dr.",
+      "[x] *Pasig, 49 Shaw Blvd.",
+      "[x] Belle Alpha",
+      "[x] Cavite, 60  Dasmariñas City",
+      "[x] Marikina, 75 San Roque",
+      "[x] *Pasig, 68.2 Pacific Place",
+      "[x] BGC, 36 Verve Residences",
+      "[x] Makati, 32 Callisto Tower"
     ]
   },
   {
@@ -99360,8 +99360,9 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "QUEZON CITY, 500 SAN FRANCISCO DEL MONTE",
-      "Quezon city, 900 Quezon Avenue corner Roces Avenue,"
+      "[x] QUEZON CITY, 500 SAN FRANCISCO DEL MONTE",
+      "[x] Quezon city, 900 Quezon Avenue corner Roces Avenue,",
+      "[x] *"
     ]
   },
   {
@@ -99400,8 +99401,8 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "task": "Look for listing and inquiries",
     "time": "",
     "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
+    "listingsCount": 5,
+    "status": "Completed"
   },
   {
     "id": "apg-20261103-2979",
@@ -99409,12 +99410,19 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 3,
     "date": "2026-11-03",
-    "assignedPerson": "ISHI",
-    "task": "Look for listing and inquiries",
+    "assignedPerson": "RAINEER",
+    "task": "Posting:",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "In progress"
+    "status": "Completed",
+    "details": [
+      "[x] Virtual Office",
+      "[x] Baguio, 100 Visita Highland",
+      "[x] *Parañaque, 200 San Dionisio",
+      "[x] Alabang, 36.43 Entrata Tower 1",
+      "[x] *Makati, 92 Stiles West Circuit"
+    ]
   },
   {
     "id": "apg-20261103-2980",
@@ -99422,23 +99430,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 3,
     "date": "2026-11-03",
-    "assignedPerson": "ISHI",
-    "task": "Posting",
+    "assignedPerson": "RAINEER",
+    "task": "Attended a mini seminar and orientation led by Sir Deign about the AI Workflow and using Jira for our tasks.",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "Completed",
-    "details": [
-      "Virtual Office",
-      "Quezon City, 1,200 Novaliches",
-      "Cavite, 24 Amadeo",
-      "Cavite, 50 Silang",
-      "BGC, Alveo 93sqm",
-      "Quezon City, 25-250 Brgy. Mariana",
-      "Las Piñas City, 10 Verdant Ave",
-      "Novaliches, 442 San Bartolome",
-      "Cebu City, Cebu Business Park"
-    ]
+    "status": "Completed"
   },
   {
     "id": "apg-20261103-2981",
@@ -99446,8 +99443,8 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 3,
     "date": "2026-11-03",
-    "assignedPerson": "ISHI",
-    "task": "Created and prepared an ID for the new intern.",
+    "assignedPerson": "RAINEER",
+    "task": "Cut and prepare birthday cards.",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
@@ -99459,8 +99456,8 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 3,
     "date": "2026-11-03",
-    "assignedPerson": "ISHI",
-    "task": "Seminar orientation with IT interns about using AI and meeting about other tasks.",
+    "assignedPerson": "RAINEER",
+    "task": "Completed Batch 13 of the APG Attendance System revisions, refining bathroom tap ID displays, key card animations, Payroll tab ordering, admin sign-in transitions, and tab highlights.",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
@@ -99472,8 +99469,8 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 3,
     "date": "2026-11-03",
-    "assignedPerson": "ISHI",
-    "task": "Prepared GCash QR codes for the new interns' allowance transactions.",
+    "assignedPerson": "RAINEER",
+    "task": "Finalized complete system documentation under REVISIONS (FINAL) with before-and-after comparisons.",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
@@ -99485,8 +99482,8 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 3,
     "date": "2026-11-03",
-    "assignedPerson": "ISHI",
-    "task": "Edited, printed, cut, and laminated an ID for the CEO’s family member.",
+    "assignedPerson": "RAINEER",
+    "task": "Backed up branches, merged into main, and published Pull Request Deign86/alpha-premier-attendance#26 (released as v0.2.30).",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
@@ -99498,8 +99495,8 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 3,
     "date": "2026-11-03",
-    "assignedPerson": "ISHI",
-    "task": "Cut and prepared birthday cards.",
+    "assignedPerson": "RAINEER",
+    "task": "Initiated UI overhaul 2 on the kiosk, featuring a gold-line header, glassy switches, a DTR pop-up, and adjusted text scaling for 150% laptops.",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
@@ -99512,6 +99509,108 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "day": 3,
     "date": "2026-11-03",
     "assignedPerson": "ISHI",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261103-2987",
+    "year": 2026,
+    "month": 11,
+    "day": 3,
+    "date": "2026-11-03",
+    "assignedPerson": "ISHI",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Virtual Office",
+      "[x] Quezon City, 1,200 Novaliches",
+      "[x] Cavite, 24 Amadeo",
+      "[x] *Cavite, 50 Silang",
+      "[x] BGC, Alveo 93sqm",
+      "[x] Quezon City, 25-250 Brgy. Mariana",
+      "[x] Las Piñas City, 10 Verdant Ave",
+      "[x] Novaliches, 442 San Bartolome",
+      "[x] Cebu City, Cebu Business Park"
+    ]
+  },
+  {
+    "id": "apg-20261103-2988",
+    "year": 2026,
+    "month": 11,
+    "day": 3,
+    "date": "2026-11-03",
+    "assignedPerson": "ISHI",
+    "task": "Created and prepared an ID for the new intern.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261103-2989",
+    "year": 2026,
+    "month": 11,
+    "day": 3,
+    "date": "2026-11-03",
+    "assignedPerson": "ISHI",
+    "task": "Seminar orientation with IT interns about using AI and meeting about other tasks.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261103-2990",
+    "year": 2026,
+    "month": 11,
+    "day": 3,
+    "date": "2026-11-03",
+    "assignedPerson": "ISHI",
+    "task": "Prepared GCash QR codes for the new interns' allowance transactions.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261103-2991",
+    "year": 2026,
+    "month": 11,
+    "day": 3,
+    "date": "2026-11-03",
+    "assignedPerson": "ISHI",
+    "task": "Edited, printed, cut, and laminated an ID for the CEO’s family member.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261103-2992",
+    "year": 2026,
+    "month": 11,
+    "day": 3,
+    "date": "2026-11-03",
+    "assignedPerson": "ISHI",
+    "task": "Cut and prepared birthday cards.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261103-2993",
+    "year": 2026,
+    "month": 11,
+    "day": 3,
+    "date": "2026-11-03",
+    "assignedPerson": "ISHI",
     "task": "Continued coding and improving the Virtual Office UI.",
     "time": "",
     "inquiriesCount": 0,
@@ -99519,7 +99618,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-2987",
+    "id": "apg-20261103-2994",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99532,7 +99631,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261103-2988",
+    "id": "apg-20261103-2995",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99545,7 +99644,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-2989",
+    "id": "apg-20261103-2996",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99558,7 +99657,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-2990",
+    "id": "apg-20261103-2997",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99571,7 +99670,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-2991",
+    "id": "apg-20261103-2998",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99584,7 +99683,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-2992",
+    "id": "apg-20261103-2999",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99597,7 +99696,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-2993",
+    "id": "apg-20261103-3000",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99610,7 +99709,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261103-2994",
+    "id": "apg-20261103-3001",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99622,13 +99721,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Manila, 140 North Caloocan",
-      "Manila, 250 Tondo 2nd floor",
-      "Manila, 300 Tondo 4th floor"
+      "[x] Manila, 140 North Caloocan",
+      "[x] Manila, 250 Tondo 2nd floor",
+      "[x] Manila, 300 Tondo 4th floor"
     ]
   },
   {
-    "id": "apg-20261103-2995",
+    "id": "apg-20261103-3002",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99641,7 +99740,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-2996",
+    "id": "apg-20261103-3003",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99654,7 +99753,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-2997",
+    "id": "apg-20261103-3004",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99667,7 +99766,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-2998",
+    "id": "apg-20261103-3005",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99680,7 +99779,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-2999",
+    "id": "apg-20261103-3006",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99693,7 +99792,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-3000",
+    "id": "apg-20261103-3007",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99705,12 +99804,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Pili, 200+ Pili Town Center, Centro/Town Proper • Camarines Sur",
-      "Quezon City, 21 Novaliches"
+      "[x] Pili, 200+ Pili Town Center, Centro/Town Proper • Camarines Sur",
+      "[x] Quezon City, 21 Novaliches"
     ]
   },
   {
-    "id": "apg-20261103-3001",
+    "id": "apg-20261103-3008",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99723,7 +99822,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-3002",
+    "id": "apg-20261103-3009",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99736,7 +99835,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-3003",
+    "id": "apg-20261103-3010",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99749,7 +99848,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-3004",
+    "id": "apg-20261103-3011",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99762,7 +99861,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-3005",
+    "id": "apg-20261103-3012",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99775,7 +99874,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-3006",
+    "id": "apg-20261103-3013",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99788,7 +99887,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-3007",
+    "id": "apg-20261103-3014",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99801,7 +99900,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-3008",
+    "id": "apg-20261103-3015",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99821,7 +99920,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     ]
   },
   {
-    "id": "apg-20261103-3009",
+    "id": "apg-20261103-3016",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99834,7 +99933,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-3010",
+    "id": "apg-20261103-3017",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99847,7 +99946,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-3011",
+    "id": "apg-20261103-3018",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -99859,100 +99958,9 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "BGC, 102.5 Burgos Circle",
-      "Makati City, 310 Poblacion"
+      "[x] *BGC, 102.5 Burgos Circle",
+      "[x] *Makati City, 310 Poblacion"
     ]
-  },
-  {
-    "id": "apg-20261103-3012",
-    "year": 2026,
-    "month": 11,
-    "day": 3,
-    "date": "2026-11-03",
-    "assignedPerson": "CJ",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261103-3013",
-    "year": 2026,
-    "month": 11,
-    "day": 3,
-    "date": "2026-11-03",
-    "assignedPerson": "CJ",
-    "task": "Posting",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261103-3014",
-    "year": 2026,
-    "month": 11,
-    "day": 3,
-    "date": "2026-11-03",
-    "assignedPerson": "CJ",
-    "task": "Used my developed app for creating ID of the new intern",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261103-3015",
-    "year": 2026,
-    "month": 11,
-    "day": 3,
-    "date": "2026-11-03",
-    "assignedPerson": "CJ",
-    "task": "Brainstormed with sir Lord",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261103-3016",
-    "year": 2026,
-    "month": 11,
-    "day": 3,
-    "date": "2026-11-03",
-    "assignedPerson": "CJ",
-    "task": "Continue developing APR Post-It",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261103-3017",
-    "year": 2026,
-    "month": 11,
-    "day": 3,
-    "date": "2026-11-03",
-    "assignedPerson": "CJ",
-    "task": "Helped my new co intern sir Prince how to use CR",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261103-3018",
-    "year": 2026,
-    "month": 11,
-    "day": 3,
-    "date": "2026-11-03",
-    "assignedPerson": "CJ",
-    "task": "Attended IT Meeting",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
   },
   {
     "id": "apg-20261103-3019",
@@ -99961,7 +99969,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "day": 3,
     "date": "2026-11-03",
     "assignedPerson": "CJ",
-    "task": "Participated in Marketing Audition",
+    "task": "Look for listing and inquiries",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
@@ -99974,7 +99982,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "day": 3,
     "date": "2026-11-03",
     "assignedPerson": "CJ",
-    "task": "Applied what sir Lord suggested in my system",
+    "task": "Posting",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
@@ -99987,7 +99995,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "day": 3,
     "date": "2026-11-03",
     "assignedPerson": "CJ",
-    "task": "Guided my co intern sir prince how to write an excuse letter",
+    "task": "Used my developed app for creating ID of the new intern",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
@@ -100000,7 +100008,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "day": 3,
     "date": "2026-11-03",
     "assignedPerson": "CJ",
-    "task": "Helped my Co intern ma’am ishi cut invitations",
+    "task": "Brainstormed with sir Lord",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
@@ -100012,11 +100020,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 3,
     "date": "2026-11-03",
-    "assignedPerson": "LORD",
-    "task": "Look for listing and inquiries",
+    "assignedPerson": "CJ",
+    "task": "Continue developing APR Post-It",
     "time": "",
     "inquiriesCount": 0,
-    "listingsCount": 2,
+    "listingsCount": 0,
     "status": "Completed"
   },
   {
@@ -100025,17 +100033,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 3,
     "date": "2026-11-03",
-    "assignedPerson": "LORD",
-    "task": "Posting",
+    "assignedPerson": "CJ",
+    "task": "Helped my new co intern sir Prince how to use CR",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "Completed",
-    "details": [
-      "Ortigas, 287",
-      "Pasig City, 110",
-      "Mandaluyong, 232.5"
-    ]
+    "status": "Completed"
   },
   {
     "id": "apg-20261103-3025",
@@ -100043,8 +100046,8 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 3,
     "date": "2026-11-03",
-    "assignedPerson": "LORD",
-    "task": "Attended Sir Deign’s mini-seminar / IT Meeting",
+    "assignedPerson": "CJ",
+    "task": "Attended IT Meeting",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
@@ -100056,8 +100059,8 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 3,
     "date": "2026-11-03",
-    "assignedPerson": "LORD",
-    "task": "Participated in a Marketing audition",
+    "assignedPerson": "CJ",
+    "task": "Participated in Marketing Audition",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
@@ -100069,8 +100072,8 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 3,
     "date": "2026-11-03",
-    "assignedPerson": "LORD",
-    "task": "Continued developing APR LISTING HUB",
+    "assignedPerson": "CJ",
+    "task": "Applied what sir Lord suggested in my system",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
@@ -100082,8 +100085,8 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 3,
     "date": "2026-11-03",
-    "assignedPerson": "LORD",
-    "task": "Suggested an edgecase about Sir CJ’s system",
+    "assignedPerson": "CJ",
+    "task": "Guided my co intern sir prince how to write an excuse letter",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
@@ -100095,8 +100098,8 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 3,
     "date": "2026-11-03",
-    "assignedPerson": "LORD",
-    "task": "Helped Sir Prince where and how to write and formulate an excuse letter.",
+    "assignedPerson": "CJ",
+    "task": "Helped my Co intern ma’am ishi cut invitations",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
@@ -100109,6 +100112,102 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "day": 3,
     "date": "2026-11-03",
     "assignedPerson": "LORD",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 2,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261103-3031",
+    "year": 2026,
+    "month": 11,
+    "day": 3,
+    "date": "2026-11-03",
+    "assignedPerson": "LORD",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Ortigas, 287",
+      "[x] Pasig City, 110",
+      "[x] Mandaluyong, 232.5"
+    ]
+  },
+  {
+    "id": "apg-20261103-3032",
+    "year": 2026,
+    "month": 11,
+    "day": 3,
+    "date": "2026-11-03",
+    "assignedPerson": "LORD",
+    "task": "Attended Sir Deign’s mini-seminar / IT Meeting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261103-3033",
+    "year": 2026,
+    "month": 11,
+    "day": 3,
+    "date": "2026-11-03",
+    "assignedPerson": "LORD",
+    "task": "Participated in a Marketing audition",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261103-3034",
+    "year": 2026,
+    "month": 11,
+    "day": 3,
+    "date": "2026-11-03",
+    "assignedPerson": "LORD",
+    "task": "Continued developing APR LISTING HUB",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261103-3035",
+    "year": 2026,
+    "month": 11,
+    "day": 3,
+    "date": "2026-11-03",
+    "assignedPerson": "LORD",
+    "task": "Suggested an edgecase about Sir CJ’s system",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261103-3036",
+    "year": 2026,
+    "month": 11,
+    "day": 3,
+    "date": "2026-11-03",
+    "assignedPerson": "LORD",
+    "task": "Helped Sir Prince where and how to write and formulate an excuse letter.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261103-3037",
+    "year": 2026,
+    "month": 11,
+    "day": 3,
+    "date": "2026-11-03",
+    "assignedPerson": "LORD",
     "task": "Helped Ma’am ishi cut birthday cards",
     "time": "",
     "inquiriesCount": 0,
@@ -100116,7 +100215,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261103-3031",
+    "id": "apg-20261103-3038",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -100129,7 +100228,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261103-3032",
+    "id": "apg-20261103-3039",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -100141,16 +100240,16 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Quezon, 400 Pinyahan",
-      "Quezon, 336 Duyan duyan",
-      "Quezon, 1350 Central",
-      "Quezon City, 229",
-      "Rizal, 36-40 Taytay",
-      "Antipolo, 520 Cupang"
+      "[x] Quezon, 400 Pinyahan",
+      "[x] *Quezon, 336 Duyan duyan",
+      "[x] *Quezon, 1350 Central",
+      "[x] Quezon City, 229",
+      "[x] *Rizal, 36-40 Taytay",
+      "[x] Antipolo, 520 Cupang"
     ]
   },
   {
-    "id": "apg-20261103-3033",
+    "id": "apg-20261103-3040",
     "year": 2026,
     "month": 11,
     "day": 3,
@@ -100163,7 +100262,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3034",
+    "id": "apg-20261104-3041",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100176,7 +100275,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261104-3035",
+    "id": "apg-20261104-3042",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100189,7 +100288,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261104-3036",
+    "id": "apg-20261104-3043",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100202,14 +100301,14 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress",
     "details": [
       "Negros Occidental, 50 Bacolod City (EXACT ADDRESS AVAILABLE UPON VIEWING)",
-      "Pasig, 247 Green Park Village",
+      "*Pasig, 247 Green Park Village",
       "Marikina, 30 Sta Elena",
       "Cavite, 2,500 Indang",
       "Mandaluyong, 464 Plainview"
     ]
   },
   {
-    "id": "apg-20261104-3037",
+    "id": "apg-20261104-3044",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100222,7 +100321,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3038",
+    "id": "apg-20261104-3045",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100234,14 +100333,14 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Parañaque, 17.76, 51.01 El Grande BF Homes",
-      "Parañaque, 30 Sapphire Seaview Park",
-      "Parañaque, 43 Moonwalk",
-      "Parañaque, 48, 61.5 The One Oasis Bldg"
+      "[x] Parañaque, 17.76, 51.01 El Grande BF Homes",
+      "[x] Parañaque, 30 Sapphire Seaview Park",
+      "[x] Parañaque, 43 Moonwalk",
+      "[x] Parañaque, 48, 61.5 The One Oasis Bldg"
     ]
   },
   {
-    "id": "apg-20261104-3039",
+    "id": "apg-20261104-3046",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100254,7 +100353,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3040",
+    "id": "apg-20261104-3047",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100267,7 +100366,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261104-3041",
+    "id": "apg-20261104-3048",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100280,20 +100379,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3042",
-    "year": 2026,
-    "month": 11,
-    "day": 4,
-    "date": "2026-11-04",
-    "assignedPerson": "FREDERIK",
-    "task": "Posting",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261104-3043",
+    "id": "apg-20261104-3049",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100312,106 +100398,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     ]
   },
   {
-    "id": "apg-20261104-3044",
-    "year": 2026,
-    "month": 11,
-    "day": 4,
-    "date": "2026-11-04",
-    "assignedPerson": "ARJEE",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261104-3045",
-    "year": 2026,
-    "month": 11,
-    "day": 4,
-    "date": "2026-11-04",
-    "assignedPerson": "ALLAENA",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261104-3046",
-    "year": 2026,
-    "month": 11,
-    "day": 4,
-    "date": "2026-11-04",
-    "assignedPerson": "ALLAENA",
-    "task": "Attended meeting about the Presello shoot tomorrow",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261104-3047",
-    "year": 2026,
-    "month": 11,
-    "day": 4,
-    "date": "2026-11-04",
-    "assignedPerson": "ALLAENA",
-    "task": "Posting",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed",
-    "details": [
-      "Aena Zobel",
-      "Marikina, 12 Sta. Elena",
-      "Cavite, 24 Amadeo",
-      "Pasig, 180 Caruncho Ave.",
-      "Quezon, 160.63 370 Retiro",
-      "Nicole Alpha",
-      "Makati, 56 Kroma Tower",
-      "Makati, 340 Barangay Bel-Air",
-      "Bulacan, 64 Sapang Palay",
-      "Makati, 49 Brgy. Poblacion",
-      "Pasig, 131.1 Richmonde Plaza",
-      "Pasig, 49 Shaw Blvd.",
-      "BGC, 7-24 Fort Palm Springs",
-      "Pasay, 151.56 Bay Prime"
-    ]
-  },
-  {
-    "id": "apg-20261104-3048",
-    "year": 2026,
-    "month": 11,
-    "day": 4,
-    "date": "2026-11-04",
-    "assignedPerson": "LORRAINE",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261104-3049",
-    "year": 2026,
-    "month": 11,
-    "day": 4,
-    "date": "2026-11-04",
-    "assignedPerson": "RAINEER",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
     "id": "apg-20261104-3050",
     "year": 2026,
     "month": 11,
     "day": 4,
     "date": "2026-11-04",
-    "assignedPerson": "ISHI",
+    "assignedPerson": "ARJEE",
     "task": "Look for listing and inquiries",
     "time": "",
     "inquiriesCount": 0,
@@ -100424,6 +100416,183 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 4,
     "date": "2026-11-04",
+    "assignedPerson": "ALLAENA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261104-3052",
+    "year": 2026,
+    "month": 11,
+    "day": 4,
+    "date": "2026-11-04",
+    "assignedPerson": "ALLAENA",
+    "task": "Attended meeting about the Presello shoot tomorrow",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261104-3053",
+    "year": 2026,
+    "month": 11,
+    "day": 4,
+    "date": "2026-11-04",
+    "assignedPerson": "ALLAENA",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Aena Zobel",
+      "[x] *Marikina, 12 Sta. Elena",
+      "[x] Cavite, 24 Amadeo",
+      "[x] Pasig, 180 Caruncho Ave.",
+      "[x] *Quezon, 160.63 370 Retiro",
+      "[x] Nicole Alpha",
+      "[x] *Makati, 56 Kroma Tower",
+      "[x] Makati, 340 Barangay Bel-Air",
+      "[x] Bulacan, 64 Sapang Palay",
+      "[x] *Makati, 49 Brgy. Poblacion",
+      "[x] Pasig, 131.1 Richmonde Plaza",
+      "[x] *Pasig, 49 Shaw Blvd.",
+      "[x] BGC, 7-24 Fort Palm Springs",
+      "[x] *Pasay, 151.56 Bay Prime"
+    ]
+  },
+  {
+    "id": "apg-20261104-3054",
+    "year": 2026,
+    "month": 11,
+    "day": 4,
+    "date": "2026-11-04",
+    "assignedPerson": "LORRAINE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261104-3055",
+    "year": 2026,
+    "month": 11,
+    "day": 4,
+    "date": "2026-11-04",
+    "assignedPerson": "RAINEER",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 3,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261104-3056",
+    "year": 2026,
+    "month": 11,
+    "day": 4,
+    "date": "2026-11-04",
+    "assignedPerson": "RAINEER",
+    "task": "Posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Virtual Office",
+      "[x] Cavite, 2,500 Indang",
+      "[x] Manila City, 28 Sampaloc (Metro Manila)"
+    ]
+  },
+  {
+    "id": "apg-20261104-3057",
+    "year": 2026,
+    "month": 11,
+    "day": 4,
+    "date": "2026-11-04",
+    "assignedPerson": "RAINEER",
+    "task": "Accommodated new internship applicants in the front desk.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261104-3058",
+    "year": 2026,
+    "month": 11,
+    "day": 4,
+    "date": "2026-11-04",
+    "assignedPerson": "RAINEER",
+    "task": "Completed UI overhaul 2 on the admin and Live Attendance pages, adding a gold-line header, glassy tabs, minimal switches, and 1280×640 display fitting.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261104-3059",
+    "year": 2026,
+    "month": 11,
+    "day": 4,
+    "date": "2026-11-04",
+    "assignedPerson": "RAINEER",
+    "task": "Streamlined the Payroll header into one row and fixed the backups sorting bug to display newest entries first.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261104-3060",
+    "year": 2026,
+    "month": 11,
+    "day": 4,
+    "date": "2026-11-04",
+    "assignedPerson": "RAINEER",
+    "task": "Published Pull Request Deign86/alpha-premier-attendance#27 (released as v0.2.31).",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261104-3061",
+    "year": 2026,
+    "month": 11,
+    "day": 4,
+    "date": "2026-11-04",
+    "assignedPerson": "RAINEER",
+    "task": "Resolved merge conflicts on Deign86/alpha-premier-attendance#28 (feat(voice): Bea voice v2) for release as v0.2.32.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261104-3062",
+    "year": 2026,
+    "month": 11,
+    "day": 4,
+    "date": "2026-11-04",
+    "assignedPerson": "ISHI",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261104-3063",
+    "year": 2026,
+    "month": 11,
+    "day": 4,
+    "date": "2026-11-04",
     "assignedPerson": "NARCISO",
     "task": "Look for listing and inquiries",
     "time": "",
@@ -100432,7 +100601,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261104-3052",
+    "id": "apg-20261104-3064",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100445,7 +100614,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261104-3053",
+    "id": "apg-20261104-3065",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100458,7 +100627,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261104-3054",
+    "id": "apg-20261104-3066",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100471,7 +100640,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261104-3055",
+    "id": "apg-20261104-3067",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100484,7 +100653,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261104-3056",
+    "id": "apg-20261104-3068",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100497,7 +100666,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261104-3057",
+    "id": "apg-20261104-3069",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100510,7 +100679,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261104-3058",
+    "id": "apg-20261104-3070",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100523,7 +100692,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261104-3059",
+    "id": "apg-20261104-3071",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100536,7 +100705,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3060",
+    "id": "apg-20261104-3072",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100549,7 +100718,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3061",
+    "id": "apg-20261104-3073",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100562,7 +100731,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3062",
+    "id": "apg-20261104-3074",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100575,7 +100744,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3063",
+    "id": "apg-20261104-3075",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100588,7 +100757,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3064",
+    "id": "apg-20261104-3076",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100601,7 +100770,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3065",
+    "id": "apg-20261104-3077",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100614,7 +100783,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3066",
+    "id": "apg-20261104-3078",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100627,7 +100796,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3067",
+    "id": "apg-20261104-3079",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100639,15 +100808,15 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Nueva Ecija, 90 Cabanatuan City (RATE NOT PROVIDED)",
-      "Octagon Subdivision, Pasig City",
-      "Pangasinan, 150 Daramuangan",
-      "Occidental Mindoro, 272 San Jose",
-      "Parañaque 68 (SouthPark)"
+      "[x] Nueva Ecija, 90 Cabanatuan City (RATE NOT PROVIDED)",
+      "[x] Octagon Subdivision, Pasig City",
+      "[x] Pangasinan, 150 Daramuangan",
+      "[x] Occidental Mindoro, 272 San Jose",
+      "[x] Parañaque 68 (SouthPark)"
     ]
   },
   {
-    "id": "apg-20261104-3068",
+    "id": "apg-20261104-3080",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100660,7 +100829,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3069",
+    "id": "apg-20261104-3081",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100673,7 +100842,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3070",
+    "id": "apg-20261104-3082",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100686,7 +100855,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3071",
+    "id": "apg-20261104-3083",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100699,7 +100868,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3072",
+    "id": "apg-20261104-3084",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100712,7 +100881,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3073",
+    "id": "apg-20261104-3085",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100725,7 +100894,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3074",
+    "id": "apg-20261104-3086",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100738,7 +100907,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3075",
+    "id": "apg-20261104-3087",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100751,7 +100920,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3076",
+    "id": "apg-20261104-3088",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100764,7 +100933,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3077",
+    "id": "apg-20261104-3089",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100777,7 +100946,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3078",
+    "id": "apg-20261104-3090",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100790,7 +100959,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3079",
+    "id": "apg-20261104-3091",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100802,14 +100971,14 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Mandaluyong, 1,3601",
-      "Cavite, 2500",
-      "Pasay City, 140",
-      "Mandaluyong, 165.48"
+      "[x] Mandaluyong, 1,3601",
+      "[x] Cavite, 2500",
+      "[x] Pasay City, 140",
+      "[x] Mandaluyong, 165.48"
     ]
   },
   {
-    "id": "apg-20261104-3080",
+    "id": "apg-20261104-3092",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100822,7 +100991,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3081",
+    "id": "apg-20261104-3093",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100834,11 +101003,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Asked for a second opinion about the would-be app icon for our Listing Hub system"
+      "[x] Asked for a second opinion about the would-be app icon for our Listing Hub system"
     ]
   },
   {
-    "id": "apg-20261104-3082",
+    "id": "apg-20261104-3094",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100851,7 +101020,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3083",
+    "id": "apg-20261104-3095",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100864,7 +101033,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261104-3084",
+    "id": "apg-20261104-3096",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100877,7 +101046,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261104-3085",
+    "id": "apg-20261104-3097",
     "year": 2026,
     "month": 11,
     "day": 4,
@@ -100889,14 +101058,14 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Caloocan City, 200 Brgy. Camarin",
-      "Pasig, 741 Acacia",
-      "Pasig, 741 Santolan",
-      "Pasig, 1245 Octagon"
+      "[x] Caloocan City, 200 Brgy. Camarin",
+      "[x] Pasig, 741 Acacia",
+      "[x] Pasig, 741 Santolan",
+      "[x] Pasig, 1245 Octagon"
     ]
   },
   {
-    "id": "apg-20261105-3086",
+    "id": "apg-20261105-3098",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -100909,7 +101078,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261105-3087",
+    "id": "apg-20261105-3099",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -100921,15 +101090,15 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Pasig, 741 Acacia",
-      "Makati, 300 Guadalupe Nuevo",
-      "2026 V3.0 NEW VIRTUAL OFFICE",
-      "Novaliches, 442 San Bartolome",
-      "Taguig, 1,000 Wawa"
+      "[x] Pasig, 741 Acacia",
+      "[x] Makati, 300 Guadalupe Nuevo",
+      "[x] 2026 V3.0 NEW VIRTUAL OFFICE",
+      "[x] Novaliches, 442 San Bartolome",
+      "[x] Taguig, 1,000 Wawa"
     ]
   },
   {
-    "id": "apg-20261105-3088",
+    "id": "apg-20261105-3100",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -100942,7 +101111,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3089",
+    "id": "apg-20261105-3101",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -100955,7 +101124,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261105-3090",
+    "id": "apg-20261105-3102",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -100968,7 +101137,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3091",
+    "id": "apg-20261105-3103",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -100981,7 +101150,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3092",
+    "id": "apg-20261105-3104",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -100994,7 +101163,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3093",
+    "id": "apg-20261105-3105",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101006,21 +101175,21 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Virtual Office 2026",
-      "Makati, 100 Singkamas",
-      "Quezon City, 653B EDSA Aurora Blvd.",
-      "Pasig City, 209.97 One San Miguel",
-      "Cavite, 294 Silang",
-      "Cebu, 22 Mandaue",
-      "Quezon City, 120 Cubao",
-      "Rizal, 3244 Binangonan",
-      "Novaliches, 442 San Bartolome",
-      "Quezon City, 1,200 Novaliches",
-      "BGC, 38.1 Trion Towers"
+      "[x] Virtual Office 2026",
+      "[x] Makati, 100 Singkamas",
+      "[x] Quezon City, 653B EDSA Aurora Blvd.",
+      "[x] Pasig City, 209.97 One San Miguel",
+      "[x] Cavite, 294 Silang",
+      "[x] Cebu, 22 Mandaue",
+      "[x] Quezon City, 120 Cubao",
+      "[x] Rizal, 3244 Binangonan",
+      "[x] Novaliches, 442 San Bartolome",
+      "[x] Quezon City, 1,200 Novaliches",
+      "[x] BGC, 38.1 Trion Towers"
     ]
   },
   {
-    "id": "apg-20261105-3094",
+    "id": "apg-20261105-3106",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101032,23 +101201,23 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Makati, 149-1100 Brgy. Bel-Air",
-      "Makati, 150-800 Legaspi",
-      "Makati, 175 Poblacion",
-      "Makati, 187.22 Salcedo Village",
-      "Makati, 198 Arnaiz Avenue",
-      "Makati, 240.43 Century Diamond Tower",
-      "Makati, 340 Barangay Bel-Air (Deleted)",
-      "Makati, 445 CBD",
-      "Makati, 452 Alveo Financial Tower",
-      "Makati, 657 Barangay Bel-Air (Deleted)",
-      "Makati, 740 400 The World Centre",
-      "Mandaluyong 5-831.73 Sunplaza / Shaw Plaza Building",
-      "Mandaluyong, 1360 Paragon Plaza"
+      "[x] Makati, 149-1100 Brgy. Bel-Air",
+      "[x] Makati, 150-800 Legaspi",
+      "[x] Makati, 175 Poblacion",
+      "[x] Makati, 187.22 Salcedo Village",
+      "[x] Makati, 198 Arnaiz Avenue",
+      "[x] Makati, 240.43 Century Diamond Tower",
+      "[x] Makati, 340 Barangay Bel-Air (Deleted)",
+      "[x] Makati, 445 CBD",
+      "[x] Makati, 452 Alveo Financial Tower",
+      "[x] Makati, 657 Barangay Bel-Air (Deleted)",
+      "[x] Makati, 740 400 The World Centre",
+      "[x] Mandaluyong 5-831.73 Sunplaza / Shaw Plaza Building",
+      "[x] Mandaluyong, 1360 Paragon Plaza"
     ]
   },
   {
-    "id": "apg-20261105-3095",
+    "id": "apg-20261105-3107",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101061,7 +101230,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3096",
+    "id": "apg-20261105-3108",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101073,15 +101242,15 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "(COMMERCIAL SPACE)",
-      "Parañaque, 70 Cabarrus corner Monserrat",
-      "Pasig, 23, 21.55 Palatiw",
-      "Parañaque, 155 Sapphire Seaview",
-      "Parañaque, 230.75 Sucat Road"
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Parañaque, 70 Cabarrus corner Monserrat",
+      "[x] *Pasig, 23, 21.55 Palatiw",
+      "[x] Parañaque, 155 Sapphire Seaview",
+      "[x] Parañaque, 230.75 Sucat Road"
     ]
   },
   {
-    "id": "apg-20261105-3097",
+    "id": "apg-20261105-3109",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101094,7 +101263,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3098",
+    "id": "apg-20261105-3110",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101107,185 +101276,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3099",
-    "year": 2026,
-    "month": 11,
-    "day": 5,
-    "date": "2026-11-05",
-    "assignedPerson": "FREDERIK",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261105-3100",
-    "year": 2026,
-    "month": 11,
-    "day": 5,
-    "date": "2026-11-05",
-    "assignedPerson": "FREDERIK",
-    "task": "Posting",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed",
-    "details": [
-      "Malabon, 60-80 Potrero",
-      "Manila, 28 Sampaloc",
-      "RIZAL, 100 Binangonan"
-    ]
-  },
-  {
-    "id": "apg-20261105-3101",
-    "year": 2026,
-    "month": 11,
-    "day": 5,
-    "date": "2026-11-05",
-    "assignedPerson": "FREDERIK",
-    "task": "Posting FB Page Album",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed",
-    "details": [
-      "(COMMERCIAL SPACE)",
-      "Antipolo, 40, 150 Hollywood Terraces"
-    ]
-  },
-  {
-    "id": "apg-20261105-3102",
-    "year": 2026,
-    "month": 11,
-    "day": 5,
-    "date": "2026-11-05",
-    "assignedPerson": "FREDERIK",
-    "task": "Production team for our marketing shoot",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261105-3103",
-    "year": 2026,
-    "month": 11,
-    "day": 5,
-    "date": "2026-11-05",
-    "assignedPerson": "ARJEE",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261105-3104",
-    "year": 2026,
-    "month": 11,
-    "day": 5,
-    "date": "2026-11-05",
-    "assignedPerson": "ARJEE",
-    "task": "Production team for our marketing shoot",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261105-3105",
-    "year": 2026,
-    "month": 11,
-    "day": 5,
-    "date": "2026-11-05",
-    "assignedPerson": "ARJEE",
-    "task": "Posting",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed",
-    "details": [
-      "Makati, 111.24 Corporate Center"
-    ]
-  },
-  {
-    "id": "apg-20261105-3106",
-    "year": 2026,
-    "month": 11,
-    "day": 5,
-    "date": "2026-11-05",
-    "assignedPerson": "ALLAENA",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 1,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261105-3107",
-    "year": 2026,
-    "month": 11,
-    "day": 5,
-    "date": "2026-11-05",
-    "assignedPerson": "ALLAENA",
-    "task": "Posting",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed",
-    "details": [
-      "Aena Zobel",
-      "Manila, 30 Tondo",
-      "Caloocan City, 20 A. Mabini St."
-    ]
-  },
-  {
-    "id": "apg-20261105-3108",
-    "year": 2026,
-    "month": 11,
-    "day": 5,
-    "date": "2026-11-05",
-    "assignedPerson": "ALLAENA",
-    "task": "Part of production team for marketing content shoot",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261105-3109",
-    "year": 2026,
-    "month": 11,
-    "day": 5,
-    "date": "2026-11-05",
-    "assignedPerson": "ALLAENA",
-    "task": "Participated in the video",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261105-3110",
-    "year": 2026,
-    "month": 11,
-    "day": 5,
-    "date": "2026-11-05",
-    "assignedPerson": "LORRAINE",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
     "id": "apg-20261105-3111",
     "year": 2026,
     "month": 11,
     "day": 5,
     "date": "2026-11-05",
-    "assignedPerson": "RAINEER",
+    "assignedPerson": "FREDERIK",
     "task": "Look for listing and inquiries",
     "time": "",
     "inquiriesCount": 0,
@@ -101298,6 +101294,192 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 5,
     "date": "2026-11-05",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Malabon, 60-80 Potrero",
+      "[x] Manila, 28 Sampaloc",
+      "[x] RIZAL, 100 Binangonan"
+    ]
+  },
+  {
+    "id": "apg-20261105-3113",
+    "year": 2026,
+    "month": 11,
+    "day": 5,
+    "date": "2026-11-05",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting FB Page Album",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Antipolo, 40, 150 Hollywood Terraces"
+    ]
+  },
+  {
+    "id": "apg-20261105-3114",
+    "year": 2026,
+    "month": 11,
+    "day": 5,
+    "date": "2026-11-05",
+    "assignedPerson": "FREDERIK",
+    "task": "Production team for our marketing shoot",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261105-3115",
+    "year": 2026,
+    "month": 11,
+    "day": 5,
+    "date": "2026-11-05",
+    "assignedPerson": "ARJEE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261105-3116",
+    "year": 2026,
+    "month": 11,
+    "day": 5,
+    "date": "2026-11-05",
+    "assignedPerson": "ARJEE",
+    "task": "Production team for our marketing shoot",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261105-3117",
+    "year": 2026,
+    "month": 11,
+    "day": 5,
+    "date": "2026-11-05",
+    "assignedPerson": "ARJEE",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Makati, 111.24 Corporate Center"
+    ]
+  },
+  {
+    "id": "apg-20261105-3118",
+    "year": 2026,
+    "month": 11,
+    "day": 5,
+    "date": "2026-11-05",
+    "assignedPerson": "ALLAENA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 1,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261105-3119",
+    "year": 2026,
+    "month": 11,
+    "day": 5,
+    "date": "2026-11-05",
+    "assignedPerson": "ALLAENA",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Aena Zobel",
+      "[x] *Manila, 30 Tondo",
+      "[x] *Caloocan City, 20 A. Mabini St."
+    ]
+  },
+  {
+    "id": "apg-20261105-3120",
+    "year": 2026,
+    "month": 11,
+    "day": 5,
+    "date": "2026-11-05",
+    "assignedPerson": "ALLAENA",
+    "task": "Part of production team for marketing content shoot",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261105-3121",
+    "year": 2026,
+    "month": 11,
+    "day": 5,
+    "date": "2026-11-05",
+    "assignedPerson": "ALLAENA",
+    "task": "Participated in the video",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261105-3122",
+    "year": 2026,
+    "month": 11,
+    "day": 5,
+    "date": "2026-11-05",
+    "assignedPerson": "LORRAINE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261105-3123",
+    "year": 2026,
+    "month": 11,
+    "day": 5,
+    "date": "2026-11-05",
+    "assignedPerson": "RAINEER",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 2,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261105-3124",
+    "year": 2026,
+    "month": 11,
+    "day": 5,
+    "date": "2026-11-05",
+    "assignedPerson": "RAINEER",
+    "task": "Participated in the video shoot for a marketing advertisement as one of the main actors.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261105-3125",
+    "year": 2026,
+    "month": 11,
+    "day": 5,
+    "date": "2026-11-05",
     "assignedPerson": "ISHI",
     "task": "Look for listing and inquiries",
     "time": "",
@@ -101306,7 +101488,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261105-3113",
+    "id": "apg-20261105-3126",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101319,7 +101501,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261105-3114",
+    "id": "apg-20261105-3127",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101332,7 +101514,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261105-3115",
+    "id": "apg-20261105-3128",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101345,7 +101527,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261105-3116",
+    "id": "apg-20261105-3129",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101358,7 +101540,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261105-3117",
+    "id": "apg-20261105-3130",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101371,7 +101553,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261105-3118",
+    "id": "apg-20261105-3131",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101384,7 +101566,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261105-3119",
+    "id": "apg-20261105-3132",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101397,7 +101579,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261105-3120",
+    "id": "apg-20261105-3133",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101410,7 +101592,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261105-3121",
+    "id": "apg-20261105-3134",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101423,7 +101605,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261105-3122",
+    "id": "apg-20261105-3135",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101435,12 +101617,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Makati City, 80 Legazpi Village,",
-      "Lapu-Lapu City, 73-500 Brgy. Agus (Cebu)"
+      "[x] Makati City, 80 Legazpi Village,",
+      "[x] Lapu-Lapu City, 73-500 Brgy. Agus (Cebu)"
     ]
   },
   {
-    "id": "apg-20261105-3123",
+    "id": "apg-20261105-3136",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101453,7 +101635,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3124",
+    "id": "apg-20261105-3137",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101466,7 +101648,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3125",
+    "id": "apg-20261105-3138",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101479,7 +101661,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3126",
+    "id": "apg-20261105-3139",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101492,7 +101674,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3127",
+    "id": "apg-20261105-3140",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101505,7 +101687,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3128",
+    "id": "apg-20261105-3141",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101518,7 +101700,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3129",
+    "id": "apg-20261105-3142",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101531,7 +101713,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3130",
+    "id": "apg-20261105-3143",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101544,7 +101726,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261105-3131",
+    "id": "apg-20261105-3144",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101556,12 +101738,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Manila, 400 Paco",
-      "VIRTUAL OFFICE 3.0"
+      "[x] Manila, 400 Paco",
+      "[x] VIRTUAL OFFICE 3.0"
     ]
   },
   {
-    "id": "apg-20261105-3132",
+    "id": "apg-20261105-3145",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101574,7 +101756,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3133",
+    "id": "apg-20261105-3146",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101587,7 +101769,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3134",
+    "id": "apg-20261105-3147",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101600,7 +101782,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3135",
+    "id": "apg-20261105-3148",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101613,7 +101795,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3136",
+    "id": "apg-20261105-3149",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101626,7 +101808,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3137",
+    "id": "apg-20261105-3150",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101638,11 +101820,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Metro Manila, 50-100 UP Diliman, Quezon Hall, Quezon City"
+      "[x] Metro Manila, 50-100 UP Diliman, Quezon Hall, Quezon City"
     ]
   },
   {
-    "id": "apg-20261105-3138",
+    "id": "apg-20261105-3151",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101655,7 +101837,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3139",
+    "id": "apg-20261105-3152",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101668,7 +101850,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3140",
+    "id": "apg-20261105-3153",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101681,7 +101863,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3141",
+    "id": "apg-20261105-3154",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101694,7 +101876,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3142",
+    "id": "apg-20261105-3155",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101706,12 +101888,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "2027 V3.0 NEW VIRTUAL OFFICE",
-      "Caloocan, 200 North"
+      "[x] 2027 V3.0 NEW VIRTUAL OFFICE",
+      "[x] Caloocan, 200 North"
     ]
   },
   {
-    "id": "apg-20261105-3143",
+    "id": "apg-20261105-3156",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101723,27 +101905,27 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Manila, 30 Tondo",
-      "Quezon City, 160.63, 370 Retiro",
-      "Laguna, 48 Calamba City",
-      "Laguna, 35-40 Calamba City",
-      "Caloocan City, 19-27 Brgy. Camarin",
-      "Caloocan City, 150 Brgy. Camarin",
-      "Caloocan City, 179 Grace Park West",
-      "Caloocan City, 200 Brgy. Camarin",
-      "Caloocan, 19-200 Ipil St.",
-      "Caloocan, 90-110 Bagong Silang",
-      "Caloocan, 240 Brgy. 126",
-      "Cavite, 25 Brgy. Milagrosa Carmona",
-      "Cavite, 40-45 General Trias",
-      "Cavite, 60  Dasmariñas City",
-      "Cavite, 73 Kawit",
-      "Cavite, 100 Bacoor",
-      "Cavite, 133.5 Rosario"
+      "[x] *Manila, 30 Tondo",
+      "[x] *Quezon City, 160.63, 370 Retiro",
+      "[x] Laguna, 48 Calamba City",
+      "[x] Laguna, 35-40 Calamba City",
+      "[x] Caloocan City, 19-27 Brgy. Camarin",
+      "[x] Caloocan City, 150 Brgy. Camarin",
+      "[x] Caloocan City, 179 Grace Park West",
+      "[x] Caloocan City, 200 Brgy. Camarin",
+      "[x] Caloocan, 19-200 Ipil St.",
+      "[x] Caloocan, 90-110 Bagong Silang",
+      "[x] Caloocan, 240 Brgy. 126",
+      "[x] Cavite, 25 Brgy. Milagrosa Carmona",
+      "[x] Cavite, 40-45 General Trias",
+      "[x] *Cavite, 60  Dasmariñas City",
+      "[x] Cavite, 73 Kawit",
+      "[x] *Cavite, 100 Bacoor",
+      "[x] *Cavite, 133.5 Rosario"
     ]
   },
   {
-    "id": "apg-20261105-3144",
+    "id": "apg-20261105-3157",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101756,7 +101938,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3145",
+    "id": "apg-20261105-3158",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101769,7 +101951,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3146",
+    "id": "apg-20261105-3159",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101782,7 +101964,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3147",
+    "id": "apg-20261105-3160",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101795,7 +101977,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3148",
+    "id": "apg-20261105-3161",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101808,7 +101990,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3149",
+    "id": "apg-20261105-3162",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101821,7 +102003,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3150",
+    "id": "apg-20261105-3163",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101834,7 +102016,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3151",
+    "id": "apg-20261105-3164",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101847,7 +102029,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3152",
+    "id": "apg-20261105-3165",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101860,7 +102042,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3153",
+    "id": "apg-20261105-3166",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101873,7 +102055,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261105-3154",
+    "id": "apg-20261105-3167",
     "year": 2026,
     "month": 11,
     "day": 5,
@@ -101885,14 +102067,14 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Metro Manila, 240 Almanza I, Las Piñas City",
-      "Novaliches, Quezon City",
-      "DAPITAN, SAMPALOC, MANILA",
-      "North Caloocan City, 22-25 Camarin (Metro Manila)"
+      "[x] Metro Manila, 240 Almanza I, Las Piñas City",
+      "[x] Novaliches, Quezon City",
+      "[x] DAPITAN, SAMPALOC, MANILA",
+      "[x] North Caloocan City, 22-25 Camarin (Metro Manila)"
     ]
   },
   {
-    "id": "apg-20261106-3155",
+    "id": "apg-20261106-3168",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -101905,7 +102087,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261106-3156",
+    "id": "apg-20261106-3169",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -101925,7 +102107,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     ]
   },
   {
-    "id": "apg-20261106-3157",
+    "id": "apg-20261106-3170",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -101942,7 +102124,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     ]
   },
   {
-    "id": "apg-20261106-3158",
+    "id": "apg-20261106-3171",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -101955,7 +102137,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261106-3159",
+    "id": "apg-20261106-3172",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -101968,7 +102150,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261106-3160",
+    "id": "apg-20261106-3173",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -101980,13 +102162,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "(VIRTUAL OFFICE & MARKETING INTERN)",
-      "Pasig, Ortigas Tektite Tower",
-      "Pasig, Ortigas Tektite Tower"
+      "[x] (VIRTUAL OFFICE & MARKETING INTERN)",
+      "[x] Pasig, Ortigas Tektite Tower",
+      "[x] Pasig, Ortigas Tektite Tower"
     ]
   },
   {
-    "id": "apg-20261106-3161",
+    "id": "apg-20261106-3174",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -101998,13 +102180,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Parañaque, 75 Moonwalk",
-      "Parañaque, 230.75 Sucat Road",
-      "Paranaque, 234 Sapphire Seaview Park"
+      "[x] Parañaque, 75 Moonwalk",
+      "[x] Parañaque, 230.75 Sucat Road",
+      "[x] Paranaque, 234 Sapphire Seaview Park"
     ]
   },
   {
-    "id": "apg-20261106-3162",
+    "id": "apg-20261106-3175",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102017,7 +102199,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3163",
+    "id": "apg-20261106-3176",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102030,7 +102212,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261106-3164",
+    "id": "apg-20261106-3177",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102042,16 +102224,16 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "(WAREHOUSE)",
-      "Calamba, 500 Canlubang",
-      "Bulacan, 1257 Marilao",
-      "(COMMERCIAL SPACE)",
-      "Pasig, 23, 21.55 Palatiw",
-      "San Pedro, 224 Pacita Complex (Laguna)"
+      "[x] (WAREHOUSE)",
+      "[x] Calamba, 500 Canlubang",
+      "[x] Bulacan, 1257 Marilao",
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Pasig, 23, 21.55 Palatiw",
+      "[x] San Pedro, 224 Pacita Complex (Laguna)"
     ]
   },
   {
-    "id": "apg-20261106-3165",
+    "id": "apg-20261106-3178",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102064,7 +102246,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3166",
+    "id": "apg-20261106-3179",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102077,7 +102259,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3167",
+    "id": "apg-20261106-3180",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102089,11 +102271,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Makati, 139 Salcedo Village"
+      "[x] Makati, 139 Salcedo Village"
     ]
   },
   {
-    "id": "apg-20261106-3168",
+    "id": "apg-20261106-3181",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102105,11 +102287,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Taguig, 386 Vista Mall"
+      "[x] Taguig, 386 Vista Mall"
     ]
   },
   {
-    "id": "apg-20261106-3169",
+    "id": "apg-20261106-3182",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102122,7 +102304,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261106-3170",
+    "id": "apg-20261106-3183",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102135,7 +102317,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3171",
+    "id": "apg-20261106-3184",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102147,13 +102329,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Nicole Alpha",
-      "Makati City, 65 San Antonio Village,",
-      "Ortigas East,  243.76 The Glaston Tower"
+      "[x] Nicole Alpha",
+      "[x] Makati City, 65 San Antonio Village,",
+      "[x] Ortigas East,  243.76 The Glaston Tower"
     ]
   },
   {
-    "id": "apg-20261106-3172",
+    "id": "apg-20261106-3185",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102166,181 +102348,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3173",
-    "year": 2026,
-    "month": 11,
-    "day": 6,
-    "date": "2026-11-06",
-    "assignedPerson": "LORRAINE",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261106-3174",
-    "year": 2026,
-    "month": 11,
-    "day": 6,
-    "date": "2026-11-06",
-    "assignedPerson": "RAINEER",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261106-3175",
-    "year": 2026,
-    "month": 11,
-    "day": 6,
-    "date": "2026-11-06",
-    "assignedPerson": "ISHI",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261106-3176",
-    "year": 2026,
-    "month": 11,
-    "day": 6,
-    "date": "2026-11-06",
-    "assignedPerson": "NARCISO",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 4,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261106-3177",
-    "year": 2026,
-    "month": 11,
-    "day": 6,
-    "date": "2026-11-06",
-    "assignedPerson": "NARCISO",
-    "task": "Fix StripLight",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261106-3178",
-    "year": 2026,
-    "month": 11,
-    "day": 6,
-    "date": "2026-11-06",
-    "assignedPerson": "NARCISO",
-    "task": "Reformatted pcs with sir raph",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261106-3179",
-    "year": 2026,
-    "month": 11,
-    "day": 6,
-    "date": "2026-11-06",
-    "assignedPerson": "NARCISO",
-    "task": "Collected bags in sir mark’s car",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261106-3180",
-    "year": 2026,
-    "month": 11,
-    "day": 6,
-    "date": "2026-11-06",
-    "assignedPerson": "NARCISO",
-    "task": "Called Clients",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261106-3181",
-    "year": 2026,
-    "month": 11,
-    "day": 6,
-    "date": "2026-11-06",
-    "assignedPerson": "NARCISO",
-    "task": "Finalized sir mark’s calling card",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261106-3182",
-    "year": 2026,
-    "month": 11,
-    "day": 6,
-    "date": "2026-11-06",
-    "assignedPerson": "NARCISO",
-    "task": "Fixed the tv and spotify",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261106-3183",
-    "year": 2026,
-    "month": 11,
-    "day": 6,
-    "date": "2026-11-06",
-    "assignedPerson": "NARCISO",
-    "task": "Set up nanay’s tv",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261106-3184",
-    "year": 2026,
-    "month": 11,
-    "day": 6,
-    "date": "2026-11-06",
-    "assignedPerson": "NARCISO",
-    "task": "Collected Parcels",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261106-3185",
-    "year": 2026,
-    "month": 11,
-    "day": 6,
-    "date": "2026-11-06",
-    "assignedPerson": "JHON",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
     "id": "apg-20261106-3186",
     "year": 2026,
     "month": 11,
     "day": 6,
     "date": "2026-11-06",
-    "assignedPerson": "SOPHIA",
+    "assignedPerson": "LORRAINE",
     "task": "Look for listing and inquiries",
     "time": "",
     "inquiriesCount": 0,
@@ -102353,6 +102366,201 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 6,
     "date": "2026-11-06",
+    "assignedPerson": "RAINEER",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261106-3188",
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "date": "2026-11-06",
+    "assignedPerson": "ISHI",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261106-3189",
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "date": "2026-11-06",
+    "assignedPerson": "NARCISO",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 4,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261106-3190",
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "date": "2026-11-06",
+    "assignedPerson": "NARCISO",
+    "task": "Fix StripLight",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261106-3191",
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "date": "2026-11-06",
+    "assignedPerson": "NARCISO",
+    "task": "Reformatted pcs with sir raph",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261106-3192",
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "date": "2026-11-06",
+    "assignedPerson": "NARCISO",
+    "task": "Collected bags in sir mark’s car",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261106-3193",
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "date": "2026-11-06",
+    "assignedPerson": "NARCISO",
+    "task": "Called Clients",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261106-3194",
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "date": "2026-11-06",
+    "assignedPerson": "NARCISO",
+    "task": "Finalized sir mark’s calling card",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261106-3195",
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "date": "2026-11-06",
+    "assignedPerson": "NARCISO",
+    "task": "Fixed the tv and spotify",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261106-3196",
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "date": "2026-11-06",
+    "assignedPerson": "NARCISO",
+    "task": "Set up nanay’s tv",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261106-3197",
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "date": "2026-11-06",
+    "assignedPerson": "NARCISO",
+    "task": "Collected Parcels",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261106-3198",
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "date": "2026-11-06",
+    "assignedPerson": "JHON",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261106-3199",
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "date": "2026-11-06",
+    "assignedPerson": "JHON",
+    "task": "Contacted potential listings via call and SMS (using the leads provided by Sir Deign) to inquire if they are open to working with brokers.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261106-3200",
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "date": "2026-11-06",
+    "assignedPerson": "JHON",
+    "task": "Followed up with property owners via call and SMS to update and verify the current status of their properties.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261106-3201",
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "date": "2026-11-06",
+    "assignedPerson": "SOPHIA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261106-3202",
+    "year": 2026,
+    "month": 11,
+    "day": 6,
+    "date": "2026-11-06",
     "assignedPerson": "SOPHIA",
     "task": "Posting",
     "time": "",
@@ -102360,14 +102568,14 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Marikina City, 80 Brgy. Calumpang (Metro Manila)",
-      "VIRTUAL OFFICE 3.0",
-      "Marikina, 800 Parang",
-      "Marikina, 2707 Fortune"
+      "[x] Marikina City, 80 Brgy. Calumpang (Metro Manila)",
+      "[x] VIRTUAL OFFICE 3.0",
+      "[x] Marikina, 800 Parang",
+      "[x] Marikina, 2707 Fortune"
     ]
   },
   {
-    "id": "apg-20261106-3188",
+    "id": "apg-20261106-3203",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102380,7 +102588,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3189",
+    "id": "apg-20261106-3204",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102393,7 +102601,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3190",
+    "id": "apg-20261106-3205",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102406,7 +102614,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3191",
+    "id": "apg-20261106-3206",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102418,11 +102626,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Pinugay Road, 55 Sitio kapatagan"
+      "[x] Pinugay Road, 55 Sitio kapatagan"
     ]
   },
   {
-    "id": "apg-20261106-3192",
+    "id": "apg-20261106-3207",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102435,7 +102643,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3193",
+    "id": "apg-20261106-3208",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102448,7 +102656,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3194",
+    "id": "apg-20261106-3209",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102461,7 +102669,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3195",
+    "id": "apg-20261106-3210",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102474,7 +102682,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3196",
+    "id": "apg-20261106-3211",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102486,14 +102694,14 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "2027 V3.0 NEW VIRTUAL OFFICE",
-      "Cavite, 2,500 Indang",
-      "Caloocan, 218  Sta. Quiteria",
-      "Novaliches, 442 San Bartolome"
+      "[x] 2027 V3.0 NEW VIRTUAL OFFICE",
+      "[x] Cavite, 2,500 Indang",
+      "[x] Caloocan, 218  Sta. Quiteria",
+      "[x] Novaliches, 442 San Bartolome"
     ]
   },
   {
-    "id": "apg-20261106-3197",
+    "id": "apg-20261106-3212",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102505,15 +102713,15 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Cavite, 43-210 Bacoor",
-      "Cavite, 1000 Mendez",
-      "Cebu, 40 Cordova",
-      "Cavite, 240 Dasmariñas City",
-      "Cavite, 300 Imus"
+      "[x] *Cavite, 43-210 Bacoor",
+      "[x] *Cavite, 1000 Mendez",
+      "[x] Cebu, 40 Cordova",
+      "[x] *Cavite, 240 Dasmariñas City",
+      "[x] *Cavite, 300 Imus"
     ]
   },
   {
-    "id": "apg-20261106-3198",
+    "id": "apg-20261106-3213",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102526,7 +102734,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3199",
+    "id": "apg-20261106-3214",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102539,7 +102747,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3200",
+    "id": "apg-20261106-3215",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102552,7 +102760,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3201",
+    "id": "apg-20261106-3216",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102565,7 +102773,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3202",
+    "id": "apg-20261106-3217",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102578,7 +102786,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3203",
+    "id": "apg-20261106-3218",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102591,7 +102799,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3204",
+    "id": "apg-20261106-3219",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102604,7 +102812,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3205",
+    "id": "apg-20261106-3220",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102617,7 +102825,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3206",
+    "id": "apg-20261106-3221",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102630,7 +102838,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3207",
+    "id": "apg-20261106-3222",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102643,7 +102851,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3208",
+    "id": "apg-20261106-3223",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102656,7 +102864,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3209",
+    "id": "apg-20261106-3224",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102669,7 +102877,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3210",
+    "id": "apg-20261106-3225",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102681,17 +102889,17 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Muntin Lupa City, 2,076 ( Commerce Ave. cor East Asia Drive Filinvest Corporate City Alabang)",
-      "Novaliches, Quezon City",
-      "Occidental Mindoro, 272 San Jose",
-      "Indang, Cavite",
-      "Marilao, 140 Brgy. Loma de Gato (Bulacan)",
-      "Quezon City, Metro Manila",
-      "Negros Occidental, 27.5 Valladolid National Highway"
+      "[x] Muntin Lupa City, 2,076 ( Commerce Ave. cor East Asia Drive Filinvest Corporate City Alabang)",
+      "[x] Novaliches, Quezon City",
+      "[x] Occidental Mindoro, 272 San Jose",
+      "[x] Indang, Cavite",
+      "[x] Marilao, 140 Brgy. Loma de Gato (Bulacan)",
+      "[x] Quezon City, Metro Manila",
+      "[x] Negros Occidental, 27.5 Valladolid National Highway"
     ]
   },
   {
-    "id": "apg-20261106-3211",
+    "id": "apg-20261106-3226",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102704,7 +102912,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3212",
+    "id": "apg-20261106-3227",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102717,7 +102925,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3213",
+    "id": "apg-20261106-3228",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102730,7 +102938,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3214",
+    "id": "apg-20261106-3229",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102743,7 +102951,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3215",
+    "id": "apg-20261106-3230",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102756,7 +102964,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3216",
+    "id": "apg-20261106-3231",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102768,11 +102976,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Give suggestions to iprove sir Lord’s system"
+      "[x] Give suggestions to iprove sir Lord’s system"
     ]
   },
   {
-    "id": "apg-20261106-3217",
+    "id": "apg-20261106-3232",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102785,7 +102993,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3218",
+    "id": "apg-20261106-3233",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102798,7 +103006,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3219",
+    "id": "apg-20261106-3234",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102811,7 +103019,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3220",
+    "id": "apg-20261106-3235",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102824,7 +103032,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3221",
+    "id": "apg-20261106-3236",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102837,7 +103045,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3222",
+    "id": "apg-20261106-3237",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102850,7 +103058,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3223",
+    "id": "apg-20261106-3238",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102863,7 +103071,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3224",
+    "id": "apg-20261106-3239",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102875,14 +103083,14 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Makati, 150-800",
-      "V3",
-      "Mandaluyong 244.50",
-      "Makati, 175"
+      "[x] Makati, 150-800",
+      "[x] V3",
+      "[x] Mandaluyong 244.50",
+      "[x] Makati, 175"
     ]
   },
   {
-    "id": "apg-20261106-3225",
+    "id": "apg-20261106-3240",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102894,13 +103102,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Suggested ideas on how to further improve the promotional video sir Prince’s creating",
-      "Checked on sir Prince and sir CJ on their progress and ideas about the video, including its flows and design",
-      "Finished the task by sir Deign for the promotional video"
+      "[x] Suggested ideas on how to further improve the promotional video sir Prince’s creating",
+      "[x] Checked on sir Prince and sir CJ on their progress and ideas about the video, including its flows and design",
+      "[x] Finished the task by sir Deign for the promotional video"
     ]
   },
   {
-    "id": "apg-20261106-3226",
+    "id": "apg-20261106-3241",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102912,12 +103120,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Took sir CJ’s suggestion and applied it to my system",
-      "Had sir Prince install my APR Listing HUB for testing and use"
+      "[x] Took sir CJ’s suggestion and applied it to my system",
+      "[x] Had sir Prince install my APR Listing HUB for testing and use"
     ]
   },
   {
-    "id": "apg-20261106-3227",
+    "id": "apg-20261106-3242",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102930,7 +103138,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3228",
+    "id": "apg-20261106-3243",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102943,7 +103151,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3229",
+    "id": "apg-20261106-3244",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102956,7 +103164,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3230",
+    "id": "apg-20261106-3245",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102969,7 +103177,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261106-3231",
+    "id": "apg-20261106-3246",
     "year": 2026,
     "month": 11,
     "day": 6,
@@ -102982,7 +103190,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3232",
+    "id": "apg-20261109-3247",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -102995,7 +103203,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3233",
+    "id": "apg-20261109-3248",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103008,7 +103216,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3234",
+    "id": "apg-20261109-3249",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103021,7 +103229,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3235",
+    "id": "apg-20261109-3250",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103034,7 +103242,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3236",
+    "id": "apg-20261109-3251",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103047,7 +103255,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3237",
+    "id": "apg-20261109-3252",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103059,14 +103267,14 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Virtual Office 2026",
-      "Rizal, 430 Cainta",
-      "Quezon City, 120 Pasong Tamo",
-      "Cavite, 60-70 Imus"
+      "[x] Virtual Office 2026",
+      "[x] Rizal, 430 Cainta",
+      "[x] Quezon City, 120 Pasong Tamo",
+      "[x] Cavite, 60-70 Imus"
     ]
   },
   {
-    "id": "apg-20261109-3238",
+    "id": "apg-20261109-3253",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103078,63 +103286,63 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Mandaluyong, 12.33, 13, 11.67 etc. Greenhills East (Deleted)",
-      "Mandaluyong, 29.62 Shaw Boulevard",
-      "Mandaluyong, 56 80 Shaw Boulevard",
-      "Mandaluyong, 232.5 Peaksun Bldg (Deleted)",
-      "Mandaluyong, 244.50 (Deleted)",
-      "Mandaluyong, 244.50 Greenhills East (Deleted)",
-      "Mandaluyong, 350-400 Greenhills East (Deleted)",
-      "Mandaluyong, 831.73 Greenhills East (Deleted)",
-      "Manila City, 124 Brgy. 696 (Malate)",
-      "Manila City, 753.63 Brgy. 289 (Binondo)",
-      "Manila, 753.63 3rd Floor, Yuchengco Tower 1 (Deleted)",
-      "Manila, 15 Sta. Ana",
-      "Manila, 48 Malate",
-      "Manila, 101-780 Malate",
-      "Manila, 122 Sta. Cruz",
-      "Manila, 124 Malate",
-      "Manila, 158-698, Ermita",
-      "Caloocan, 177-200 Ipil Street",
-      "Manila, 300 Sta. Mesa",
-      "Marikina, 70 Concepcion Uno (Deleted)",
-      "Marikina, 30 Sta. Elena",
-      "Marikina, 45 Bugallon Street",
-      "Marikina, 70 Concepcion Uno",
-      "Marikina, 75 San Roque",
-      "Marikina, 139 32 Malanday",
-      "Olongapo City, 22 SBMA",
-      "Ortigas 180-2026 One Corporate Plaza (Deleted)",
-      "Ortigas 599 One Corporate (moved to Ortigas, 180.92-2026.92 One Corporate)",
-      "Ortigas 787 One Corporate (moved to Ortigas, 180.92-2026.92 One Corporate)",
-      "Ortigas Center,  63.13 Brgy San Antonio",
-      "Ortigas Center, 26 AIC Tower",
-      "Ortigas East, 243.76 The Glaston Tower",
-      "Ortigas, 1217 Wynsum Corporate Plaza",
-      "Ortigas, 206-489 Exquadra Tower",
-      "Ortigas, 287 Wynhotel",
-      "Ortigas, 575 Wynsum Corporate Plaza",
-      "Ortigas, 1900 Wynsum Corporate Plaza",
-      "Pangasinan, 18 San Carlos (Deleted)",
-      "Pangasinan, 36 Mangatarem Poblacion",
-      "Pangasinan, 150 Rosales",
-      "Pangasinan, 350 Lingayen",
-      "Paranaque, 29-34 Sapphire Seaview Park",
-      "Paranaque, 155 Sapphire Seaview Park",
-      "Paranaque, 45 BF Homes",
-      "Pasay City, 101–2400+",
-      "Pasay City, 140 Gil Puyat",
-      "Pasay City, 80 140 Brgy. 76 (Metro Manila)",
-      "Pasay City, 123 Gil Puyat",
-      "Ortigas Center, 37-475 St. Francis Square",
-      "Pasig City, 110 Tektite (Brgy. San Antonio)",
-      "Ortigas Center, 124 San Miguel Avenue",
-      "Pasig City, 162.67 580.15 Brgy. San Antonio (Metro Manila)",
-      "Pasig City, 198 Brgy. San Antonio"
+      "[x] Mandaluyong, 12.33, 13, 11.67 etc. Greenhills East (Deleted)",
+      "[x] Mandaluyong, 29.62 Shaw Boulevard",
+      "[x] Mandaluyong, 56 80 Shaw Boulevard",
+      "[x] Mandaluyong, 232.5 Peaksun Bldg (Deleted)",
+      "[x] Mandaluyong, 244.50 (Deleted)",
+      "[x] Mandaluyong, 244.50 Greenhills East (Deleted)",
+      "[x] Mandaluyong, 350-400 Greenhills East (Deleted)",
+      "[x] Mandaluyong, 831.73 Greenhills East (Deleted)",
+      "[x] Manila City, 124 Brgy. 696 (Malate)",
+      "[x] Manila City, 753.63 Brgy. 289 (Binondo)",
+      "[x] Manila, 753.63 3rd Floor, Yuchengco Tower 1 (Deleted)",
+      "[x] Manila, 15 Sta. Ana",
+      "[x] Manila, 48 Malate",
+      "[x] Manila, 101-780 Malate",
+      "[x] Manila, 122 Sta. Cruz",
+      "[x] Manila, 124 Malate",
+      "[x] Manila, 158-698, Ermita",
+      "[x] Caloocan, 177-200 Ipil Street",
+      "[x] Manila, 300 Sta. Mesa",
+      "[x] Marikina, 70 Concepcion Uno (Deleted)",
+      "[x] Marikina, 30 Sta. Elena",
+      "[x] Marikina, 45 Bugallon Street",
+      "[x] Marikina, 70 Concepcion Uno",
+      "[x] Marikina, 75 San Roque",
+      "[x] Marikina, 139 32 Malanday",
+      "[x] Olongapo City, 22 SBMA",
+      "[x] Ortigas 180-2026 One Corporate Plaza (Deleted)",
+      "[x] Ortigas 599 One Corporate (moved to Ortigas, 180.92-2026.92 One Corporate)",
+      "[x] Ortigas 787 One Corporate (moved to Ortigas, 180.92-2026.92 One Corporate)",
+      "[x] Ortigas Center,  63.13 Brgy San Antonio",
+      "[x] Ortigas Center, 26 AIC Tower",
+      "[x] Ortigas East, 243.76 The Glaston Tower",
+      "[x] Ortigas, 1217 Wynsum Corporate Plaza",
+      "[x] Ortigas, 206-489 Exquadra Tower",
+      "[x] Ortigas, 287 Wynhotel",
+      "[x] Ortigas, 575 Wynsum Corporate Plaza",
+      "[x] Ortigas, 1900 Wynsum Corporate Plaza",
+      "[x] Pangasinan, 18 San Carlos (Deleted)",
+      "[x] Pangasinan, 36 Mangatarem Poblacion",
+      "[x] Pangasinan, 150 Rosales",
+      "[x] Pangasinan, 350 Lingayen",
+      "[x] Paranaque, 29-34 Sapphire Seaview Park",
+      "[x] Paranaque, 155 Sapphire Seaview Park",
+      "[x] Paranaque, 45 BF Homes",
+      "[x] Pasay City, 101–2400+",
+      "[x] Pasay City, 140 Gil Puyat",
+      "[x] Pasay City, 80 140 Brgy. 76 (Metro Manila)",
+      "[x] Pasay City, 123 Gil Puyat",
+      "[x] Ortigas Center, 37-475 St. Francis Square",
+      "[x] Pasig City, 110 Tektite (Brgy. San Antonio)",
+      "[x] Ortigas Center, 124 San Miguel Avenue",
+      "[x] Pasig City, 162.67 580.15 Brgy. San Antonio (Metro Manila)",
+      "[x] Pasig City, 198 Brgy. San Antonio"
     ]
   },
   {
-    "id": "apg-20261109-3239",
+    "id": "apg-20261109-3254",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103147,7 +103355,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3240",
+    "id": "apg-20261109-3255",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103159,16 +103367,16 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "(COMMERCIAL SPACE)",
-      "Parañaque, 240 BF Homes",
-      "Pasig, Ortigas Tektite Tower",
-      "Parañaque, 302 Sapphire Seaview Park",
-      "Pasay City, 150 Taft Avenue",
-      "Pasay City, 150 Taft Avenue"
+      "[x] (COMMERCIAL SPACE)``````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````",
+      "[x] Parañaque, 240 BF Homes",
+      "[x] Pasig, Ortigas Tektite Tower",
+      "[x] Parañaque, 302 Sapphire Seaview Park",
+      "[x] Pasay City, 150 Taft Avenue",
+      "[x] Pasay City, 150 Taft Avenue"
     ]
   },
   {
-    "id": "apg-20261109-3241",
+    "id": "apg-20261109-3256",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103181,7 +103389,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3242",
+    "id": "apg-20261109-3257",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103194,7 +103402,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3243",
+    "id": "apg-20261109-3258",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103207,20 +103415,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3244",
-    "year": 2026,
-    "month": 11,
-    "day": 9,
-    "date": "2026-11-09",
-    "assignedPerson": "MARICON",
-    "task": "Sir markaskme to wrapped a gift for her daughter.",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261109-3245",
+    "id": "apg-20261109-3259",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103233,7 +103428,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3246",
+    "id": "apg-20261109-3260",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103245,17 +103440,17 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "(COMMERCIAL SPACE)",
-      "Bulacan, 94 Sta. Maria Pulong Buhangin",
-      "Quezon City, 180 Sta. Mesa Heights",
-      "Malabon, 237 Panghulo",
-      "Bulacan, 250 Marilao Meralco Village",
-      "(WAREHOUSE)",
-      "Caloocan 130 Amparo"
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Bulacan, 94 Sta. Maria Pulong Buhangin",
+      "[x] Quezon City, 180 Sta. Mesa Heights",
+      "[x] Malabon, 237 Panghulo",
+      "[x] Bulacan, 250 Marilao Meralco Village",
+      "[x] (WAREHOUSE)",
+      "[x] Caloocan 130 Amparo"
     ]
   },
   {
-    "id": "apg-20261109-3247",
+    "id": "apg-20261109-3261",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103267,13 +103462,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Bulacan, 94 Sta. Maria Pulong Buhangin",
-      "Malabon, 237 Panghulo",
-      "Caloocan, 130 Amparo"
+      "[x] Bulacan, 94 Sta. Maria Pulong Buhangin",
+      "[x] Malabon, 237 Panghulo",
+      "[x] Caloocan, 130 Amparo"
     ]
   },
   {
-    "id": "apg-20261109-3248",
+    "id": "apg-20261109-3262",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103286,7 +103481,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3249",
+    "id": "apg-20261109-3263",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103299,7 +103494,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3250",
+    "id": "apg-20261109-3264",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103312,7 +103507,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3251",
+    "id": "apg-20261109-3265",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103325,7 +103520,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3252",
+    "id": "apg-20261109-3266",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103338,7 +103533,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3253",
+    "id": "apg-20261109-3267",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103350,13 +103545,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Quezon, 48 Galas",
-      "Quezon, 62.5 Cubao",
-      "Quezon, 80 Novaliches"
+      "[x] Quezon, 48 Galas",
+      "[x] Quezon, 62.5 Cubao",
+      "[x] Quezon, 80 Novaliches"
     ]
   },
   {
-    "id": "apg-20261109-3254",
+    "id": "apg-20261109-3268",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103369,7 +103564,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3255",
+    "id": "apg-20261109-3269",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103382,7 +103577,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3256",
+    "id": "apg-20261109-3270",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103395,7 +103590,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3257",
+    "id": "apg-20261109-3271",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103408,7 +103603,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3258",
+    "id": "apg-20261109-3272",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103420,16 +103615,16 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Aena Zobel",
-      "Makati City, 212 Makati Cinema Square",
-      "Pasig, 132.92 One San Miguel Ortigas",
-      "Nicole Alpha",
-      "Quezon City, 9 Tomas Morato",
-      "Makati, 81 Kamagong Street"
+      "[x] Aena Zobel",
+      "[x] *Makati City, 212 Makati Cinema Square",
+      "[x] *Pasig, 132.92 One San Miguel Ortigas",
+      "[x] Nicole Alpha",
+      "[x] Quezon City, 9 Tomas Morato",
+      "[x] Makati, 81 Kamagong Street"
     ]
   },
   {
-    "id": "apg-20261109-3259",
+    "id": "apg-20261109-3273",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103442,7 +103637,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3260",
+    "id": "apg-20261109-3274",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103455,7 +103650,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3261",
+    "id": "apg-20261109-3275",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103468,7 +103663,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3262",
+    "id": "apg-20261109-3276",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103481,7 +103676,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3263",
+    "id": "apg-20261109-3277",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103494,7 +103689,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3264",
+    "id": "apg-20261109-3278",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103507,7 +103702,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3265",
+    "id": "apg-20261109-3279",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103520,7 +103715,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3266",
+    "id": "apg-20261109-3280",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103532,13 +103727,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Quezon, 108 South Triangle",
-      "Marikina, 80-100 Sto. Nino",
-      "v3"
+      "[x] *Quezon, 108 South Triangle",
+      "[x] *Marikina, 80-100 Sto. Nino",
+      "[x] v3"
     ]
   },
   {
-    "id": "apg-20261109-3267",
+    "id": "apg-20261109-3281",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103548,10 +103743,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "In progress"
+    "status": "In progress",
+    "details": [
+      "*"
+    ]
   },
   {
-    "id": "apg-20261109-3268",
+    "id": "apg-20261109-3282",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103561,10 +103759,10 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 6,
-    "status": "In progress"
+    "status": "Completed"
   },
   {
-    "id": "apg-20261109-3269",
+    "id": "apg-20261109-3283",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103574,15 +103772,15 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "In progress",
+    "status": "Completed",
     "details": [
-      "Virtual Office",
-      "Quezon City, 1,200 Novaliches",
-      "Novaliches, 442 San Bartolome"
+      "[x] Virtual Office",
+      "[x] Quezon City, 1,200 Novaliches",
+      "[x] Novaliches, 442 San Bartolome"
     ]
   },
   {
-    "id": "apg-20261109-3270",
+    "id": "apg-20261109-3284",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103592,10 +103790,10 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "time": "9:30 AM - 10:00AM",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "In progress"
+    "status": "Completed"
   },
   {
-    "id": "apg-20261109-3271",
+    "id": "apg-20261109-3285",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103605,10 +103803,10 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "In progress"
+    "status": "Completed"
   },
   {
-    "id": "apg-20261109-3272",
+    "id": "apg-20261109-3286",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103618,10 +103816,10 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "In progress"
+    "status": "Completed"
   },
   {
-    "id": "apg-20261109-3273",
+    "id": "apg-20261109-3287",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103631,10 +103829,10 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "In progress"
+    "status": "Completed"
   },
   {
-    "id": "apg-20261109-3274",
+    "id": "apg-20261109-3288",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103647,7 +103845,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3275",
+    "id": "apg-20261109-3289",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103660,7 +103858,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3276",
+    "id": "apg-20261109-3290",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103673,7 +103871,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3277",
+    "id": "apg-20261109-3291",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103686,16 +103884,16 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress",
     "details": [
       "Parañaque, 5,451 Dr. Arcadio Santos Avenue, Barangay San Dionisio",
-      "Parañaque, 300 San Dionisio",
+      "*Parañaque, 300 San Dionisio",
       "Parañaque, 600,700 Sucat",
-      "Parañaque, 2000 Gatchalian Avenue",
+      "*Parañaque, 2000 Gatchalian Avenue",
       "Parañaque, 2203  (ACSIE)",
       "Paranaque, 3535 Sucat",
-      "Parañaque, 5000 BF Homes"
+      "*Parañaque, 5000 BF Homes"
     ]
   },
   {
-    "id": "apg-20261109-3278",
+    "id": "apg-20261109-3292",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103708,7 +103906,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3279",
+    "id": "apg-20261109-3293",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103721,7 +103919,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3280",
+    "id": "apg-20261109-3294",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103734,7 +103932,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3281",
+    "id": "apg-20261109-3295",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103747,7 +103945,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3282",
+    "id": "apg-20261109-3296",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103760,7 +103958,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3283",
+    "id": "apg-20261109-3297",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103773,7 +103971,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3284",
+    "id": "apg-20261109-3298",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103786,7 +103984,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3285",
+    "id": "apg-20261109-3299",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103798,14 +103996,14 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Valenzuela, 1350 sqm",
-      "Bulacan, 2136 sqm",
-      "VIRTUAL OFFICE 3.0",
-      "Pasig City, 60 Brgy. Maybunga (Metro Manila)"
+      "[x] Valenzuela, 1350 sqm",
+      "[x] Bulacan, 2136 sqm",
+      "[x] VIRTUAL OFFICE 3.0",
+      "[x] Pasig City, 60 Brgy. Maybunga (Metro Manila)"
     ]
   },
   {
-    "id": "apg-20261109-3286",
+    "id": "apg-20261109-3300",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103818,7 +104016,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3287",
+    "id": "apg-20261109-3301",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103831,7 +104029,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3288",
+    "id": "apg-20261109-3302",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103844,7 +104042,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3289",
+    "id": "apg-20261109-3303",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103857,7 +104055,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3290",
+    "id": "apg-20261109-3304",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103869,12 +104067,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Quezon City, 22.5 Cubao",
-      "Quezon City, 54 Cubao"
+      "[x] Quezon City, 22.5 Cubao",
+      "[x] *Quezon City, 54 Cubao"
     ]
   },
   {
-    "id": "apg-20261109-3291",
+    "id": "apg-20261109-3305",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103887,7 +104085,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3292",
+    "id": "apg-20261109-3306",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103900,7 +104098,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3293",
+    "id": "apg-20261109-3307",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103913,7 +104111,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3294",
+    "id": "apg-20261109-3308",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103926,7 +104124,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3295",
+    "id": "apg-20261109-3309",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103939,7 +104137,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3296",
+    "id": "apg-20261109-3310",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103952,7 +104150,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3297",
+    "id": "apg-20261109-3311",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103964,14 +104162,14 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "2027 V3.0 NEW VIRTUAL OFFICE",
-      "Quezon City, 1,200 Novaliches",
-      "Caloocan, 218 Brgy. 163",
-      "Caloocan, 398 Sta. Quiteria"
+      "[x] 2027 V3.0 NEW VIRTUAL OFFICE",
+      "[x] Quezon City, 1,200 Novaliches",
+      "[x] Caloocan, 218 Brgy. 163",
+      "[x] Caloocan, 398 Sta. Quiteria"
     ]
   },
   {
-    "id": "apg-20261109-3298",
+    "id": "apg-20261109-3312",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -103983,35 +104181,35 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Camarines Norte, 153 Daet",
-      "Albay, 250 Daraga",
-      "Cavite, 32 Dasmariñas City",
-      "Cavite, 500 Dasmariñas City",
-      "Cavite, 300 Dasmariñas City",
-      "Cavite, 267 General Trias City",
-      "Cavite, 21-40 Imus City",
-      "Cavite, 58 Imus City",
-      "Cavite, 100 Imus City",
-      "Cavite, 73 Kawit",
-      "Laguna, 1,000 Biñan",
-      "Laguna, 52 San Pedro",
-      "Laguna, 80-100 San Pablo City",
-      "Laguna, 125 Biñan",
-      "Laguna, 180 Biñan",
-      "Laguna, 224 San Pedro",
-      "Cebu, 73-500 Lapu-Lapu City",
-      "Las Piñas City, 10 Verdant Ave",
-      "Las Piñas City, 60 Brgy. Almanza Uno",
-      "Las Piñas City, 72-251 Brgy. BF International",
-      "Las Piñas City, 202 Brgy. Pamplona II",
-      "Las Piñas City, 70-100 Brgy. Almanza I",
-      "Las Piñas, 60 Talon Dos",
-      "Las Piñas City, 1,100 Manuyo Dos",
-      "Las Piñas, 580 Along L. Hernandez"
+      "[x] Camarines Norte, 153 Daet",
+      "[x] Albay, 250 Daraga",
+      "[x] Cavite, 32 Dasmariñas City",
+      "[x] Cavite, 500 Dasmariñas City",
+      "[x] Cavite, 300 Dasmariñas City",
+      "[x] Cavite, 267 General Trias City",
+      "[x] Cavite, 21-40 Imus City",
+      "[x] Cavite, 58 Imus City",
+      "[x] Cavite, 100 Imus City",
+      "[x] Cavite, 73 Kawit",
+      "[x] *Laguna, 1,000 Biñan",
+      "[x] Laguna, 52 San Pedro",
+      "[x] Laguna, 80-100 San Pablo City",
+      "[x] *Laguna, 125 Biñan",
+      "[x] *Laguna, 180 Biñan",
+      "[x] *Laguna, 224 San Pedro",
+      "[x] Cebu, 73-500 Lapu-Lapu City",
+      "[x] * Las Piñas City, 10 Verdant Ave",
+      "[x] *Las Piñas City, 60 Brgy. Almanza Uno",
+      "[x] Las Piñas City, 72-251 Brgy. BF International",
+      "[x] Las Piñas City, 202 Brgy. Pamplona II",
+      "[x] Las Piñas City, 70-100 Brgy. Almanza I",
+      "[x] *Las Piñas, 60 Talon Dos",
+      "[x] *Las Piñas City, 1,100 Manuyo Dos",
+      "[x] *Las Piñas, 580 Along L. Hernandez"
     ]
   },
   {
-    "id": "apg-20261109-3299",
+    "id": "apg-20261109-3313",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104024,7 +104222,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3300",
+    "id": "apg-20261109-3314",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104037,7 +104235,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3301",
+    "id": "apg-20261109-3315",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104050,7 +104248,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3302",
+    "id": "apg-20261109-3316",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104063,7 +104261,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3303",
+    "id": "apg-20261109-3317",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104076,7 +104274,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3304",
+    "id": "apg-20261109-3318",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104089,7 +104287,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3305",
+    "id": "apg-20261109-3319",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104102,7 +104300,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3306",
+    "id": "apg-20261109-3320",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104115,7 +104313,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3307",
+    "id": "apg-20261109-3321",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104128,7 +104326,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3308",
+    "id": "apg-20261109-3322",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104141,7 +104339,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3309",
+    "id": "apg-20261109-3323",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104154,7 +104352,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3310",
+    "id": "apg-20261109-3324",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104167,7 +104365,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3311",
+    "id": "apg-20261109-3325",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104180,7 +104378,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3312",
+    "id": "apg-20261109-3326",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104192,15 +104390,15 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Negros Occidental, 90 Carmella Valley Homes",
-      "North Caloocan City, 22-25 Camarin (Metro Manila)",
-      "Nueva Ecija, 29.26 San Leonardo",
-      ".Numancia, 50 Bulwang, Aklan",
-      "Alpha Premier Virtual Office"
+      "[x] Negros Occidental, 90 Carmella Valley Homes",
+      "[x] North Caloocan City, 22-25 Camarin (Metro Manila)",
+      "[x] Nueva Ecija, 29.26 San Leonardo",
+      "[x] .Numancia, 50 Bulwang, Aklan",
+      "[x] Alpha Premier Virtual Office"
     ]
   },
   {
-    "id": "apg-20261109-3313",
+    "id": "apg-20261109-3327",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104213,7 +104411,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3314",
+    "id": "apg-20261109-3328",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104226,7 +104424,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3315",
+    "id": "apg-20261109-3329",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104239,7 +104437,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3316",
+    "id": "apg-20261109-3330",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104252,7 +104450,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3317",
+    "id": "apg-20261109-3331",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104265,7 +104463,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3318",
+    "id": "apg-20261109-3332",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104278,7 +104476,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3319",
+    "id": "apg-20261109-3333",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104291,7 +104489,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3320",
+    "id": "apg-20261109-3334",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104304,7 +104502,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3321",
+    "id": "apg-20261109-3335",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104317,7 +104515,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3322",
+    "id": "apg-20261109-3336",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104330,7 +104528,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261109-3323",
+    "id": "apg-20261109-3337",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104343,7 +104541,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3324",
+    "id": "apg-20261109-3338",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104356,7 +104554,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3325",
+    "id": "apg-20261109-3339",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104369,7 +104567,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3326",
+    "id": "apg-20261109-3340",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104382,7 +104580,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3327",
+    "id": "apg-20261109-3341",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104395,7 +104593,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3328",
+    "id": "apg-20261109-3342",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104408,7 +104606,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3329",
+    "id": "apg-20261109-3343",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104421,7 +104619,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3330",
+    "id": "apg-20261109-3344",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104433,12 +104631,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Makati 187.22",
-      "Makati, 340"
+      "[x] Makati 187.22",
+      "[x] Makati, 340"
     ]
   },
   {
-    "id": "apg-20261109-3331",
+    "id": "apg-20261109-3345",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104451,7 +104649,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3332",
+    "id": "apg-20261109-3346",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104464,7 +104662,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3333",
+    "id": "apg-20261109-3347",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104477,7 +104675,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3334",
+    "id": "apg-20261109-3348",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104490,7 +104688,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3335",
+    "id": "apg-20261109-3349",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104503,7 +104701,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3336",
+    "id": "apg-20261109-3350",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104515,11 +104713,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Helped sir Rain what size of garbage bag to purchase"
+      "[x] Helped sir Rain what size of garbage bag to purchase"
     ]
   },
   {
-    "id": "apg-20261109-3337",
+    "id": "apg-20261109-3351",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104532,7 +104730,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3338",
+    "id": "apg-20261109-3352",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104545,7 +104743,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261109-3339",
+    "id": "apg-20261109-3353",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104557,13 +104755,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Marikina City",
-      "Virtual office",
-      "North Caloocan"
+      "[x] Marikina City",
+      "[x] Virtual office",
+      "[x] North Caloocan"
     ]
   },
   {
-    "id": "apg-20261109-3340",
+    "id": "apg-20261109-3354",
     "year": 2026,
     "month": 11,
     "day": 9,
@@ -104576,7 +104774,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3341",
+    "id": "apg-20261110-3355",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -104589,7 +104787,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261110-3342",
+    "id": "apg-20261110-3356",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -104601,18 +104799,18 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Virtual Office 2026",
-      "Makati, 740 400 The World Centre",
-      "Quezon City, 179 Dona Emelda",
-      "Cavite, 5,670,1339, 6446, 624 Silang",
-      "Quezon CIty, 181 Pinyahan",
-      "EDSA, 24 Sports Tower",
-      "Quezon City, 217 Corner Sta. Catalina",
-      "Las Piñas City, 235+459 Brgy. Almanza II (Metro Manila)"
+      "[x] Virtual Office 2026",
+      "[x] Makati, 740 400 The World Centre",
+      "[x] Quezon City, 179 Dona Emelda",
+      "[x] Cavite, 5,670,1339, 6446, 624 Silang",
+      "[x] Quezon CIty, 181 Pinyahan",
+      "[x] EDSA, 24 Sports Tower",
+      "[x] Quezon City, 217 Corner Sta. Catalina",
+      "[x] Las Piñas City, 235+459 Brgy. Almanza II (Metro Manila)"
     ]
   },
   {
-    "id": "apg-20261110-3343",
+    "id": "apg-20261110-3357",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -104624,17 +104822,17 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Makati, 35 Brgy. San Antonio",
-      "Pasig City, 21.55 23 Palatiw",
-      "Caloocan, 441 Camarin",
-      "Taguig, 65 BGC",
-      "Malabon, 600 Potrero",
-      "Pasig City, 260 Kaimito St.",
-      "Muntinlupa, 39 Alabang"
+      "[x] *Makati, 35 Brgy. San Antonio",
+      "[x] *Pasig City, 21.55 23 Palatiw",
+      "[x] *Caloocan, 441 Camarin",
+      "[x] *Taguig, 65 BGC",
+      "[x] *Malabon, 600 Potrero",
+      "[x] *Pasig City, 260 Kaimito St.",
+      "[x] *Muntinlupa, 39 Alabang"
     ]
   },
   {
-    "id": "apg-20261110-3344",
+    "id": "apg-20261110-3358",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -104646,64 +104844,64 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Pasig City, 209.97 One San Miguel",
-      "Pasig City, 350 Rima Building (Metro Manila)",
-      "Pasig, 15 Malinao (Deleted)",
-      "Pasig City, 15 18 28 Brgy. Caniogan",
-      "Ortigas Center, 27 ADB Avenue",
-      "Pasig City, 37-264 St. Francis",
-      "Pasig City, 38-74 San Antonio",
-      "Pasig City, 40 Brgy. Bagong Ilog",
-      "Pasig City, 55 Rosario",
-      "Pasig City, 79 Ortigas Center",
-      "Pasig City, 131.1 Richmonde Plaza",
-      "Ortigas Center, 132.92 One San Miguel Ave",
-      "Ortigas, 142.84 Brgy. San Antonio",
-      "Pasig, 365.24 One Corporate Center (Deleted)",
-      "Pasig City, 380 Manggahan",
-      "Pasig City, 401 Maybunga",
-      "Ortigas Center, 475.82 St. Francis Square Bldg",
-      "Pasig City, 550.14 Ortigas",
-      "Ortigas Center, 580.15 162.67 Amethyst St.",
-      "Quezon City, 80 Katipunan Ave",
-      "Quezon City, 1128 Commonwealth Ave",
-      "Quezon City, 3539.79 Eastwood",
-      "Quezon City, 30–200 Panay Ave",
-      "Quezon City, 36 Brgy. Vasra",
-      "Quezon City, 50 Matapang St.",
-      "Quezon City, 60 UP Village",
-      "Quezon City, 64 Brgy. Bahay Toro",
-      "Quezon City, 66 Eastwood",
-      "Quezon City, 50-70 Cubao",
-      "Quezon City, 80 Seattle St.",
-      "Quezon City, 113 Eastwood City",
-      "Quezon City, 35-158  West Avenue",
-      "Quezon City, 229 Brgy. Bagong Pag-asa (Metro Manila)",
-      "Quezon City, 500 San Francisco Del Monte",
-      "Quezon City, 540 Sta. Mesa Heights",
-      "Quezon City, 900 Roces Avenue",
-      "Quezon City, 108 South Triangle",
-      "Quezon City, 120 RCBC Visayas Ave.",
-      "Quezon City, 336 Duyan Duyan",
-      "Quezon City, 400 Pinyahan",
-      "Quezon City, 1350 Central",
-      "Rizal, 36 40 Taytay",
-      "San Juan City, 75 Greenhills",
-      "San Juan City, 35-45 Segundo",
-      "San Juan City, 75 Greenhills Mansion",
-      "Mandaluyong, 105-195 Shaw Blvd",
-      "Southwoods City, 184.04-659.46 Office Tower",
-      "Southwoods City, 1519.52-2512.59 Office Tower",
-      "Pasay City, 175 Taft Ave",
-      "Taguig City, 110 Pampanga St.",
-      "Tuguegarao City, 82.5 97.75 Bonifacio St.",
-      "Ortigas Center, 155 Tycoon",
-      "Valenzuela, 25-41 Malinta",
-      "Valenzuela, 100 Santiago Village"
+      "[x] Pasig City, 209.97 One San Miguel",
+      "[x] Pasig City, 350 Rima Building (Metro Manila)",
+      "[x] Pasig, 15 Malinao (Deleted)",
+      "[x] Pasig City, 15 18 28 Brgy. Caniogan",
+      "[x] Ortigas Center, 27 ADB Avenue",
+      "[x] Pasig City, 37-264 St. Francis",
+      "[x] Pasig City, 38-74 San Antonio",
+      "[x] Pasig City, 40 Brgy. Bagong Ilog",
+      "[x] Pasig City, 55 Rosario",
+      "[x] Pasig City, 79 Ortigas Center",
+      "[x] Pasig City, 131.1 Richmonde Plaza",
+      "[x] Ortigas Center, 132.92 One San Miguel Ave",
+      "[x] Ortigas, 142.84 Brgy. San Antonio",
+      "[x] Pasig, 365.24 One Corporate Center (Deleted)",
+      "[x] Pasig City, 380 Manggahan",
+      "[x] Pasig City, 401 Maybunga",
+      "[x] Ortigas Center, 475.82 St. Francis Square Bldg",
+      "[x] Pasig City, 550.14 Ortigas",
+      "[x] Ortigas Center, 580.15 162.67 Amethyst St.",
+      "[x] Quezon City, 80 Katipunan Ave",
+      "[x] Quezon City, 1128 Commonwealth Ave",
+      "[x] Quezon City, 3539.79 Eastwood",
+      "[x] Quezon City, 30–200 Panay Ave",
+      "[x] Quezon City, 36 Brgy. Vasra",
+      "[x] Quezon City, 50 Matapang St.",
+      "[x] Quezon City, 60 UP Village",
+      "[x] Quezon City, 64 Brgy. Bahay Toro",
+      "[x] Quezon City, 66 Eastwood",
+      "[x] Quezon City, 50-70 Cubao",
+      "[x] Quezon City, 80 Seattle St.",
+      "[x] Quezon City, 113 Eastwood City",
+      "[x] Quezon City, 35-158  West Avenue",
+      "[x] Quezon City, 229 Brgy. Bagong Pag-asa (Metro Manila)",
+      "[x] Quezon City, 500 San Francisco Del Monte",
+      "[x] Quezon City, 540 Sta. Mesa Heights",
+      "[x] Quezon City, 900 Roces Avenue",
+      "[x] Quezon City, 108 South Triangle",
+      "[x] Quezon City, 120 RCBC Visayas Ave.",
+      "[x] Quezon City, 336 Duyan Duyan",
+      "[x] Quezon City, 400 Pinyahan",
+      "[x] Quezon City, 1350 Central",
+      "[x] Rizal, 36 40 Taytay",
+      "[x] San Juan City, 75 Greenhills",
+      "[x] San Juan City, 35-45 Segundo",
+      "[x] San Juan City, 75 Greenhills Mansion",
+      "[x] Mandaluyong, 105-195 Shaw Blvd",
+      "[x] Southwoods City, 184.04-659.46 Office Tower",
+      "[x] Southwoods City, 1519.52-2512.59 Office Tower",
+      "[x] Pasay City, 175 Taft Ave",
+      "[x] Taguig City, 110 Pampanga St.",
+      "[x] Tuguegarao City, 82.5 97.75 Bonifacio St.",
+      "[x] Ortigas Center, 155 Tycoon",
+      "[x] Valenzuela, 25-41 Malinta",
+      "[x] Valenzuela, 100 Santiago Village"
     ]
   },
   {
-    "id": "apg-20261110-3345",
+    "id": "apg-20261110-3359",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -104716,7 +104914,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261110-3346",
+    "id": "apg-20261110-3360",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -104728,16 +104926,16 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "(WAREHOUSE SPACE)",
-      "Novaliches, 442 San    Bartolome",
-      "Quezon City, 1,200 Novaliches",
-      "Pasay City, 1500 Malibay",
-      "(COMMERCIAL SPACE)",
-      "Pasay, 280 Brgy. 75"
+      "[x] (WAREHOUSE SPACE)",
+      "[x] Novaliches, 442 San    Bartolome",
+      "[x] Quezon City, 1,200 Novaliches",
+      "[x] Pasay City, 1500 Malibay",
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Pasay, 280 Brgy. 75"
     ]
   },
   {
-    "id": "apg-20261110-3347",
+    "id": "apg-20261110-3361",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -104750,206 +104948,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3348",
-    "year": 2026,
-    "month": 11,
-    "day": 10,
-    "date": "2026-11-10",
-    "assignedPerson": "FREDERIK",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261110-3349",
-    "year": 2026,
-    "month": 11,
-    "day": 10,
-    "date": "2026-11-10",
-    "assignedPerson": "FREDERIK",
-    "task": "Posting",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed",
-    "details": [
-      "Quezon City, 1,200 Novaliches",
-      "Cavite, 60 Bacoor (Niog Road)"
-    ]
-  },
-  {
-    "id": "apg-20261110-3350",
-    "year": 2026,
-    "month": 11,
-    "day": 10,
-    "date": "2026-11-10",
-    "assignedPerson": "FREDERIK",
-    "task": "Posting FB Page Album",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed",
-    "details": [
-      "(WAREHOUSE)",
-      "Quezon City, 1,200 Novaliches",
-      "(OFFICE SPACE)",
-      "Pasig, 132.92 One San Miguel Ortigas",
-      "Makati City, 90 Palanan",
-      "Cavite, 60 Bacoor (Niog Road)"
-    ]
-  },
-  {
-    "id": "apg-20261110-3351",
-    "year": 2026,
-    "month": 11,
-    "day": 10,
-    "date": "2026-11-10",
-    "assignedPerson": "FREDERIK",
-    "task": "Return Parcels to B1",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261110-3352",
-    "year": 2026,
-    "month": 11,
-    "day": 10,
-    "date": "2026-11-10",
-    "assignedPerson": "FREDERIK",
-    "task": "Prepare and Participate in our marketing video",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261110-3353",
-    "year": 2026,
-    "month": 11,
-    "day": 10,
-    "date": "2026-11-10",
-    "assignedPerson": "ARJEE",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261110-3354",
-    "year": 2026,
-    "month": 11,
-    "day": 10,
-    "date": "2026-11-10",
-    "assignedPerson": "ALLAENA",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 1,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261110-3355",
-    "year": 2026,
-    "month": 11,
-    "day": 10,
-    "date": "2026-11-10",
-    "assignedPerson": "LORRAINE",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 1,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261110-3356",
-    "year": 2026,
-    "month": 11,
-    "day": 10,
-    "date": "2026-11-10",
-    "assignedPerson": "LORRAINE",
-    "task": "Posting",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261110-3357",
-    "year": 2026,
-    "month": 11,
-    "day": 10,
-    "date": "2026-11-10",
-    "assignedPerson": "LORRAINE",
-    "task": "Configure meta business suite, and find the campaign ads they shceduled last week.",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261110-3358",
-    "year": 2026,
-    "month": 11,
-    "day": 10,
-    "date": "2026-11-10",
-    "assignedPerson": "LORRAINE",
-    "task": "Recover APR Instagram account",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261110-3359",
-    "year": 2026,
-    "month": 11,
-    "day": 10,
-    "date": "2026-11-10",
-    "assignedPerson": "LORRAINE",
-    "task": "Shoot a marketing video for Virtual Office",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261110-3360",
-    "year": 2026,
-    "month": 11,
-    "day": 10,
-    "date": "2026-11-10",
-    "assignedPerson": "LORRAINE",
-    "task": "Trimmed Never Grow Old clips",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
-    "id": "apg-20261110-3361",
-    "year": 2026,
-    "month": 11,
-    "day": 10,
-    "date": "2026-11-10",
-    "assignedPerson": "LORRAINE",
-    "task": "Drafted an idea for the editing of Presello video.",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "Completed"
-  },
-  {
     "id": "apg-20261110-3362",
     "year": 2026,
     "month": 11,
     "day": 10,
     "date": "2026-11-10",
-    "assignedPerson": "RAINEER",
+    "assignedPerson": "FREDERIK",
     "task": "Look for listing and inquiries",
     "time": "",
     "inquiriesCount": 0,
@@ -104962,6 +104966,247 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "month": 11,
     "day": 10,
     "date": "2026-11-10",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Quezon City, 1,200 Novaliches",
+      "[x] Cavite, 60 Bacoor (Niog Road)"
+    ]
+  },
+  {
+    "id": "apg-20261110-3364",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting FB Page Album",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] (WAREHOUSE)",
+      "[x] Quezon City, 1,200 Novaliches",
+      "[x] (OFFICE SPACE)",
+      "[x] Pasig, 132.92 One San Miguel Ortigas",
+      "[x] Makati City, 90 Palanan",
+      "[x] Cavite, 60 Bacoor (Niog Road)"
+    ]
+  },
+  {
+    "id": "apg-20261110-3365",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "FREDERIK",
+    "task": "Return Parcels to B1",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261110-3366",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "FREDERIK",
+    "task": "Prepare and Participate in our marketing video",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261110-3367",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "ARJEE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261110-3368",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "ALLAENA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261110-3369",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "LORRAINE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 1,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261110-3370",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "LORRAINE",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress",
+    "details": [
+      "*"
+    ]
+  },
+  {
+    "id": "apg-20261110-3371",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "LORRAINE",
+    "task": "Configure meta business suite, and find the campaign ads they shceduled last week.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261110-3372",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "LORRAINE",
+    "task": "Recover APR Instagram account",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261110-3373",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "LORRAINE",
+    "task": "Shoot a marketing video for Virtual Office",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261110-3374",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "LORRAINE",
+    "task": "Trimmed Never Grow Old clips",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261110-3375",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "LORRAINE",
+    "task": "Drafted an idea for the editing of Presello video.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261110-3376",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "RAINEER",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 6,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261110-3377",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "RAINEER",
+    "task": "Posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Virtual Office",
+      "[x] Quezon City, 1,200 Novaliches",
+      "[x] Novaliches, 442 San Bartolome"
+    ]
+  },
+  {
+    "id": "apg-20261110-3378",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "RAINEER",
+    "task": "Participated in a quick video shoot as one of the main actors for Virtual Office promo ads.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261110-3379",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
+    "assignedPerson": "RAINEER",
+    "task": "Recorded voice overs for the marketing video promoting the Virtual Office together with Ma’am Bea and Ma’am Khristelle.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261110-3380",
+    "year": 2026,
+    "month": 11,
+    "day": 10,
+    "date": "2026-11-10",
     "assignedPerson": "ISHI",
     "task": "Look for listing and inquiries",
     "time": "",
@@ -104970,7 +105215,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261110-3364",
+    "id": "apg-20261110-3381",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -104983,7 +105228,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3365",
+    "id": "apg-20261110-3382",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -104996,7 +105241,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3366",
+    "id": "apg-20261110-3383",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105009,7 +105254,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3367",
+    "id": "apg-20261110-3384",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105022,7 +105267,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3368",
+    "id": "apg-20261110-3385",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105035,7 +105280,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3369",
+    "id": "apg-20261110-3386",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105047,12 +105292,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Created wireframe to help sir prince design the system",
-      "Collaborated with sir lord to help sir prince"
+      "[x] Created wireframe to help sir prince design the system",
+      "[x] Collaborated with sir lord to help sir prince"
     ]
   },
   {
-    "id": "apg-20261110-3370",
+    "id": "apg-20261110-3387",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105065,7 +105310,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3371",
+    "id": "apg-20261110-3388",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105078,7 +105323,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3372",
+    "id": "apg-20261110-3389",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105091,7 +105336,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3373",
+    "id": "apg-20261110-3390",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105104,7 +105349,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3374",
+    "id": "apg-20261110-3391",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105117,7 +105362,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3375",
+    "id": "apg-20261110-3392",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105130,7 +105375,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3376",
+    "id": "apg-20261110-3393",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105143,7 +105388,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3377",
+    "id": "apg-20261110-3394",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105155,13 +105400,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Quezon City, 1200",
-      "Novaliches, 442",
-      "Pangasinan, 18 36"
+      "[x] Quezon City, 1200",
+      "[x] Novaliches, 442",
+      "[x] Pangasinan, 18 36"
     ]
   },
   {
-    "id": "apg-20261110-3378",
+    "id": "apg-20261110-3395",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105173,11 +105418,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Checked on sir Prince’s progress on the prototype"
+      "[x] Checked on sir Prince’s progress on the prototype"
     ]
   },
   {
-    "id": "apg-20261110-3379",
+    "id": "apg-20261110-3396",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105189,11 +105434,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Continued developing Listing hub"
+      "[x] Continued developing Listing hub"
     ]
   },
   {
-    "id": "apg-20261110-3380",
+    "id": "apg-20261110-3397",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105206,7 +105451,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3381",
+    "id": "apg-20261110-3398",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105219,7 +105464,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3382",
+    "id": "apg-20261110-3399",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105232,7 +105477,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3383",
+    "id": "apg-20261110-3400",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105244,12 +105489,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Novaliches, 442",
-      "Quezon City, 1200"
+      "[x] Novaliches, 442",
+      "[x] Quezon City, 1200"
     ]
   },
   {
-    "id": "apg-20261110-3384",
+    "id": "apg-20261110-3401",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105262,7 +105507,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261110-3385",
+    "id": "apg-20261110-3402",
     "year": 2026,
     "month": 11,
     "day": 10,
@@ -105275,7 +105520,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3386",
+    "id": "apg-20261111-3403",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105288,7 +105533,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3387",
+    "id": "apg-20261111-3404",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105301,14 +105546,14 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress",
     "details": [
       "BGC, 38.1 Trion Towers",
-      "Tagaytay, 521 2nd West",
-      "Bulacan, 1,000 – 2,000 Sta. Maria",
+      "*Tagaytay, 521 2nd West",
+      "*Bulacan, 1,000 – 2,000 Sta. Maria",
       "Cavite, 45 Bacoor City",
       "Manila, 900, 264, 225, Strategic area near Sgt. Rivera Skyway, A. Bonifacio Ave, and C3"
     ]
   },
   {
-    "id": "apg-20261111-3388",
+    "id": "apg-20261111-3405",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105321,7 +105566,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3389",
+    "id": "apg-20261111-3406",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105334,7 +105579,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3390",
+    "id": "apg-20261111-3407",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105346,16 +105591,16 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "(COMMERCIAL SPACE)",
-      "Pasay, 345 roxas blvd",
-      "Pasig, 25 Rosario",
-      "Pasig City, 29.18 Brgy. San Antonio (Metro Manila)",
-      "Posting FB Page Album",
-      "Pasig, Ortigas Tektite Tower"
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Pasay, 345 roxas blvd",
+      "[x] Pasig, 25 Rosario",
+      "[x] Pasig City, 29.18 Brgy. San Antonio (Metro Manila)",
+      "[x] Posting FB Page Album",
+      "[x] Pasig, Ortigas Tektite Tower"
     ]
   },
   {
-    "id": "apg-20261111-3391",
+    "id": "apg-20261111-3408",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105368,7 +105613,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3392",
+    "id": "apg-20261111-3409",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105381,7 +105626,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3393",
+    "id": "apg-20261111-3410",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105394,7 +105639,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3394",
+    "id": "apg-20261111-3411",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105406,13 +105651,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Malabon, 350 Araneta",
-      "Taguig, 150 Pembo",
-      "Cavite, 45 Bacoor"
+      "[x] Malabon, 350 Araneta",
+      "[x] Taguig, 150 Pembo",
+      "[x] Cavite, 45 Bacoor"
     ]
   },
   {
-    "id": "apg-20261111-3395",
+    "id": "apg-20261111-3412",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105424,11 +105669,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "And Return parcels"
+      "[x] And Return parcels"
     ]
   },
   {
-    "id": "apg-20261111-3396",
+    "id": "apg-20261111-3413",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105441,7 +105686,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3397",
+    "id": "apg-20261111-3414",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105454,7 +105699,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3398",
+    "id": "apg-20261111-3415",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105466,17 +105711,17 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "(WAREHOUSE)",
-      "Malabon, 350 Araneta",
-      "(COMMERCIAL SPACE)",
-      "Taguig, 150 Pembo",
-      "Quezon City, 160.63, 370 Retiro",
-      "Cavite, 45 Bacoor",
-      "Las Piñas, 580 Along L. Hernandez"
+      "[x] (WAREHOUSE)",
+      "[x] Malabon, 350 Araneta",
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Taguig, 150 Pembo",
+      "[x] Quezon City, 160.63, 370 Retiro",
+      "[x] Cavite, 45 Bacoor",
+      "[x] Las Piñas, 580 Along L. Hernandez"
     ]
   },
   {
-    "id": "apg-20261111-3399",
+    "id": "apg-20261111-3416",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105489,7 +105734,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3400",
+    "id": "apg-20261111-3417",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105502,7 +105747,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3401",
+    "id": "apg-20261111-3418",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105515,7 +105760,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3402",
+    "id": "apg-20261111-3419",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105527,12 +105772,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Cavite, 60 Dasmariñas City",
-      "Cavite, 60 Bacoor (Molino 3)"
+      "[x] Cavite, 60 Dasmariñas City",
+      "[x] Cavite, 60 Bacoor (Molino 3)"
     ]
   },
   {
-    "id": "apg-20261111-3403",
+    "id": "apg-20261111-3420",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105545,7 +105790,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3404",
+    "id": "apg-20261111-3421",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105558,7 +105803,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3405",
+    "id": "apg-20261111-3422",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105571,7 +105816,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3406",
+    "id": "apg-20261111-3423",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105584,7 +105829,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3407",
+    "id": "apg-20261111-3424",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105597,7 +105842,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3408",
+    "id": "apg-20261111-3425",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105610,7 +105855,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3409",
+    "id": "apg-20261111-3426",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105623,7 +105868,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3410",
+    "id": "apg-20261111-3427",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105636,7 +105881,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3411",
+    "id": "apg-20261111-3428",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105649,7 +105894,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3412",
+    "id": "apg-20261111-3429",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105661,13 +105906,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "quezon 1350",
-      "rizal 36-40 taytay",
-      "san juan 75"
+      "[x] quezon 1350",
+      "[x] rizal 36-40 taytay",
+      "[x] san juan 75"
     ]
   },
   {
-    "id": "apg-20261111-3413",
+    "id": "apg-20261111-3430",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105680,7 +105925,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3414",
+    "id": "apg-20261111-3431",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105689,11 +105934,55 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "task": "Look for listing and inquiries",
     "time": "",
     "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
+    "listingsCount": 5,
+    "status": "Completed"
   },
   {
-    "id": "apg-20261111-3415",
+    "id": "apg-20261111-3432",
+    "year": 2026,
+    "month": 11,
+    "day": 11,
+    "date": "2026-11-11",
+    "assignedPerson": "RAINEER",
+    "task": "Posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Virtual Office",
+      "[x] Quezon City, 1,200 Novaliches",
+      "[x] Novaliches, 442 San Bartolome"
+    ]
+  },
+  {
+    "id": "apg-20261111-3433",
+    "year": 2026,
+    "month": 11,
+    "day": 11,
+    "date": "2026-11-11",
+    "assignedPerson": "RAINEER",
+    "task": "Meeting with Admins and IT for the presentation of the new system developed by Sir Lord.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261111-3434",
+    "year": 2026,
+    "month": 11,
+    "day": 11,
+    "date": "2026-11-11",
+    "assignedPerson": "RAINEER",
+    "task": "Provided feedback and suggestions to ma’am Sab for the marketing video editing.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261111-3435",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105706,7 +105995,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3416",
+    "id": "apg-20261111-3436",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105719,7 +106008,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3417",
+    "id": "apg-20261111-3437",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105732,7 +106021,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3418",
+    "id": "apg-20261111-3438",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105745,7 +106034,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3419",
+    "id": "apg-20261111-3439",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105758,7 +106047,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3420",
+    "id": "apg-20261111-3440",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105771,7 +106060,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3421",
+    "id": "apg-20261111-3441",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105784,7 +106073,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3422",
+    "id": "apg-20261111-3442",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105797,7 +106086,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3423",
+    "id": "apg-20261111-3443",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105810,7 +106099,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3424",
+    "id": "apg-20261111-3444",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105823,7 +106112,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3425",
+    "id": "apg-20261111-3445",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105836,7 +106125,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3426",
+    "id": "apg-20261111-3446",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105848,13 +106137,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Taguig, Napindan (1030 sqm)",
-      "Marikina City, 76 Opal St. Manotok",
-      "North Caloocan City, 22-25 Camarin (Metro Manila)"
+      "[x] Taguig, Napindan (1030 sqm)",
+      "[x] Marikina City, 76 Opal St. Manotok",
+      "[x] North Caloocan City, 22-25 Camarin (Metro Manila)"
     ]
   },
   {
-    "id": "apg-20261111-3427",
+    "id": "apg-20261111-3447",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105867,7 +106156,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3428",
+    "id": "apg-20261111-3448",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105880,7 +106169,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3429",
+    "id": "apg-20261111-3449",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105893,7 +106182,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3430",
+    "id": "apg-20261111-3450",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105906,7 +106195,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3431",
+    "id": "apg-20261111-3451",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105919,7 +106208,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3432",
+    "id": "apg-20261111-3452",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105932,7 +106221,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3433",
+    "id": "apg-20261111-3453",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105945,7 +106234,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3434",
+    "id": "apg-20261111-3454",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105958,7 +106247,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3435",
+    "id": "apg-20261111-3455",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105971,7 +106260,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3436",
+    "id": "apg-20261111-3456",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105984,7 +106273,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3437",
+    "id": "apg-20261111-3457",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -105997,7 +106286,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3438",
+    "id": "apg-20261111-3458",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106010,7 +106299,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3439",
+    "id": "apg-20261111-3459",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106023,7 +106312,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3440",
+    "id": "apg-20261111-3460",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106036,7 +106325,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261111-3441",
+    "id": "apg-20261111-3461",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106048,13 +106337,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Cavite , 675 (Brgy. Manggahan, General Trias City)",
-      "2027 V3.0 NEW VIRTUAL OFFICE",
-      "Cavite, 1,200 x 3 Naic"
+      "[x] Cavite , 675 (Brgy. Manggahan, General Trias City)",
+      "[x] 2027 V3.0 NEW VIRTUAL OFFICE",
+      "[x] Cavite, 1,200 x 3 Naic"
     ]
   },
   {
-    "id": "apg-20261111-3442",
+    "id": "apg-20261111-3462",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106066,34 +106355,34 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Manila City, 30 Binondo",
-      "Manila City, 17-44 Malate",
-      "Manila City, 43.59-408.76 Paco",
-      "Manila, 28 Malate",
-      "Manila, 28 Sampaloc (Dapitan St.)",
-      "Manila, 30 Tondo",
-      "Manila, 16.5-133.57 Ermita",
-      "Manila, 120 Malate",
-      "Manila, 171-698 Malate",
-      "Manila, 125 Sampaloc",
-      "Manila, 29-200",
-      "BinondoManila, 299 Malate",
-      "Manila, 527.2 Binondo",
-      "Manila, 700 Malate",
-      "Manila, 700 Sampaloc",
-      "Manila, 225-264 A. Bonifacio Ave",
-      "Marikina City, 76 Brgy. Sto. Niño",
-      "Marikina, 25 Parang",
-      "Marikina, 80-100 Sto. Nino",
-      "Marikina CIty, 100-110 Brgy. Sto. Niño",
-      "Marikina City, 258 San Roque",
-      "Marikina City, 405 Gil Fernando Ave.",
-      "Bulacan, 1,000 Marilao",
-      "Bulacan, 100 Marilao"
+      "[x] Manila City, 30 Binondo",
+      "[x] Manila City, 17-44 Malate",
+      "[x] Manila City, 43.59-408.76 Paco",
+      "[x] *Manila, 28 Malate",
+      "[x] *Manila, 28 Sampaloc (Dapitan St.)",
+      "[x] *Manila, 30 Tondo",
+      "[x] Manila, 16.5-133.57 Ermita",
+      "[x] *Manila, 120 Malate",
+      "[x] Manila, 171-698 Malate",
+      "[x] *Manila, 125 Sampaloc",
+      "[x] Manila, 29-200",
+      "[x] BinondoManila, 299 Malate",
+      "[x] Manila, 527.2 Binondo",
+      "[x] Manila, 700 Malate",
+      "[x] *Manila, 700 Sampaloc",
+      "[x] Manila, 225-264 A. Bonifacio Ave",
+      "[x] Marikina City, 76 Brgy. Sto. Niño",
+      "[x] *Marikina, 25 Parang",
+      "[x] *Marikina, 80-100 Sto. Nino",
+      "[x] Marikina CIty, 100-110 Brgy. Sto. Niño",
+      "[x] Marikina City, 258 San Roque",
+      "[x] Marikina City, 405 Gil Fernando Ave.",
+      "[x] Bulacan, 1,000 Marilao",
+      "[x] Bulacan, 100 Marilao"
     ]
   },
   {
-    "id": "apg-20261111-3443",
+    "id": "apg-20261111-3463",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106106,7 +106395,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3444",
+    "id": "apg-20261111-3464",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106119,7 +106408,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3445",
+    "id": "apg-20261111-3465",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106132,7 +106421,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3446",
+    "id": "apg-20261111-3466",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106145,7 +106434,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3447",
+    "id": "apg-20261111-3467",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106158,7 +106447,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3448",
+    "id": "apg-20261111-3468",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106171,7 +106460,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3449",
+    "id": "apg-20261111-3469",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106184,7 +106473,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3450",
+    "id": "apg-20261111-3470",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106197,7 +106486,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3451",
+    "id": "apg-20261111-3471",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106210,7 +106499,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3452",
+    "id": "apg-20261111-3472",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106223,7 +106512,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3453",
+    "id": "apg-20261111-3473",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106236,7 +106525,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3454",
+    "id": "apg-20261111-3474",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106249,7 +106538,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3455",
+    "id": "apg-20261111-3475",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106262,7 +106551,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3456",
+    "id": "apg-20261111-3476",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106274,18 +106563,18 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Pampanga, 250 Angeles",
-      "Pangasinan, 1,600 Torre 2nd, Mangatarem,",
-      "𝙒𝘼𝙍𝙀𝙃𝙊𝙐𝙎𝙀 𝙁𝙊𝙍 𝙇𝙀𝘼𝙎𝙀 – 𝙑𝘼𝙇𝙀𝙉𝙕𝙐𝙀𝙇𝘼 𝘾𝙄𝙏𝙔",
-      "Pangil, 64 Brgy. Isla (Laguna)",
-      "𝙒𝘼𝙍𝙀𝙃𝙊𝙐𝙎𝙀 / 𝘾𝙊𝙈𝙈𝙀𝙍𝘾𝙄𝘼𝙇 𝙎𝙋𝘼𝘾𝙀 𝙁𝙊𝙍 𝙇𝙀𝘼𝙎𝙀 – 𝙏𝘼𝙂𝙐𝙄𝙂 𝘾𝙄𝙏𝙔",
-      "Pakil, 399 Brgy. Tavera (Laguna)",
-      "Teaser",
-      "Spacious Open Floor Plan – Las Piñas"
+      "[x] Pampanga, 250 Angeles",
+      "[x] Pangasinan, 1,600 Torre 2nd, Mangatarem,",
+      "[x] 𝙒𝘼𝙍𝙀𝙃𝙊𝙐𝙎𝙀 𝙁𝙊𝙍 𝙇𝙀𝘼𝙎𝙀 – 𝙑𝘼𝙇𝙀𝙉𝙕𝙐𝙀𝙇𝘼 𝘾𝙄𝙏𝙔",
+      "[x] Pangil, 64 Brgy. Isla (Laguna)",
+      "[x] 𝙒𝘼𝙍𝙀𝙃𝙊𝙐𝙎𝙀 / 𝘾𝙊𝙈𝙈𝙀𝙍𝘾𝙄𝘼𝙇 𝙎𝙋𝘼𝘾𝙀 𝙁𝙊𝙍 𝙇𝙀𝘼𝙎𝙀 – 𝙏𝘼𝙂𝙐𝙄𝙂 𝘾𝙄𝙏𝙔",
+      "[x] Pakil, 399 Brgy. Tavera (Laguna)",
+      "[x] Teaser",
+      "[x] Spacious Open Floor Plan – Las Piñas"
     ]
   },
   {
-    "id": "apg-20261111-3457",
+    "id": "apg-20261111-3477",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106298,7 +106587,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3458",
+    "id": "apg-20261111-3478",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106310,12 +106599,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "- storage",
-      "- boardroom"
+      "[x] - storage",
+      "[x] - boardroom"
     ]
   },
   {
-    "id": "apg-20261111-3459",
+    "id": "apg-20261111-3479",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106328,7 +106617,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3460",
+    "id": "apg-20261111-3480",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106340,13 +106629,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "- decorations",
-      "Cleaned the office",
-      "Cleaned tables"
+      "[x] - decorations",
+      "[x] Cleaned the office",
+      "[x] Cleaned tables"
     ]
   },
   {
-    "id": "apg-20261111-3461",
+    "id": "apg-20261111-3481",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106359,7 +106648,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3462",
+    "id": "apg-20261111-3482",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106371,11 +106660,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Tested sir lords project"
+      "[x] Tested sir lords project"
     ]
   },
   {
-    "id": "apg-20261111-3463",
+    "id": "apg-20261111-3483",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106388,7 +106677,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3464",
+    "id": "apg-20261111-3484",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106401,7 +106690,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3465",
+    "id": "apg-20261111-3485",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106414,7 +106703,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3466",
+    "id": "apg-20261111-3486",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106426,13 +106715,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Cleaning Records of posts and importing it to the application",
-      "Adding AI in the application",
-      "Make accounts for users"
+      "[x] Cleaning Records of posts and importing it to the application",
+      "[x] Adding AI in the application",
+      "[x] Make accounts for users"
     ]
   },
   {
-    "id": "apg-20261111-3467",
+    "id": "apg-20261111-3487",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106445,7 +106734,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3468",
+    "id": "apg-20261111-3488",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106458,7 +106747,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3469",
+    "id": "apg-20261111-3489",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106471,7 +106760,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3470",
+    "id": "apg-20261111-3490",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106484,7 +106773,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3471",
+    "id": "apg-20261111-3491",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106497,7 +106786,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3472",
+    "id": "apg-20261111-3492",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106510,7 +106799,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3473",
+    "id": "apg-20261111-3493",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106522,12 +106811,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Listened to their advices and suggestions",
-      "Applied their suggestions"
+      "[x] Listened to their advices and suggestions",
+      "[x] Applied their suggestions"
     ]
   },
   {
-    "id": "apg-20261111-3474",
+    "id": "apg-20261111-3494",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106540,7 +106829,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3475",
+    "id": "apg-20261111-3495",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106552,18 +106841,18 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Makati 240 palanan",
-      "Bicol, 115 legazpi",
-      "Bulacan 1250",
-      "Bulacan 2000 pulilan",
-      "Bulacan 2046 pulilan",
-      "Caloocan 218",
-      "Cavite 1416 gen trias",
-      "Ilocos sur 1400"
+      "[x] Makati 240 palanan",
+      "[x] Bicol, 115 legazpi",
+      "[x] Bulacan 1250",
+      "[x] Bulacan 2000 pulilan",
+      "[x] Bulacan 2046 pulilan",
+      "[x] Caloocan 218",
+      "[x] Cavite 1416 gen trias",
+      "[x] Ilocos sur 1400"
     ]
   },
   {
-    "id": "apg-20261111-3476",
+    "id": "apg-20261111-3496",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106576,7 +106865,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3477",
+    "id": "apg-20261111-3497",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106589,7 +106878,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261111-3478",
+    "id": "apg-20261111-3498",
     "year": 2026,
     "month": 11,
     "day": 11,
@@ -106602,7 +106891,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3479",
+    "id": "apg-20261112-3499",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106615,7 +106904,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3480",
+    "id": "apg-20261112-3500",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106628,7 +106917,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3481",
+    "id": "apg-20261112-3501",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106640,15 +106929,15 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Antipolo, 40, 150 Hollywood Terraces",
-      "Novaliches, 442 San Bartolome",
-      "Batangas, 177 Tanauan",
-      "Makati City, 209.27-1,791.55 Brgy. Bel-Air",
-      "Cavite, 375 Tagaytay"
+      "[x] Antipolo, 40, 150 Hollywood Terraces",
+      "[x] Novaliches, 442 San Bartolome",
+      "[x] Batangas, 177 Tanauan",
+      "[x] Makati City, 209.27-1,791.55 Brgy. Bel-Air",
+      "[x] *Cavite, 375 Tagaytay"
     ]
   },
   {
-    "id": "apg-20261112-3482",
+    "id": "apg-20261112-3502",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106661,7 +106950,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3483",
+    "id": "apg-20261112-3503",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106673,16 +106962,16 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "(COMMERCIAL SPACE)",
-      "Cavite, 120 Bacoor City",
-      "Posting FB Page Album",
-      "Bulacan, 64 Sapang Palay",
-      "Pasig, Ortigas Tektite Tower",
-      "Bulacan, 200 Sta Maria"
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Cavite, 120 Bacoor City",
+      "[x] Posting FB Page Album",
+      "[x] Bulacan, 64 Sapang Palay",
+      "[x] Pasig, Ortigas Tektite Tower",
+      "[x] Bulacan, 200 Sta Maria"
     ]
   },
   {
-    "id": "apg-20261112-3484",
+    "id": "apg-20261112-3504",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106695,7 +106984,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3485",
+    "id": "apg-20261112-3505",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106708,7 +106997,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3486",
+    "id": "apg-20261112-3506",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106721,7 +107010,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3487",
+    "id": "apg-20261112-3507",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106734,7 +107023,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3488",
+    "id": "apg-20261112-3508",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106746,13 +107035,13 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Quezon City, 1600 Diliman",
-      "Malabon, 600 Potrero",
-      "Manila, 140 Sampaloc"
+      "[x] Quezon City, 1600 Diliman",
+      "[x] Malabon, 600 Potrero",
+      "[x] Manila, 140 Sampaloc"
     ]
   },
   {
-    "id": "apg-20261112-3489",
+    "id": "apg-20261112-3509",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106765,7 +107054,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3490",
+    "id": "apg-20261112-3510",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106778,7 +107067,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3491",
+    "id": "apg-20261112-3511",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106791,7 +107080,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3492",
+    "id": "apg-20261112-3512",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106803,16 +107092,16 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "(COMMERCIAL SPACE)",
-      "Quezon City, 1600 Diliman",
-      "Makati City, 212 Makati Cinema Square",
-      "Manila, 140 Sampaloc",
-      "(WAREHOUSE)",
-      "Malabon, 600 Potrero"
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Quezon City, 1600 Diliman",
+      "[x] Makati City, 212 Makati Cinema Square",
+      "[x] Manila, 140 Sampaloc",
+      "[x] (WAREHOUSE)",
+      "[x] Malabon, 600 Potrero"
     ]
   },
   {
-    "id": "apg-20261112-3493",
+    "id": "apg-20261112-3513",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106825,7 +107114,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3494",
+    "id": "apg-20261112-3514",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106838,7 +107127,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3495",
+    "id": "apg-20261112-3515",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106850,12 +107139,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Cavite, 73 Kawit",
-      "Cavite, 133.5 Rosario"
+      "[x] Cavite, 73 Kawit",
+      "[x] Cavite, 133.5 Rosario"
     ]
   },
   {
-    "id": "apg-20261112-3496",
+    "id": "apg-20261112-3516",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106868,20 +107157,20 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3497",
+    "id": "apg-20261112-3517",
     "year": 2026,
     "month": 11,
     "day": 12,
     "date": "2026-11-12",
     "assignedPerson": "ARJEE",
-    "task": "Participate marketing video audienced",
+    "task": "Participate in marketing video audiences.",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3498",
+    "id": "apg-20261112-3518",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106894,7 +107183,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3499",
+    "id": "apg-20261112-3519",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106907,7 +107196,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3500",
+    "id": "apg-20261112-3520",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106920,7 +107209,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3501",
+    "id": "apg-20261112-3521",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106933,7 +107222,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3502",
+    "id": "apg-20261112-3522",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106946,7 +107235,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3503",
+    "id": "apg-20261112-3523",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106959,7 +107248,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3504",
+    "id": "apg-20261112-3524",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106971,19 +107260,19 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Quezon City , 114 Bagumbayan]",
-      "Taguig, 80-90 New Lower Bicutan]",
-      "Pasig, 60 Valle Verde 6]",
-      "Laguna, 33 Calamba]",
-      "Laguna, 500 Calamba]",
-      "Parañaque, 150 BF Homes]",
-      "Pasig, 30 Rosario]",
-      "Muntinlupa, 36 Alabang]",
-      "Quezon City , 114 Bagumbayan"
+      "[x] *Quezon City , 114 Bagumbayan]",
+      "[x] *Taguig, 80-90 New Lower Bicutan]",
+      "[x] *Pasig, 60 Valle Verde 6]",
+      "[x] *Laguna, 33 Calamba]",
+      "[x] *Laguna, 500 Calamba]",
+      "[x] Parañaque, 150 BF Homes]",
+      "[x] *Pasig, 30 Rosario]",
+      "[x] *Muntinlupa, 36 Alabang]",
+      "[x] *Quezon City , 114 Bagumbayan"
     ]
   },
   {
-    "id": "apg-20261112-3505",
+    "id": "apg-20261112-3525",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -106992,11 +107281,66 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "task": "Look for listing and inquiries",
     "time": "",
     "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
+    "listingsCount": 2,
+    "status": "Completed"
   },
   {
-    "id": "apg-20261112-3506",
+    "id": "apg-20261112-3526",
+    "year": 2026,
+    "month": 11,
+    "day": 12,
+    "date": "2026-11-12",
+    "assignedPerson": "RAINEER",
+    "task": "Posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Virtual Office"
+    ]
+  },
+  {
+    "id": "apg-20261112-3527",
+    "year": 2026,
+    "month": 11,
+    "day": 12,
+    "date": "2026-11-12",
+    "assignedPerson": "RAINEER",
+    "task": "Attended a scrum meeting with IT interns. Led the daily stand up meeting together with Sir Deign.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261112-3528",
+    "year": 2026,
+    "month": 11,
+    "day": 12,
+    "date": "2026-11-12",
+    "assignedPerson": "RAINEER",
+    "task": "Provided feedback and suggestions for Sir Narci’s pubmats.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261112-3529",
+    "year": 2026,
+    "month": 11,
+    "day": 12,
+    "date": "2026-11-12",
+    "assignedPerson": "RAINEER",
+    "task": "Participated as one of the actors for the mini marketing promo ad together with Sir Lord.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261112-3530",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107009,7 +107353,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3507",
+    "id": "apg-20261112-3531",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107022,7 +107366,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3508",
+    "id": "apg-20261112-3532",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107035,7 +107379,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3509",
+    "id": "apg-20261112-3533",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107048,7 +107392,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3510",
+    "id": "apg-20261112-3534",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107061,7 +107405,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3511",
+    "id": "apg-20261112-3535",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107074,7 +107418,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3512",
+    "id": "apg-20261112-3536",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107087,7 +107431,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3513",
+    "id": "apg-20261112-3537",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107100,7 +107444,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3514",
+    "id": "apg-20261112-3538",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107113,7 +107457,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3515",
+    "id": "apg-20261112-3539",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107126,7 +107470,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3516",
+    "id": "apg-20261112-3540",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107139,7 +107483,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3517",
+    "id": "apg-20261112-3541",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107152,7 +107496,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3518",
+    "id": "apg-20261112-3542",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107165,7 +107509,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3519",
+    "id": "apg-20261112-3543",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107178,7 +107522,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3520",
+    "id": "apg-20261112-3544",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107191,7 +107535,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3521",
+    "id": "apg-20261112-3545",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107204,7 +107548,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3522",
+    "id": "apg-20261112-3546",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107217,7 +107561,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3523",
+    "id": "apg-20261112-3547",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107230,7 +107574,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3524",
+    "id": "apg-20261112-3548",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107243,7 +107587,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3525",
+    "id": "apg-20261112-3549",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107256,7 +107600,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3526",
+    "id": "apg-20261112-3550",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107269,7 +107613,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3527",
+    "id": "apg-20261112-3551",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107282,7 +107626,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3528",
+    "id": "apg-20261112-3552",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107295,7 +107639,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3529",
+    "id": "apg-20261112-3553",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107307,11 +107651,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Noted"
+      "[x] Noted"
     ]
   },
   {
-    "id": "apg-20261112-3530",
+    "id": "apg-20261112-3554",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107324,7 +107668,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3531",
+    "id": "apg-20261112-3555",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107337,7 +107681,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3532",
+    "id": "apg-20261112-3556",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107350,7 +107694,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3533",
+    "id": "apg-20261112-3557",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107363,7 +107707,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3534",
+    "id": "apg-20261112-3558",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107376,7 +107720,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261112-3535",
+    "id": "apg-20261112-3559",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107389,7 +107733,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3536",
+    "id": "apg-20261112-3560",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107402,7 +107746,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3537",
+    "id": "apg-20261112-3561",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107415,7 +107759,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3538",
+    "id": "apg-20261112-3562",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107428,7 +107772,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3539",
+    "id": "apg-20261112-3563",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107440,12 +107784,12 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Proposed the idea for another feature of the system to Sir Mark",
-      "Participated in the Daily Scrum"
+      "[x] Proposed the idea for another feature of the system to Sir Mark",
+      "[x] Participated in the Daily Scrum"
     ]
   },
   {
-    "id": "apg-20261112-3540",
+    "id": "apg-20261112-3564",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107458,7 +107802,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3541",
+    "id": "apg-20261112-3565",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107471,7 +107815,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3542",
+    "id": "apg-20261112-3566",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107484,7 +107828,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3543",
+    "id": "apg-20261112-3567",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107497,7 +107841,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3544",
+    "id": "apg-20261112-3568",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107510,7 +107854,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3545",
+    "id": "apg-20261112-3569",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107523,7 +107867,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3546",
+    "id": "apg-20261112-3570",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107536,7 +107880,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261112-3547",
+    "id": "apg-20261112-3571",
     "year": 2026,
     "month": 11,
     "day": 12,
@@ -107549,7 +107893,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261113-3548",
+    "id": "apg-20261113-3572",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107562,7 +107906,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261113-3549",
+    "id": "apg-20261113-3573",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107574,7 +107918,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "In progress",
     "details": [
-      "Quezon, 350 Quirino",
+      "*Quezon, 350 Quirino",
       "Valenzuela, 560 Rincon",
       "Pampanga, 329 Mabalacat",
       "Mandaluyong, 244.50  Greenhills East",
@@ -107582,7 +107926,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     ]
   },
   {
-    "id": "apg-20261113-3550",
+    "id": "apg-20261113-3574",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107595,7 +107939,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261113-3551",
+    "id": "apg-20261113-3575",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107607,14 +107951,14 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "(COMMERCIAL SPACE)",
-      "Caloocan City, 150 Brgy. Camarin",
-      "Laguna, 45 Cabuyao City",
-      "Laguna, 71-103 Cabuyao City"
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Caloocan City, 150 Brgy. Camarin",
+      "[x] Laguna, 45 Cabuyao City",
+      "[x] Laguna, 71-103 Cabuyao City"
     ]
   },
   {
-    "id": "apg-20261113-3552",
+    "id": "apg-20261113-3576",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107627,7 +107971,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261113-3553",
+    "id": "apg-20261113-3577",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107640,7 +107984,20 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261113-3554",
+    "id": "apg-20261113-3578",
+    "year": 2026,
+    "month": 11,
+    "day": 13,
+    "date": "2026-11-13",
+    "assignedPerson": "FREDERIK",
+    "task": "Sir Mark asked me to deliver the documents to Tapco Realty Novaliches",
+    "time": "12-3PM",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261113-3579",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107652,15 +108009,15 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "(COMMERCIAL SPACE)",
-      "Nueva Ecija, 30 Sta. Rosa",
-      "Laguna, 100 Calamba",
-      "Manila, 28 Sampaloc (Dapitan St.)",
-      "Makati, 30 Brgy. San Antonio"
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Nueva Ecija, 30 Sta. Rosa",
+      "[x] Laguna, 100 Calamba",
+      "[x] Manila, 28 Sampaloc (Dapitan St.)",
+      "[x] Makati, 30 Brgy. San Antonio"
     ]
   },
   {
-    "id": "apg-20261113-3555",
+    "id": "apg-20261113-3580",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107673,7 +108030,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261113-3556",
+    "id": "apg-20261113-3581",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107682,11 +108039,74 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "task": "Look for listing and inquiries",
     "time": "",
     "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
+    "listingsCount": 3,
+    "status": "Completed"
   },
   {
-    "id": "apg-20261113-3557",
+    "id": "apg-20261113-3582",
+    "year": 2026,
+    "month": 11,
+    "day": 13,
+    "date": "2026-11-13",
+    "assignedPerson": "RAINEER",
+    "task": "Posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Virtual Office",
+      "[x] Cavite, 50 Silang"
+    ]
+  },
+  {
+    "id": "apg-20261113-3583",
+    "year": 2026,
+    "month": 11,
+    "day": 13,
+    "date": "2026-11-13",
+    "assignedPerson": "RAINEER",
+    "task": "Helped with the cleaning and organizing things in the boardroom.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261113-3584",
+    "year": 2026,
+    "month": 11,
+    "day": 13,
+    "date": "2026-11-13",
+    "assignedPerson": "RAINEER",
+    "task": "Provided feedback and suggestions for the video editing of the marketing ad video by Ma’am Sab.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Briefly edited the subtitles for the video."
+    ]
+  },
+  {
+    "id": "apg-20261113-3585",
+    "year": 2026,
+    "month": 11,
+    "day": 13,
+    "date": "2026-11-13",
+    "assignedPerson": "RAINEER",
+    "task": "Conduct the overhauling of the UI/UX for the APG Websites:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Luxe Prime Realty",
+      "[x] Alpha Premier Realty"
+    ]
+  },
+  {
+    "id": "apg-20261113-3586",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107699,7 +108119,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261113-3558",
+    "id": "apg-20261113-3587",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107712,7 +108132,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261113-3559",
+    "id": "apg-20261113-3588",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107725,7 +108145,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261113-3560",
+    "id": "apg-20261113-3589",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107738,7 +108158,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261113-3561",
+    "id": "apg-20261113-3590",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107751,7 +108171,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261113-3562",
+    "id": "apg-20261113-3591",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107764,7 +108184,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261113-3563",
+    "id": "apg-20261113-3592",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107777,7 +108197,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261113-3564",
+    "id": "apg-20261113-3593",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107789,11 +108209,11 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "listingsCount": 0,
     "status": "Completed",
     "details": [
-      "Helped by sir lord"
+      "[x] Helped by sir lord"
     ]
   },
   {
-    "id": "apg-20261113-3565",
+    "id": "apg-20261113-3594",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107806,7 +108226,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261113-3566",
+    "id": "apg-20261113-3595",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107819,7 +108239,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261113-3567",
+    "id": "apg-20261113-3596",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107832,7 +108252,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261113-3568",
+    "id": "apg-20261113-3597",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107845,7 +108265,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261113-3569",
+    "id": "apg-20261113-3598",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107858,7 +108278,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261113-3570",
+    "id": "apg-20261113-3599",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107871,7 +108291,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261113-3571",
+    "id": "apg-20261113-3600",
     "year": 2026,
     "month": 11,
     "day": 13,
@@ -107884,7 +108304,7 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "Completed"
   },
   {
-    "id": "apg-20261116-3572",
+    "id": "apg-20261116-3601",
     "year": 2026,
     "month": 11,
     "day": 16,
@@ -107892,38 +108312,32 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "assignedPerson": "NOEME",
     "task": "Look for listing and inquiries",
     "time": "",
-    "inquiriesCount": 0,
+    "inquiriesCount": 2,
     "listingsCount": 0,
-    "status": "In progress"
+    "status": "Completed"
   },
   {
-    "id": "apg-20261116-3573",
+    "id": "apg-20261116-3602",
     "year": 2026,
     "month": 11,
     "day": 16,
     "date": "2026-11-16",
-    "assignedPerson": "MARGAUX",
-    "task": "Look for listing and inquiries",
+    "assignedPerson": "NOEME",
+    "task": "POSTING:",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "In progress"
+    "status": "Completed",
+    "details": [
+      "[x] Mandaluyong, 400 Sto. Rosario",
+      "[x] Malabon, 350 Araneta",
+      "[x] Quezon City, 100 Santa Teresita",
+      "[x] *Quezon City, 90.5 San Bartolome",
+      "[x] Valenzuela, 25, 41, 27, 30, 39, 28, 39 Sebastian Building"
+    ]
   },
   {
-    "id": "apg-20261116-3574",
-    "year": 2026,
-    "month": 11,
-    "day": 16,
-    "date": "2026-11-16",
-    "assignedPerson": "MARICON",
-    "task": "Look for listing and inquiries",
-    "time": "",
-    "inquiriesCount": 0,
-    "listingsCount": 0,
-    "status": "In progress"
-  },
-  {
-    "id": "apg-20261116-3575",
+    "id": "apg-20261116-3603",
     "year": 2026,
     "month": 11,
     "day": 16,
@@ -107936,72 +108350,89 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261116-3576",
+    "id": "apg-20261116-3604",
     "year": 2026,
     "month": 11,
     "day": 16,
     "date": "2026-11-16",
-    "assignedPerson": "ARJEE",
-    "task": "Look for listing and inquiries",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "In progress"
+    "status": "Completed",
+    "details": [
+      "[x] Makati, 25 San Lorenzo",
+      "[x] Quezon, 350 Quirino",
+      "[x] Taguig, 80-90 New Lower Bicutan",
+      "[x] Taguig, 20 Maharlika",
+      "[x] Parañaque, 80 Brgy. San Antonio"
+    ]
   },
   {
-    "id": "apg-20261116-3577",
+    "id": "apg-20261116-3605",
     "year": 2026,
     "month": 11,
     "day": 16,
     "date": "2026-11-16",
-    "assignedPerson": "ALLAENA",
-    "task": "Look for listing and inquiries",
+    "assignedPerson": "FREDERIK",
+    "task": "Get and return parcels to B1",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "In progress"
+    "status": "Completed"
   },
   {
-    "id": "apg-20261116-3578",
+    "id": "apg-20261116-3606",
     "year": 2026,
     "month": 11,
     "day": 16,
     "date": "2026-11-16",
-    "assignedPerson": "LORRAINE",
-    "task": "Look for listing and inquiries",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting FB Page Album",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "In progress"
+    "status": "Completed",
+    "details": [
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Makati, 25 San Lorenzo",
+      "[x] Taguig, 20 Maharlika",
+      "[x] (WAREHOUSE)",
+      "[x] Quezon, 350 Quirino",
+      "[x] Taguig, 80-90 New Lower Bicutan",
+      "[x] (OFFICE SPACE)",
+      "[x] Parañaque, 80 Brgy. San Antonio"
+    ]
   },
   {
-    "id": "apg-20261116-3579",
+    "id": "apg-20261116-3607",
     "year": 2026,
     "month": 11,
     "day": 16,
     "date": "2026-11-16",
-    "assignedPerson": "RAINEER",
-    "task": "Look for listing and inquiries",
+    "assignedPerson": "FREDERIK",
+    "task": "Post free 2 months promo on FB page",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "In progress"
+    "status": "Completed"
   },
   {
-    "id": "apg-20261116-3580",
+    "id": "apg-20261116-3608",
     "year": 2026,
     "month": 11,
     "day": 16,
     "date": "2026-11-16",
-    "assignedPerson": "ISHI",
-    "task": "Look for listing and inquiries",
+    "assignedPerson": "FREDERIK",
+    "task": "Do the daily progress report",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "In progress"
+    "status": "Completed"
   },
   {
-    "id": "apg-20261116-3581",
+    "id": "apg-20261116-3609",
     "year": 2026,
     "month": 11,
     "day": 16,
@@ -108010,15 +108441,363 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "task": "Look for listing and inquiries",
     "time": "",
     "inquiriesCount": 0,
-    "listingsCount": 0,
+    "listingsCount": 3,
     "status": "In progress"
   },
   {
-    "id": "apg-20261116-3582",
+    "id": "apg-20261116-3610",
     "year": 2026,
     "month": 11,
     "day": 16,
     "date": "2026-11-16",
+    "assignedPerson": "NARCISO",
+    "task": "Ordered the magazine",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3611",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "NOEME",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 1,
+    "listingsCount": 1,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3612",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "NOEME",
+    "task": "POSTING:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Bulacan, 1,200 Santa Maria",
+      "[x] 10th Floor – 1,718.17 sq.m.",
+      "[x] Dasmariñas City, 18 Brgy. Zone I-B (Cavite)",
+      "[x] Caloocan, 398 Sta. Quiteria",
+      "[x] Laguna, 48 Calamba City",
+      "[x] Cavite, 2,500 Indang",
+      "[x] Hiring-Intern-Staff-Format",
+      "[x] Quezon City, 442 Novaliches San Bartolome"
+    ]
+  },
+  {
+    "id": "apg-20261117-3613",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "NOEME",
+    "task": "ENCODED CHEQUE TO THE VOUCHER SYSTEM",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3614",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "FREDERIK",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3615",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3616",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "FREDERIK",
+    "task": "Suggest some editing ideas to maam Sab",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3617",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting FB Page Album",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] (OFFICE SPACE)",
+      "[x] Makati, 1170 Gil Puyat",
+      "[x] Taguig, 65 BGC",
+      "[x] Makati, 638 Alco Building",
+      "[x] (COMMERCIAL LOT) Laguna, 500 Calamba",
+      "[x] (WAREHOUSE)",
+      "[x] Bulacan, 2228 Matungao",
+      "[x] Quezon City, 442 sqm Novaliches San Bartolome"
+    ]
+  },
+  {
+    "id": "apg-20261117-3618",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "FREDERIK",
+    "task": "Post LF Intern",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3619",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "FREDERIK",
+    "task": "Get parcels from B1",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3620",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "FREDERIK",
+    "task": "Give sir Jhon my lists of warehouse that good for pickleball",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3621",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "FREDERIK",
+    "task": "Add tabs to daily progress",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3622",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "ALLAENA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3623",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "LORRAINE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3624",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "LORRAINE",
+    "task": "Ask sir Fred ideas about editing",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3625",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "LORRAINE",
+    "task": "Optimize warehouse listings",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3626",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "LORRAINE",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] *Valenzuela, 100 Santiago Village"
+    ]
+  },
+  {
+    "id": "apg-20261117-3627",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "LORRAINE",
+    "task": "Post LF Interns",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3628",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "LORRAINE",
+    "task": "Edit Marketing video contents",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3629",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "NARCISO",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 3,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3630",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "NARCISO",
+    "task": "Fix Striplight",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3631",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "NARCISO",
+    "task": "Cleaned the desk",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3632",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "NARCISO",
+    "task": "Revising the swift clear fb page",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3633",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "NARCISO",
+    "task": "Helped with looking for the car sticker",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3634",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "NARCISO",
+    "task": "Diagnosed a pc",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3635",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
     "assignedPerson": "JHON",
     "task": "Look for listing and inquiries",
     "time": "",
@@ -108027,11 +108806,89 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261116-3583",
+    "id": "apg-20261117-3636",
     "year": 2026,
     "month": 11,
-    "day": 16,
-    "date": "2026-11-16",
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "JHON",
+    "task": "Contacted potential listings via call and SMS (using the leads provided by Sir Deign) to inquire if they are open to working with brokers.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3637",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "JHON",
+    "task": "Contacted the existing warehouse listings via call and SMS (using the leads provided by Sir Fred) to know if the property is still available",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3638",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "JHON",
+    "task": "Followed up with property owners via call and SMS to update and verify the current status of their properties.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3639",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "JHON",
+    "task": "Handle and secure all the  confidential papers that tasked by Ma’am Jean",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3640",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "JHON",
+    "task": "Distributed DTR to new interns.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3641",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "JHON",
+    "task": "Accommodated and assisted   the new interns in regards to the work environment and work nature",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3642",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
     "assignedPerson": "SOPHIA",
     "task": "Look for listing and inquiries",
     "time": "",
@@ -108040,24 +108897,223 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261116-3584",
+    "id": "apg-20261117-3643",
     "year": 2026,
     "month": 11,
-    "day": 16,
-    "date": "2026-11-16",
-    "assignedPerson": "MELANIE",
-    "task": "Look for listing and inquiries",
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "SOPHIA",
+    "task": "Posting",
     "time": "",
     "inquiriesCount": 0,
     "listingsCount": 0,
-    "status": "In progress"
+    "status": "Completed",
+    "details": [
+      "[x] Occidental Mindoro, 272 San Jose",
+      "[x] Marketing Intern Hiring"
+    ]
   },
   {
-    "id": "apg-20261116-3585",
+    "id": "apg-20261117-3644",
     "year": 2026,
     "month": 11,
-    "day": 16,
-    "date": "2026-11-16",
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "SOPHIA",
+    "task": "Distributed and double checked the interns’ DTR",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3645",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "SOPHIA",
+    "task": "Organized current interns and previous interns 201 files at the inventory room",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3646",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "SOPHIA",
+    "task": "Took a picture of new HR interns for their company IDs",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3647",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "SOPHIA",
+    "task": "Created company IDs for the new HR interns",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3648",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "SOPHIA",
+    "task": "Prepared folders for the 201 files of the new HR interns",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3649",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "SOPHIA",
+    "task": "Counted and deducted respective attendance on the DTR of fellow interns for Nov 1-15",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3650",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "SOPHIA",
+    "task": "Cross check the physical DTR and the system payroll for Nov 1-15",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3651",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "SOPHIA",
+    "task": "Assisted the new HR interns about the 201 files in the inventory room and water request in admin office",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3652",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "SOPHIA",
+    "task": "Scanned the interns DTR for Nov 1-15",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3653",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "MELANIE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 1,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3654",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "MELANIE",
+    "task": "Check daily attendance from Nov 13-17",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3655",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "MELANIE",
+    "task": "Cross check physical DTR and system DTR from Nov 13-17",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3656",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "MELANIE",
+    "task": "Assisted in creating ID for the new interns",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3657",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "MELANIE",
+    "task": "Input new intern’s name on the attendance",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3658",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "MELANIE",
+    "task": "Counted and deducted respective attendance on the DTR of fellow interns",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3659",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
     "assignedPerson": "LHOIZE",
     "task": "Look for listing and inquiries",
     "time": "",
@@ -108066,11 +109122,3785 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261116-3586",
+    "id": "apg-20261117-3660",
     "year": 2026,
     "month": 11,
-    "day": 16,
-    "date": "2026-11-16",
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "LHOIZE",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Laguna, 125 Biñan",
+      "[x] Laguna, 180 Biñan",
+      "[x] 2027 V3.0 NEW VIRTUAL OFFICE"
+    ]
+  },
+  {
+    "id": "apg-20261117-3661",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "LHOIZE",
+    "task": "Organized and edited GDrive in Commercial Space",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Negros Occidental, 50 Bacolod City (EXACT ADDRESS AVAILABLE UPON VIEWING)",
+      "[x] Negros Occidental, 60-120 Bacolod City",
+      "[x] Negros Occidental, 90 Talisay City",
+      "[x] Negros Occidental, 350 Bacolod City",
+      "[x] North Caloocan City, 22-25 Camarin",
+      "[x] North Caloocan City, 23.15,-200 Ipil St.",
+      "[x] *North Caloocan, 21-33 Amparo Subdivision",
+      "[x] Cavite, 262 Noveleta",
+      "[x] Nueva Ecija, 29.26 San Leonardo",
+      "[x] Nueva Ecija, 90 Cabanatuan City (RATE NOT PROVIDED)",
+      "[x] Nueva Ecija, 275 Cabanatuan City",
+      "[x] Aklan, 50 Numancia",
+      "[x] *Occidental Mindoro, 272 San Jose",
+      "[x] Ortigas, 60-668 Wynhotel",
+      "[x] Malate, 53.82-400 Paco",
+      "[x] Laguna, 399 Pakil",
+      "[x] Pampanga, 5,040 Mexico",
+      "[x] *Pampanga, 150-200 Angeles City",
+      "[x] Pampanga, 160 San Fernando",
+      "[x] Pampanga, 180 Angeles City",
+      "[x] Pampanga, 250 Angeles",
+      "[x] *Pampanga, 236 Angeles City",
+      "[x] Pampanga, 240-250 San Fernando",
+      "[x] Pangasinan, 70 Mangaldan",
+      "[x] Pangasinan, 1,600 Mangatarem"
+    ]
+  },
+  {
+    "id": "apg-20261117-3662",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "LHOIZE",
+    "task": "Taught the new intern about the standard marketing work such as postings, listings, and finding clients",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3663",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "LHOIZE",
+    "task": "Taught the new interns about the gatepass and monitoring of water gallons for delivery purposes",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3664",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "LHOIZE",
+    "task": "Brought the new interns to the Admin Office and taught them where will they place the gatepass and what to log in their logbook",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3665",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "LHOIZE",
+    "task": "Taught the frontdesk intern the basics of our system",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3666",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "ROCEL",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3667",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "ROCEL",
+    "task": "Posting;",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress",
+    "details": [
+      "Laguna, 125 Binan",
+      "Lf marketing intern"
+    ]
+  },
+  {
+    "id": "apg-20261117-3668",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "ROCEL",
+    "task": "Learned the work environment and work nature",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3669",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "ROCEL",
+    "task": "Tried coordinating with the Admin Office for Water delivery.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3670",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "ROCEL",
+    "task": "Participated in filming a marketing sample video.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3671",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "ROCEL",
+    "task": "Talking to potential clients. He’s looking for commercial space.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3672",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "ROCEL",
+    "task": "Joined in communication tools such as viber.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3673",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "ROCEL",
+    "task": "Talked to clients through text",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3674",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "KYLA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261117-3675",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "KYLA",
+    "task": "Posting;",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] 2026 V3.0 NEW VIRTUAL OFFICE",
+      "[x] LF Intern - Marketing",
+      "[x] Quezon City, 442 Novaliches San Bartolome",
+      "[x] Quezon City, 1,200 Novaliches"
+    ]
+  },
+  {
+    "id": "apg-20261117-3676",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "KYLA",
+    "task": "Tried coordinating with the Admin Office for Water delivery.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3677",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "KYLA",
+    "task": "Participated in filming a marketing sample video.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3678",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "KYLA",
+    "task": "Learned the basics in the company’s system.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261117-3679",
+    "year": 2026,
+    "month": 11,
+    "day": 17,
+    "date": "2026-11-17",
+    "assignedPerson": "KYLA",
+    "task": "Familiarized, joined and created accounts in communication tools such as viber.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3680",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "FREDERIK",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3681",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Pasig, 49 Shaw Blvd.",
+      "[x] Parañaque, 200 San Dionisio",
+      "[x] Rizal, 250, 250 Cainta",
+      "[x] Quezon City, 22-28 Sangandaan"
+    ]
+  },
+  {
+    "id": "apg-20261118-3682",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "FREDERIK",
+    "task": "Participate  in Safe Space",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3683",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting FB Page Album",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] (CONDO)",
+      "[x] Pasig, 49 Shaw Blvd.",
+      "[x] (OFFICE SPACE)",
+      "[x] Parañaque, 200 San Dionisio",
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Rizal, 250, 250 Cainta",
+      "[x] Quezon City, 22-28 Sangandaan"
+    ]
+  },
+  {
+    "id": "apg-20261118-3684",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ALLAENA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3685",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ALLAENA",
+    "task": "Participated in an activity headed by Sir John and Ma’am Rocel",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3686",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ALLAENA",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Aena Zobel",
+      "[x] Manila, 40 San Andres Bukid",
+      "[x] Hiring Marketing Interns Post",
+      "[x] *Quezon City, 104 Gilmore",
+      "[x] Las Piñas, 14 Alabang-Zapote Road",
+      "[x] Taguig, 291 BGC Brittany Hotel",
+      "[x] Nicole Alpha",
+      "[x] Ortigas, 60-668 Wynhotel",
+      "[x] Hiring Marketing Interns Post",
+      "[x] Makati, 149-1110 Brgy. Bel-Air",
+      "[x] Quezon City, 66 Eastwood",
+      "[x] Quezon City, 35-158  West Avenue",
+      "[x] Hiring Marketing Interns Post"
+    ]
+  },
+  {
+    "id": "apg-20261118-3687",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "LORRAINE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3688",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "RAINEER",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3689",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ISHI",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 2,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3690",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ISHI",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Virtual Office",
+      "[x] Quezon City, 1,200 Novaliches",
+      "[x] Cavite, 2,500 Indang",
+      "[x] *Manila, 50 Tondo",
+      "[x] Hiring Marketing",
+      "[x] Pasay, 280 Brgy. 75",
+      "[x] Rizal, 825 Antipolo",
+      "[x] *Marikina, 12 Sta. Elena",
+      "[x] Negros Occidental, 45 Bacolod City"
+    ]
+  },
+  {
+    "id": "apg-20261118-3691",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ISHI",
+    "task": "Continued updating the Daily Progress Report System and Virtual Office.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3692",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ISHI",
+    "task": "Assisted Sir Deign with transferring the files in his laptop.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3693",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ISHI",
+    "task": "Created GCash QR code card for the new intern.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3694",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "NARCISO",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3695",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "NARCISO",
+    "task": "Fix stip lights",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3696",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "NARCISO",
+    "task": "Filtered water",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3697",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "NARCISO",
+    "task": "Created and got the 3 pubmats approved",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3698",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "NARCISO",
+    "task": "Helped sir cj with ui and ux of an app",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3699",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "NARCISO",
+    "task": "Helped sir cj on the id maker",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3700",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "NARCISO",
+    "task": "Called clients",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3701",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "NARCISO",
+    "task": "Fixed wifi problem with the laptop",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3702",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "JHON",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3703",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "JHON",
+    "task": "Contacted potential listings via call and SMS (using the leads provided by Sir Deign) to inquire if they are open to working with brokers.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3704",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "JHON",
+    "task": "Contacted the existing warehouse listings via call and SMS (using the leads provided by Sir Fred) to know if the property is still available",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3705",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "JHON",
+    "task": "Followed up with property owners via call and SMS to update and verify the current status of their properties.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3706",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "JHON",
+    "task": "Attended the HR departmental meeting alongside HR heads and fellow HR interns for administrative coordination and updates.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3707",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "JHON",
+    "task": "Conduct an Orientation to Sir Prince, Ma’am Rocel, and Ma’am Kyla regarding to the policy and reminders in the workplace",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3708",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "JHON",
+    "task": "Guide and Led Ma’am Rocel to the workloads that she will be doing as a HR Intern",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3709",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "JHON",
+    "task": "Led the Safe Space activity to all Interns as part of our enhancing and boosting of teamwork and comfortability within each other",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3710",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "SOPHIA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3711",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "SOPHIA",
+    "task": "Distributed and double checked the interns’ DTR",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3712",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "SOPHIA",
+    "task": "Attended a meeting along with other HR interns and Ma’am Jean",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3713",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "SOPHIA",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Pasig, 25 Rosario",
+      "[x] Rizal, 4,400 Taytay",
+      "[x] Taguig City, 110 Pampanga St."
+    ]
+  },
+  {
+    "id": "apg-20261118-3714",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "MELANIE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 1,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3715",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "MELANIE",
+    "task": "Postings",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Nueva Ecija, 98 San",
+      "[x] Pampanga 2,000 x 9",
+      "[x] Virtual Office"
+    ]
+  },
+  {
+    "id": "apg-20261118-3716",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "MELANIE",
+    "task": "Check daily attendance",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3717",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "MELANIE",
+    "task": "Cross check system DTR and physical DTR",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3718",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "MELANIE",
+    "task": "Contact potential listings",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3719",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "LHOIZE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3720",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "LHOIZE",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Hiring Intern - Marketing",
+      "[x] 2026 V3.0 NEW VIRTUAL OFFICE",
+      "[x] Laguna, 224 San Pedro",
+      "[x] Novaliches, 442 San Bartolome",
+      "[x] Cebu, 73-500 Lapu-Lapu City",
+      "[x] Quezon City, 1,200 Novaliches"
+    ]
+  },
+  {
+    "id": "apg-20261118-3721",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "LHOIZE",
+    "task": "Organized and Edited the GDrive folders for Commercial Spaces",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Parañaque, 30  Don Galo",
+      "[x] Parañaque, 88 Moonwalk",
+      "[x] Parañaque, 48-61.5 The One Oasis Bldg",
+      "[x] Parañaque, 50 BF Commercial Phase 1",
+      "[x] *Parañaque, 75 Moonwalk",
+      "[x] Parañaque, 107 Tambo",
+      "[x] Paranaque, 155 Sapphire Seaview Park",
+      "[x] Parañaque, 230.75-336 Sucat Road",
+      "[x] Parañaque, 240 BF Homes",
+      "[x] Parañaque, 302 Don Galo",
+      "[x] Parañaque, 57-600 K1 Center",
+      "[x] Pasay City 130.87 Gil Puyat",
+      "[x] *Pasay City, 8-22 Malibay",
+      "[x] *Pasay City, 30-40 Malibay",
+      "[x] *Pasay, 280 Barangay 152",
+      "[x] *Pasay, 280 Brgy. 75",
+      "[x] Pasay, 345 roxas blvd",
+      "[x] Pasig City, 25 Pinagbuhatan",
+      "[x] Pasig City, 29.18 Brgy. San Antonio",
+      "[x] Pasig City, 600 Kapasigan (NO CONTACT DETAILS)",
+      "[x] *Pasig, 25 Rosario",
+      "[x] Pasig, 60-116 The Exchange Regency",
+      "[x] Pasig, 100 Pinagbuhatan",
+      "[x] *Pasig, 180 Caruncho Ave.",
+      "[x] Pasig, 200 Ortigas",
+      "[x] Iloilo, 90 Pavia",
+      "[x] Camarines Sur, 200 Pili",
+      "[x] Rizal, 25-55 Baras",
+      "[x] Quezon City, 44-64 Project 8",
+      "[x] *Quezon City, 1,278 Sariaya",
+      "[x] Quezon City, 10-20 Novaliches",
+      "[x] *Quezon City, 20 Cubao",
+      "[x] Quezon City, 20 Maginhawa St.",
+      "[x] Quezon City, 42 Novaliches",
+      "[x] *Quezon City, 22.5 Cubao",
+      "[x] *Quezon City, 24 Commonwealth",
+      "[x] *Quezon City, 22-28 Sangandaan",
+      "[x] Quezon City, 35-130 Brgy. Sauyo",
+      "[x] Quezon City, 40 Novaliches",
+      "[x] *Quezon City, 40-110 Novaliches",
+      "[x] Quezon City, 50 Brgy. Commonwealth",
+      "[x] Quezon City, 100 UP Diliman",
+      "[x] *Quezon City, 54 Cubao",
+      "[x] Quezon city, 80 Tandang Sora Ave.",
+      "[x] Quezon City, 6 Commonwealth",
+      "[x] Quezon City, 76.88-82.78 New Manila"
+    ]
+  },
+  {
+    "id": "apg-20261118-3722",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "LHOIZE",
+    "task": "Attended a meeting with Ma’am Jean along with fellow HR interns",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3723",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "LHOIZE",
+    "task": "Learned, used, and provided feedback regarding the app that Sir Lord developed",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3724",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "LHOIZE",
+    "task": "Participated and shared in the Safe Space Activity",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3725",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "CJ",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 3,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3726",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "CJ",
+    "task": "Checked Sir Prince’s work",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3727",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "CJ",
+    "task": "Update the ID maker app to fix bugs",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3728",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "CJ",
+    "task": "Update jira board finishing tasks",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3729",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "CJ",
+    "task": "Asked sir Narci his opinion about the app and applied his suggestions",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3730",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "CJ",
+    "task": "Consulted sir Narci about possible website improvements UI/UX",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3731",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "LORD",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 2,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3732",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "LORD",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress",
+    "details": [
+      "Makati, 740 400",
+      "Mandaluyong, 105-230"
+    ]
+  },
+  {
+    "id": "apg-20261118-3733",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "LORD",
+    "task": "Had sir Jhon take a look at APG List-IT",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Answered his questions about the system"
+    ]
+  },
+  {
+    "id": "apg-20261118-3734",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "LORD",
+    "task": "Included maam lhoize to be a part of the testing of the APG List-It",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress",
+    "details": [
+      "( her work including the editing and organizing of the drive folders )",
+      "Listened to sir Rain’s and maam lhoize’s suggestions and feedbacks"
+    ]
+  },
+  {
+    "id": "apg-20261118-3735",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "LORD",
+    "task": "Checked on sir CJ’s work",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3736",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "LORD",
+    "task": "Continued doing my task on JIRA,",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Further updates on APG List-It",
+      "[x] Finished all my backlogs"
+    ]
+  },
+  {
+    "id": "apg-20261118-3737",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "LORD",
+    "task": "Participated in the Safe Space activity",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3738",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "PRINCE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3739",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "PRINCE",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Malabon City, Metro Manila",
+      "[x] Meycauayan City, Bulacan",
+      "[x] Meycauayan City, Bulacan",
+      "[x] North Caloocan",
+      "[x] North Caloocan",
+      "[x] nueva ecija"
+    ]
+  },
+  {
+    "id": "apg-20261118-3740",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "PRINCE",
+    "task": "Continued working on the prototype of Excuse Letter System",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3741",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "PRINCE",
+    "task": "Attended the Intern Orientation for new interns",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3742",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "PRINCE",
+    "task": "Helped Sir Lord on tearing up the paper into pieces",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Assisted maam Allaena on the branding"
+    ]
+  },
+  {
+    "id": "apg-20261118-3743",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ROCEL",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3744",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ROCEL",
+    "task": "Posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Las Piñas City, 370 Brgy. Almanza I (Metro Manila)",
+      "[x] Lf for Marketing & HR Interns",
+      "[x] Laguna, 180 binan"
+    ]
+  },
+  {
+    "id": "apg-20261118-3745",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ROCEL",
+    "task": "Communicate with possible listing and clients",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3746",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ROCEL",
+    "task": "Attended the Intern Orientation for new interns",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3747",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ROCEL",
+    "task": "Talked to the clients, sent them the property listings, gathered their details, and sent the information to viber.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3748",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ROCEL",
+    "task": "Attended the orientation for  new interns. By Sir Jhon and Ma’am Jean",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3749",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ROCEL",
+    "task": "We were taught the process of editing photos and videos for promotion of the company",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3750",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ROCEL",
+    "task": "I made a game description for “safe space to share” and came up with five game options. I also presented these options to Sir John.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3751",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ROCEL",
+    "task": "tearing up the paper into pieces assigned by sir john",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3752",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ROCEL",
+    "task": "Explained how the games work and their mechanics in front of everyone.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3753",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "ROCEL",
+    "task": "Talked to clients through text",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3754",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "KYLA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261118-3755",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "KYLA",
+    "task": "Posting;",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Quezon City, 9 Tomas Morato",
+      "[x] LF Intern - Marketing",
+      "[x] Bulacan, 500 Sta. Maria",
+      "[x] Bulacan, 700 San Jose del Monte",
+      "[x] Bulacan, 980 Guiguinto",
+      "[x] Bulacan, 980, 1,171, Marilao",
+      "[x] Bulacan, 1264, 1152, 1275 Bocaue"
+    ]
+  },
+  {
+    "id": "apg-20261118-3756",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "KYLA",
+    "task": "Attended the orientation for  new interns. By Sir Jhon and Ma’am Jean",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3757",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "KYLA",
+    "task": "We were taught the process of editing photos and videos for promotion of the company",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261118-3758",
+    "year": 2026,
+    "month": 11,
+    "day": 18,
+    "date": "2026-11-18",
+    "assignedPerson": "KYLA",
+    "task": "Participated and shared in the weekly safe place activity",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3759",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "NOEME",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3760",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "MARGAUX",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3761",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "MARGAUX",
+    "task": "Update and Operate the Attendance System.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3762",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "MARGAUX",
+    "task": "Assist and guide the intern applicants.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3763",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "MARGAUX",
+    "task": "Posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] San Mateo, 35,40,200 Banaba (Rizal)",
+      "[x] Virtual Office 2026",
+      "[x] Cebu, 22 Mandaue",
+      "[x] Cagayan de Oro, 200 Iponan",
+      "[x] Makati, 60 Rockwell Center",
+      "[x] San Pablo City, 38-300 Brgy. San Antonio II (Laguna)",
+      "[x] Tarlac, 400 Capas McArthur Highway",
+      "[x] San Pablo City, 39-164 Brgy. San Antonio II (Laguna)",
+      "[x] Cavite, 114 Lancaster",
+      "[x] San Pedro City, 14, 30, 34 Brgy. San Antonio (Laguna)",
+      "[x] Taguig City, 110 Pampanga St.",
+      "[x] San Pedro City, 50 Brgy. San Antonio (Laguna)",
+      "[x] Bulacan, 1,200 Santa Maria",
+      "[x] Hiring Intern",
+      "[x] Hiring Intern"
+    ]
+  },
+  {
+    "id": "apg-20261119-3764",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "MARGAUX",
+    "task": "Added to Drive:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] *Zamboanga, 1200 San Jose Rd.",
+      "[x] *Taguig City, 26 Bicutan",
+      "[x] *Quezon City, 250 Kaliraya St.",
+      "[x] *Las Piñas, 36 Brgy. Talon Singko",
+      "[x] *Laguna 70.58 Santa Rosa",
+      "[x] *Biñan City, 23 Brgy. San Francisco",
+      "[x] *Imus City, 26.8 Brgy. Buhay na Tubig",
+      "[x] *Pililla, 600 Brgy. Quisao",
+      "[x] *Pasig City, 201.76 Brgy. Ugong",
+      "[x] *Quezon City, 1200 Brgy. Holy Spirit",
+      "[x] *Lipa City, 200 Brgy. Lodlod",
+      "[x] *Las Piñas City, 32 Brgy. Talon Dos",
+      "[x] *Makati City, 22 Chino Roces Ave.",
+      "[x] *Bacoor City, 100 Brgy. Talaba I",
+      "[x] *Taguig City, Pembo"
+    ]
+  },
+  {
+    "id": "apg-20261119-3765",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "FREDERIK",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3766",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Parañaque, 45, 45 BF Homes"
+    ]
+  },
+  {
+    "id": "apg-20261119-3767",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "FREDERIK",
+    "task": "Get Parcels from B1",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3768",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "FREDERIK",
+    "task": "Attend meeting with other Marketing interns and Maam Bea and Maam Tel about Marketing promotion",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3769",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting FB Page Album",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Caloocan City, 20 A. Mabini St.",
+      "[x] (OFFICE SPACE)",
+      "[x] Parañaque, 45, 45 BF Homes"
+    ]
+  },
+  {
+    "id": "apg-20261119-3770",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ARJEE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3771",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ARJEE",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] 2026 V3.0 NEW VIRTUAL OFFICE",
+      "[x] *Manila, 30 Tondo",
+      "[x] *Manila, 50 Tondo"
+    ]
+  },
+  {
+    "id": "apg-20261119-3772",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ARJEE",
+    "task": "Attend meeting with other Marketing interns and Maam Bea and Maam Tel about Marketing promotion",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3773",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ARJEE",
+    "task": "Get Parcels from B1",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3774",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ARJEE",
+    "task": "Attended a weekly learning meeting led by Ma’am Bea where she taught us how to properly write a resume and present ourselves.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3775",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ALLAENA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3776",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ALLAENA",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Aena Zobel",
+      "[x] Condo Congression",
+      "[x] Nicole Alpha",
+      "[x] Condo Congression"
+    ]
+  },
+  {
+    "id": "apg-20261119-3777",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ALLAENA",
+    "task": "Attended a Meeting headed by Ma’am Bea about parts of resume",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3778",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "LORRAINE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3779",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAINEER",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 2,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3780",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAINEER",
+    "task": "Posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Virtual Office",
+      "[x] Cavite, 2,500 Indang",
+      "[x] Iloilo City, 390",
+      "[x] Marketing Intern Hiring",
+      "[x] Marketing Intern Hiring (feed)"
+    ]
+  },
+  {
+    "id": "apg-20261119-3781",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAINEER",
+    "task": "Attended a weekly learning meeting led by Ma’am Bea where she taught us how to properly write a resume and present ourselves.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3782",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAINEER",
+    "task": "Used and tested the Keystone system made by Sir Deign, particularly the “Check Vouchers” page.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3783",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAINEER",
+    "task": "Input the details of the vouchers and the system and have it printed.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Cut and compiled the check vouchers for the year."
+    ]
+  },
+  {
+    "id": "apg-20261119-3784",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAINEER",
+    "task": "Identified UI/UX improvements for the Keystone System:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Pinnable Document Preview: Added a sticky/pinning option on the right side of the screen so the preview stays visible while scrolling up for better readability and UX.",
+      "[x] Active Voucher Indicator: Highlighted the currently viewed or edited check voucher in the table to prevent confusion.",
+      "[x] CV Number Standardization: Fixed CV number reset issues by implementing a standardized sequence and making the CV number editable when required for printing.",
+      "[x] Table Row Actions & Pagination: Added direct view/edit options for each check voucher row and implemented pagination for the table.",
+      "[x] Separate Navigation Tabs: Split the Voucher Register and Voucher Entry (editing forms and preview) into two separate tabs."
+    ]
+  },
+  {
+    "id": "apg-20261119-3785",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAINEER",
+    "task": "Got awarded as the best in listing for the month of October.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3786",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ISHI",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 2,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3787",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ISHI",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Virtual Office",
+      "[x] Quezon City, 1,200 Novaliches",
+      "[x] Cavite, 2,500 Indang",
+      "[x] *Quezon City, 36 Brgy. Vasra",
+      "[x] Makati, 30 Brgy. San Antonio",
+      "[x] Hiring Marketing"
+    ]
+  },
+  {
+    "id": "apg-20261119-3788",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ISHI",
+    "task": "Continued developing the Daily Progress Report System and Virtual Office website.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3789",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ISHI",
+    "task": "Coordinated with Ma’am Margaux regarding her assigned tasks for the Virtual Office section of the website.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3790",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ISHI",
+    "task": "Attended a weekly learning meeting led by Ma’am Bea where she taught us how to properly write a resume and present ourselves.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3791",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ISHI",
+    "task": "Helped Sir Rain in cutting the vouchers.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3792",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "NARCISO",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3793",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "NARCISO",
+    "task": "Fix StripLights",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3794",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "NARCISO",
+    "task": "Took the trash out",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3795",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "NARCISO",
+    "task": "Pick up things from sir mark’s car",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3796",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "NARCISO",
+    "task": "Changed water",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3797",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "NARCISO",
+    "task": "Came up with system logos",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3798",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "NARCISO",
+    "task": "Assisted maam aena",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3799",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "NARCISO",
+    "task": "Coordinated with Sir CJ regarding app development and technical concerns.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3800",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "NARCISO",
+    "task": "Collaborated with Sir CJ on system improvements and development updates.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3801",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "NARCISO",
+    "task": "Fixed the blind with sir raph",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3802",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "NARCISO",
+    "task": "Discussed UI/UX improvements and technical recommendations with Sir Lord.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3803",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "NARCISO",
+    "task": "Communicated with fellow IT interns regarding project updates and technical concerns",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3804",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "JHON",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3805",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "JHON",
+    "task": "Contacted potential listings via call and SMS (using the leads provided by Sir Deign) to inquire if they are open to working with brokers.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3806",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "JHON",
+    "task": "Contacted the existing warehouse listings via call and SMS to know if the property is still available and the availability for ocular visit",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3807",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "JHON",
+    "task": "Followed up with property owners via call and SMS to update and verify the current status of their properties.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3808",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "JHON",
+    "task": "Attended the HR departmental meeting alongside HR heads and fellow HR interns for administrative coordination and updates.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3809",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "JHON",
+    "task": "Conducted an interview to the two applicants for internship alongside with Ma’am Rocel for her to observe and know how the interview is conducted.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3810",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "JHON",
+    "task": "Attend Ma’am Bea’s lesson about how to create a proper resume",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3811",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "JHON",
+    "task": "Started a draft of an activity which is based on Ma’am Bea’s lesson",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3812",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "SOPHIA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3813",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "SOPHIA",
+    "task": "Distributed and double checked the interns’ DTR",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3814",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "SOPHIA",
+    "task": "Organized current interns 201 files at the inventory room",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3815",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "SOPHIA",
+    "task": "Signed the interns’ Daily Time Records (DTRs) for early-outs and half-day attendance",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3816",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "SOPHIA",
+    "task": "Calls:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Contacted the clients of commercial space (20sqm) in Maharlika, Taguig to confirm their ocular schedule today",
+      "[x] Called the secretary of the commercial space (299sqm) in Malate, Manila",
+      "[x] Contacted the contact person of available commercial space listing in De Castro, Pasig"
+    ]
+  },
+  {
+    "id": "apg-20261119-3817",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "SOPHIA",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Quezon City, 44-64 Project 8",
+      "[x] Marketing Intern Hiring"
+    ]
+  },
+  {
+    "id": "apg-20261119-3818",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "SOPHIA",
+    "task": "Attended the mini seminar by Ma’am Bea",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3819",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "MELANIE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3820",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "MELANIE",
+    "task": "Check daily attendance of fellow interns",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3821",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "MELANIE",
+    "task": "Cross check physical DTR and system DTR",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3822",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "MELANIE",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Pasay City, 142 Gil Puyat",
+      "[x] Looking for interns"
+    ]
+  },
+  {
+    "id": "apg-20261119-3823",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "MELANIE",
+    "task": "Emailed intern applicants",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3824",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "MELANIE",
+    "task": "Attended Ma’am Bea’s lecture regarding resume writing",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3825",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "LHOIZE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3826",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "LHOIZE",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Hiring Intern - Marketing",
+      "[x] 2026 V3.0 NEW VIRTUAL OFFICE",
+      "[x] *Las Piñas City, 10 Pamplona Tres",
+      "[x] Las Piñas City, 60 Brgy. Almanza Uno"
+    ]
+  },
+  {
+    "id": "apg-20261119-3827",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "LHOIZE",
+    "task": "Organized and edited the GDrive for Commercial Space listings",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Quezon City, 90-130 Perez St.",
+      "[x] Quezon City, 86.50-370",
+      "[x] Cordillera*Quezon City, 400 Greater Lagro",
+      "[x] Quezon City, 557 Brgy. Bahay Toro",
+      "[x] Quezon City, 10-20 Novaliches",
+      "[x] *Quezon, 48 Galas",
+      "[x] *Quezon, 62.5 Cubao",
+      "[x] *Quezon, 80 Novaliches",
+      "[x] *Iloilo, 250 Quezon St.",
+      "[x] *Quezon, 300 Cubao",
+      "[x] Rizal, 48 Antipolo City",
+      "[x] *Rizal, 23 Cainta",
+      "[x] Rizal, 24 Morong",
+      "[x] *Rizal, 30 Cainta",
+      "[x] Rizal, 30 Taytay",
+      "[x] *Rizal, 40 Taytay",
+      "[x] *Rizal, 45 Taytay",
+      "[x] Rizal, 60 Cainta",
+      "[x] *Rizal, 63 Cainta",
+      "[x] *Rizal, 70 Antipolo",
+      "[x] Rizal, 33-72 Cainta",
+      "[x] Rizal, 82 Cainta",
+      "[x] *Rizal, 100 Pililla",
+      "[x] *Rizal, 116 Morong"
+    ]
+  },
+  {
+    "id": "apg-20261119-3828",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "LHOIZE",
+    "task": "Submitted the gate pass form to the admin for water delivery",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3829",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "LHOIZE",
+    "task": "Participated in the Mini seminar about Resume of Ma’am Bea",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3830",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "LHOIZE",
+    "task": "Used and provided feedback regarding the app that Sir Lord developed",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3831",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAPHAEL",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3832",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAPHAEL",
+    "task": "Attended the resume creation meeting.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3833",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAPHAEL",
+    "task": "Fixed and organized cables, including functioning and non-functioning charger wires.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3834",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAPHAEL",
+    "task": "Checked and organized vacant and broken devices.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3835",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAPHAEL",
+    "task": "Installed Action1 via hard drive on the laptops of new interns and newly reformatted devices.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3836",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAPHAEL",
+    "task": "Fixed the labeling of the company’s Action1 endpoints and removed devices that were no longer connected to the company.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3837",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAPHAEL",
+    "task": "Fixed the strip lights.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3838",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAPHAEL",
+    "task": "Created Facebook accounts.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3839",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAPHAEL",
+    "task": "Double-checked all device names for Action1 relabeling.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3840",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAPHAEL",
+    "task": "Created a plan for the installation of the curtain and the repair of the wall.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3841",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAPHAEL",
+    "task": "Created a plan for the installation of the curtain and the repair of the wall.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3842",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAPHAEL",
+    "task": "Assisted Ma’am Aena with her Gmail accounts",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3843",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "RAPHAEL",
+    "task": "Positng",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] START YOUR CAREER JOURNEY WITH US!",
+      "[x] DAPITAN, SAMPALOC, MANILA",
+      "[x] Potrero, Malabon City",
+      "[x] Manila, Metro Manila",
+      "[x] Pampanga, 180 Angeles City"
+    ]
+  },
+  {
+    "id": "apg-20261119-3844",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "CJ",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 1,
+    "listingsCount": 2,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3845",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "CJ",
+    "task": "Attended the weekly learning meeting with the other interns",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3846",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "CJ",
+    "task": "Collaborated with sir Lord to improve my app and his app",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3847",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "CJ",
+    "task": "Applied sir lord’s suggestions to my app",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3848",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "CJ",
+    "task": "Answered sir Narci’s question about the app’s logo",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3849",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "CJ",
+    "task": "Helped sir Prince about his project the excuse letter system",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Gave out suggestions",
+      "[x] Assisted in development"
+    ]
+  },
+  {
+    "id": "apg-20261119-3850",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "CJ",
+    "task": "Continue Updating my app before release",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3851",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "CJ",
+    "task": "Released Post-It for company use",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3852",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "LORD",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3853",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "LORD",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Quezon City, 280",
+      "[x] MARKETING INTERNS",
+      "[x] *"
+    ]
+  },
+  {
+    "id": "apg-20261119-3854",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "LORD",
+    "task": "To-Call",
+    "time": "1",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3855",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "LORD",
+    "task": "Helped sir CJ determine if the person he’s talking to is a broker or an owner",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress",
+    "details": [
+      "Identified an edgecase for sir CJ’s system Post-IT",
+      "Checked on sir CJ’s work",
+      "Suggested a UI/UX improvement on his system",
+      "Answered Sir CJ’s confusion about his recent work",
+      "Found a bug on sir CJ’s Post-It"
+    ]
+  },
+  {
+    "id": "apg-20261119-3856",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "LORD",
+    "task": "Updated APG List-It 3.0.0-beta.22",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3857",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "LORD",
+    "task": "Answered and Listened to ma’am lhoize’s suggestions and feedbacks",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress",
+    "details": [
+      "Created a list of her suggestions and apply it 1 by 1"
+    ]
+  },
+  {
+    "id": "apg-20261119-3858",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "LORD",
+    "task": "Participated in Ma’am Bea’s weekly learning",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3859",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "PRINCE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3860",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "PRINCE",
+    "task": "Attended maam Bea’s weekly learning",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3861",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "PRINCE",
+    "task": "Continue working on the excuse letter system",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3862",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "PRINCE",
+    "task": "Postings",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] makati 110 pobla",
+      "[x] makati 110 san antonio",
+      "[x] makati 111",
+      "[x] makati 139",
+      "[x] makati 149",
+      "[x] makati 149-1100",
+      "[x] makati 149",
+      "[x] makati 150",
+      "[x] makati 175",
+      "[x] makati 187"
+    ]
+  },
+  {
+    "id": "apg-20261119-3863",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "PRINCE",
+    "task": "Helped on organizing the printing papers",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3864",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ROCEL",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 2,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3865",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ROCEL",
+    "task": "Attended a weekly learning seminar about Resume writing and important things to remember during an interview",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3866",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ROCEL",
+    "task": "Put the intern documents in 201 file",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3867",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ROCEL",
+    "task": "Talking to clients and sending the inquires on viber gc",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3868",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ROCEL",
+    "task": "Went to office of Sir Mark to ask for his signature on documents",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3869",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ROCEL",
+    "task": "Interviewd two internship applicants under Sir John’s lead",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3870",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ROCEL",
+    "task": "Posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Las Pinas, 60 Talon Dos",
+      "[x] Makati City, 25 Pio del Pilar",
+      "[x] Makati City, 25 Pio del Pilar"
+    ]
+  },
+  {
+    "id": "apg-20261119-3871",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ROCEL",
+    "task": "Observed, took notes, and assessed the five intern applicant.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3872",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ROCEL",
+    "task": "Communicate with possible clients or inquiry",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3873",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ROCEL",
+    "task": "Went to office of Sir Mark to ask for his signature on documents",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3874",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "ROCEL",
+    "task": "Attended the planning meeting for the upcoming radio guesting event needed promotional materials",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3875",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "KYLA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261119-3876",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "KYLA",
+    "task": "Posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Quezon City, 6 Commonwealth",
+      "[x] Quezon City, 9 Tomas Morato",
+      "[x] Quezon City, 20 Cubao",
+      "[x] Quezon City, 20 Maginhawa St.",
+      "[x] Quezon City, 22-28 Sangandaan",
+      "[x] Quezon City, 22.5 Cubao",
+      "[x] Quezon City, 24 Commonwealth",
+      "[x] Quezon City, 25-250 Brgy. Mariana",
+      "[x] Quezon City, 40 Novaliches",
+      "[x] Quezon City, 44-64 Project 8",
+      "[x] Quezon City, 44.60-313.04 Tomas Morato",
+      "[x] Quezon City, 50 Commonwealth,",
+      "[x] Quezon City, 54 Cubao",
+      "[x] Quezon City, 60 Cubao",
+      "[x] LF Intern, Marketing"
+    ]
+  },
+  {
+    "id": "apg-20261119-3877",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "KYLA",
+    "task": "Communicate with possible clients or inquiry",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3878",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "KYLA",
+    "task": "Attended the weekly learning seminar along with the rest of the interns (topic: Resume writing)",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3879",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "KYLA",
+    "task": "Assisted and guide the Intern applicants",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3880",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "KYLA",
+    "task": "Observed, took notes, and assessed the intern applicants in their interview session",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261119-3881",
+    "year": 2026,
+    "month": 11,
+    "day": 19,
+    "date": "2026-11-19",
+    "assignedPerson": "KYLA",
+    "task": "Attended the planning meeting for the upcoming radio guesting event needed promotional materials",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3882",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "NOEME",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 4,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3883",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "NOEME",
+    "task": "POSTING:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Makati, 1,250 San Isidro 3 story",
+      "[x] Makati City, 150-181.60 Aguiree St.",
+      "[x] Quezon City, 30-200 Panay Ave",
+      "[x] Cainta, 10,367 Rizal, Ortigas Extension",
+      "[x] Makati, 41 Guadalupe Nuevo"
+    ]
+  },
+  {
+    "id": "apg-20261120-3884",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "FREDERIK",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3885",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "FREDERIK",
+    "task": "Get parcels from B1",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3886",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Bacoor City, 100 Brgy. Talaba I",
+      "[x] Pasay City, 30-40 Malibay"
+    ]
+  },
+  {
+    "id": "apg-20261120-3887",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting FB Page Album",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress",
+    "details": [
+      "(OFFICE SPACE)",
+      "Pasig City, 201.76 Brgy. Ugong",
+      "(COMMERCIAL SPACE)",
+      "Pasay City, 30-40 Malibay",
+      "Laguna 70.58 Santa Rosa"
+    ]
+  },
+  {
+    "id": "apg-20261120-3888",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "ARJEE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3889",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "ARJEE",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] *Manila, 125 Sampaloc",
+      "[x] *Marikina, 12 Sta. Elena",
+      "[x] *North Caloocan, 21-33 Amparo Subdivision"
+    ]
+  },
+  {
+    "id": "apg-20261120-3890",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "ARJEE",
+    "task": "Dispose of the trash",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3891",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "ARJEE",
+    "task": "Cleaned our table",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3892",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "ALLAENA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3893",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "ISHI",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3894",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "NARCISO",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3895",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "NARCISO",
+    "task": "Fix Striplight",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3896",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "NARCISO",
+    "task": "Helped sir raph with the laptops",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3897",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "NARCISO",
+    "task": "Printed excuse letter for maam aena and maam maam kyla",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3898",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "NARCISO",
+    "task": "Helped sir raph find tools",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3899",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "NARCISO",
+    "task": "Picked up sir mark’s mother and friends on parking",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3900",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "NARCISO",
+    "task": "Helped sir deign with his clothes",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3901",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "NARCISO",
+    "task": "Arranged the private office",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3902",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "NARCISO",
+    "task": "Helped sir raph with cleaning the board room",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3903",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "NARCISO",
+    "task": "Helped maam aena with her laptop",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3904",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "SOPHIA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 1,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3905",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "SOPHIA",
+    "task": "Distributed and double checked the interns’ DTR",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3906",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "SOPHIA",
+    "task": "Signed the interns’ Daily Time Records (DTRs) for early-outs and half-day attendance",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3907",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "SOPHIA",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Bulacan, 1,782 (Brgy. GayaGaya SJDM)",
+      "[x] Bulacan, 500 Sta. Maria"
+    ]
+  },
+  {
+    "id": "apg-20261120-3908",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "MELANIE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3909",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "MELANIE",
+    "task": "Check daily attendance",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3910",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "MELANIE",
+    "task": "Cross check physical DTR with system DTR",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3911",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "MELANIE",
+    "task": "Emailed intern applicants",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3912",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "MELANIE",
+    "task": "Created gcs in Viber",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3913",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "MELANIE",
+    "task": "Assisted Ma’am Rosel in interview",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3914",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "LHOIZE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3915",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "LHOIZE",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Las Piñas, 60 Talon Dos",
+      "[x] Hiring Intern - Marketing",
+      "[x] 2027 V3.0 NEW VIRTUAL OFFICE",
+      "[x] Las Piñas City, 72-251 Brgy. BF International",
+      "[x] Las Piñas City, 202 Brgy. Pamplona II"
+    ]
+  },
+  {
+    "id": "apg-20261120-3916",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "LHOIZE",
+    "task": "Organized and Edited GDrive Folder of Commercial Space Listings",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] *Rizal, 130 Taytay",
+      "[x] Rizal, 130-200 San Mateo",
+      "[x] *Rizal, 150 Taytay",
+      "[x] Rizal, 168 Binangonan",
+      "[x] Rizal, 31.17 Baras",
+      "[x] Rizal, 250 San Mateo",
+      "[x] *Rizal, 290-323 Cainta",
+      "[x] Rizal, 90 Santiago City",
+      "[x] Rizal, 1000 Taytay",
+      "[x] Cavite, 85 Novelata",
+      "[x] *Pampanga, 800 San Fernando",
+      "[x] Bulacan, 260 San Ildefonso",
+      "[x] Bulacan 45-55 San Jose del Monte City",
+      "[x] Bulacan, 150 San Jose del Monte City",
+      "[x] Bulacan, 850 San Jose del Monte City",
+      "[x] Bulacan, 30 San Jose Del Monte",
+      "[x] Bulacan, 30 San Jose Del Monte",
+      "[x] Bulacan, 440 San Jose Del Monte",
+      "[x] San Juan City, 95 Brgy. Addition Hills",
+      "[x] San Juan, 20  West Crame",
+      "[x] San Juan, 60 Brgy. Onse",
+      "[x] San Juan, 120 Brgy. Maytunas",
+      "[x] San Juan,151.10-180.58 E-square",
+      "[x] San Juan, 670 Sta. Lucia"
+    ]
+  },
+  {
+    "id": "apg-20261120-3917",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
     "assignedPerson": "RAPHAEL",
     "task": "Look for listing and inquiries",
     "time": "",
@@ -108079,12 +112909,60 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261116-3587",
+    "id": "apg-20261120-3918",
     "year": 2026,
     "month": 11,
-    "day": 16,
-    "date": "2026-11-16",
-    "assignedPerson": "CJ",
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "RAPHAEL",
+    "task": "Fixed the wiring and cables inside the boardroom and cleaned the room.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Set up the TVs inside the boardroom and private room.",
+      "[x] Went down to B5 to assist the clients and carried their bags to the office.",
+      "[x] Diagnosed my laptop because it lost power and was no longer charging. The possible cause is a faulty battery.",
+      "[x] Checked the laptop’s hardware and interior components to identify the issue and determine the cause of the problem.",
+      "[x] Cleaned our table.",
+      "[x] Assisted Ma’am Noeme with her device.",
+      "[x] Organized the chairs for the clients.",
+      "[x] Fixed and organized the tools inside the locker and cleaned the locker.",
+      "[x] Cleaned the office and took out the trash.",
+      "[x] Went down to collect a parcel."
+    ]
+  },
+  {
+    "id": "apg-20261120-3919",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "RAPHAEL",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Pangasinan – 70 Mangaldan",
+      "[x] Free Virtual Office Privileges",
+      "[x] Cainta, Rizal",
+      "[x] Brgy. San Bartolome, Novaliches",
+      "[x] Marikina City – 405 Gil Fernando Ave.",
+      "[x] 8 Adriatico",
+      "[x] Parañaque – 30 Don Galo",
+      "[x] San Juan City, Metro Manila"
+    ]
+  },
+  {
+    "id": "apg-20261120-3920",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "ROCEL",
     "task": "Look for listing and inquiries",
     "time": "",
     "inquiriesCount": 0,
@@ -108092,11 +112970,1730 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261116-3588",
+    "id": "apg-20261120-3921",
     "year": 2026,
     "month": 11,
-    "day": 16,
-    "date": "2026-11-16",
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "ROCEL",
+    "task": "Communicate with possible listing and clients",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3922",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "ROCEL",
+    "task": "Looked for payroll paper",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3923",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "ROCEL",
+    "task": "Observed, took notes, and assessed the intern applicants in their interview session",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3924",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "ROCEL",
+    "task": "Interviewed one intern applicants.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3925",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "ROCEL",
+    "task": "Assisted and guide the clients.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Helped ma’am jean to get the signature of the clients."
+    ]
+  },
+  {
+    "id": "apg-20261120-3926",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "ROCEL",
+    "task": "Posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] San Juan City, 75 Greenhills",
+      "[x] Quezon city, 30-200 Panay Ave",
+      "[x] Quezon city, 61 Eastwood Cyber One Building"
+    ]
+  },
+  {
+    "id": "apg-20261120-3927",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "ROCEL",
+    "task": "Talked to clients through text",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3928",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "KYLA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261120-3929",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "KYLA",
+    "task": "Posting;",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Quezon city, 80 Tandang Sora Ave.",
+      "[x] Quezon City, 86.50-370 Cordillera",
+      "[x] Quezon City, 90-130 Perez St.",
+      "[x] Quezon City, 100 Santa Teresita",
+      "[x] Quezon City, 105-403 Maginhawa",
+      "[x] Quezon City, 120 Cubao",
+      "[x] Quezon City, 150 Project 4",
+      "[x] Quezon City, 150-245 Barangay Central",
+      "[x] Quezon City, 160.63, 370 Retiro",
+      "[x] Quezon City, 179.8 Dona Emelda",
+      "[x] Quezon City, 180 Sta. Mesa Heights",
+      "[x] Quezon CIty, 181 Brgy. Pinyahan",
+      "[x] Quezon City, 190 Cubao",
+      "[x] Quezon City, 217 Corner Sta. Catalina"
+    ]
+  },
+  {
+    "id": "apg-20261120-3930",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "KYLA",
+    "task": "Reach out to possible clients",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3931",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "KYLA",
+    "task": "Communicate with possible listing and clients",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261120-3932",
+    "year": 2026,
+    "month": 11,
+    "day": 20,
+    "date": "2026-11-20",
+    "assignedPerson": "KYLA",
+    "task": "Scanned receipts and invoice files into a document file",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3933",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "NOEME",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3934",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "NOEME",
+    "task": "ENCASHED CHEQUE AT SECURITY BANK AND PAID BILLS AT THE ADMIN B1",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3935",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "NOEME",
+    "task": "POSTING:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress",
+    "details": [
+      "Cavite, 1,416 General Trias",
+      "*Makati City, 310 Poblacion",
+      "Manila, 300 Tondo 4th floor",
+      "Rizal, 130 Taytay",
+      "*Las Piñas, 240-120 Pulang Lupa"
+    ]
+  },
+  {
+    "id": "apg-20261123-3936",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "MARGAUX",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3937",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "FREDERIK",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3938",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "ARJEE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3939",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "ALLAENA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3940",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "LORRAINE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3941",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "RAINEER",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3942",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "ISHI",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3943",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "NARCISO",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 2,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3944",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "NARCISO",
+    "task": "Inquired sir raphfor the changes in the ui of his system",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3945",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "NARCISO",
+    "task": "Inquired sir rain for the changes in the ui of his system",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3946",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "NARCISO",
+    "task": "Inquired maam sab for the changes in videos of her ad",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3947",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "NARCISO",
+    "task": "Inquired maam sab for the changes in the photos she’s editing",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3948",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "JHON",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3949",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "SOPHIA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 1,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3950",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "SOPHIA",
+    "task": "Posting;",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Bulacan, 3463 Meycauayan",
+      "[x] Caloocan, 1600 Sampaguita Subd"
+    ]
+  },
+  {
+    "id": "apg-20261123-3951",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "SOPHIA",
+    "task": "Calls:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Called to confirm the client’s ocular last Saturday (NAO-CS-(80-100SQM, IMUS CAVITE))",
+      "[x] Called to check the availability of commercial space in Pasig"
+    ]
+  },
+  {
+    "id": "apg-20261123-3952",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "SOPHIA",
+    "task": "Organized bills files at the inventory room",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3953",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "MELANIE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3954",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "MELANIE",
+    "task": "Check daily attendance",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3955",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "MELANIE",
+    "task": "Email declined intern applicants",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3956",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "LHOIZE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3957",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "LHOIZE",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Hiring Intern - Marketing",
+      "[x] Las Piñas City, 70-100 Brgy. Almanza I",
+      "[x] Las Piñas, 580 Along L. Hernandez",
+      "[x] Makati City, 80 Legazpi Village",
+      "[x] 2026 V3.0 NEW VIRTUAL OFFICE"
+    ]
+  },
+  {
+    "id": "apg-20261123-3958",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "LHOIZE",
+    "task": "Organized and edited the GDrive folders of Commercial Space listings",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Rizal, 35-200 San Mateo",
+      "[x] Laguna, 38-300 San Pablo City",
+      "[x] Laguna, 39-164 San Pablo City",
+      "[x] Laguna, 14-34 San Pedro City",
+      "[x] Laguna, 50 San Pedro City",
+      "[x] Laguna, 150 San Pedro City",
+      "[x] Bulacan, 18-20 San Rafael",
+      "[x] Laguna, 250 Santa Cruz",
+      "[x] Bulacan, 210-280 Santa Maria",
+      "[x] Bulacan, 258 Santa Maria",
+      "[x] Laguna, 200 Santa Rosa City",
+      "[x] Batangas, 202 Santo Tomas City",
+      "[x] Surigao del Norte, 42-194 Siargao Island",
+      "[x] Cavite, 12-15 Silangv",
+      "[x] Cavite, 27 SilangCavite, 27 Silang",
+      "[x] Cavite, 40 Silangv",
+      "[x] Cavite, 74 SilangCavite, 74 Silang",
+      "[x] Cavite, 80 Silang",
+      "[x] Cavite, 176 Silang",
+      "[x] Cavite 18, Silang",
+      "[x] Pangasinan, 32-36 Sison",
+      "[x] Sorsogon, 46 Gubat",
+      "[x] Sorsogon, 56 Manook St.",
+      "[x] BGC, 138.21 Brittany Hotel 2nd Floor",
+      "[x] BGC, 283 Brittany Hotel 8th Floorv"
+    ]
+  },
+  {
+    "id": "apg-20261123-3959",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "LHOIZE",
+    "task": "Called an owner to clarify terms and conditions",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3960",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "RAPHAEL",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261123-3961",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "RAPHAEL",
+    "task": "Gave Sir Arjee’s Facebook account to Sir Jhon for temporary use.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Opened and removed my laptop’s battery and configured it to use AC power mode.",
+      "[x] Assessed the ID Maker rework with Sir CJ and requested access to the repository for the implementation of my UI/UX design.",
+      "[x] Started implementing the new ID Maker.",
+      "[x] Discussed system bugs with Sir CJ and worked on fixing them.",
+      "[x] Discussed the Post-it system with Ma’am Tel and Sir CJ, including the dry runs and the possible deadline for the UI/UX design of the system.",
+      "[x] Discussed the basis and main moodboard for the systems with Sir Rain and Sir Narci.",
+      "[x] Provided insights and suggestions for Sir Rain’s records system.",
+      "[x] Asked for Sir Deign’s approval of the main design to be followed for the systems.",
+      "[x] Asked Sir Narci to cross-check my work and provided explanations regarding the UI/UX design.",
+      "[x] Finished the UI/UX design for the ID Maker and submitted a pull request to Sir CJ.",
+      "[x] Helped Sir Narci design logos and discussed the pull request for the logo of each system."
+    ]
+  },
+  {
+    "id": "apg-20261123-3962",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "RAPHAEL",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Batangas, 300 Sto Tomas",
+      "[x] Makati, 92 Stiles West Circuit",
+      "[x] Virtual Office Package",
+      "[x] Manila City",
+      "[x] Makati, 240.43 Century Diamond Tower"
+    ]
+  },
+  {
+    "id": "apg-20261123-3963",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "CJ",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 1,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3964",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "CJ",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3965",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "CJ",
+    "task": "Updated the Id maker and collaborated with sir deign and sir rap",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3966",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "CJ",
+    "task": "Checked Sir Prince problem about broker account and gave a solution to the problem",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3967",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "CJ",
+    "task": "Changed the water container",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3968",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "CJ",
+    "task": "Helped sir prince on the extension because it is broken",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3969",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "CJ",
+    "task": "Gave out the APG Post-It to mam tel",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3970",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "CJ",
+    "task": "Continue Updating the ID maker",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3971",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "CJ",
+    "task": "Helped out sir prince in his project",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3972",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "CJ",
+    "task": "Give out suggestions to sir lord for his project",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3973",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "CJ",
+    "task": "Asked sir raph his github account",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3974",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "LORD",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 3,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3975",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "PRINCE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3976",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "PRINCE",
+    "task": "Continued updating the Excuse Letter system",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3977",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "PRINCE",
+    "task": "Started learning on how to troubleshoot the printer guided by maam bea and sir deign",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3978",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "PRINCE",
+    "task": "Asked maam telle for the business certifications",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3979",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "PRINCE",
+    "task": "Postings",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] bulacan 64 sapang palay",
+      "[x] bulacan sta maria",
+      "[x] Batangas",
+      "[x] caloocan 240",
+      "[x] carmona cavite",
+      "[x] gen trias cavite"
+    ]
+  },
+  {
+    "id": "apg-20261123-3980",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "PRINCE",
+    "task": "Helped sir lord on the microwave",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3981",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "ROCEL",
+    "task": "Look for listing and inquiries",
+    "time": "1 inquires",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3982",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "ROCEL",
+    "task": "Communicate with possible listing and clients",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3983",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "ROCEL",
+    "task": "POSTING:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Quezon City, 113 Eastwood City",
+      "[x] Quezon City, 525 eastwood city bagumbayan",
+      "[x] Rizal, 36 40 Taytay",
+      "[x] Quezon City, 35-158 West Avenue",
+      "[x] Quezon Ciy, 64 Brgy. Bahay toro",
+      "[x] Quezon city, 120 RCBC",
+      "[x] Quezon City, 540 Sta. Mesa Heights",
+      "[x] San Juan City, 35-45 Segundo",
+      "[x] Makati, 139 Salcedo Village"
+    ]
+  },
+  {
+    "id": "apg-20261123-3984",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "ROCEL",
+    "task": "Observed, took notes, and assessed the intern applicants in their interview session",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3985",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "ROCEL",
+    "task": "Talked to clients and sending the inquires on viber gc",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3986",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "ROCEL",
+    "task": "Went to office of Sir Mark to ask for his signature on documents",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3987",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "ROCEL",
+    "task": "Reach out to possible clients",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3988",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "ROCEL",
+    "task": "Talked to clients through text",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3989",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "KYLA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3990",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "KYLA",
+    "task": "Posting;",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Quezon City, 220 Hall",
+      "[x] Quezon City, 250 Brgy. Baesa",
+      "[x] Quezon City, 240 Brgy. Bago Bantay",
+      "[x] Caloocan, 1,600 Sampaguita Subd",
+      "[x] Caloocan, 200 Bankers Village",
+      "[x] Caloocan, 200 North",
+      "[x] Caloocan, 218  Sta. Quiteria",
+      "[x] Caloocan, 398 Sta. Quiteria"
+    ]
+  },
+  {
+    "id": "apg-20261123-3991",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "KYLA",
+    "task": "Observed, took notes, and assessed a marketing intern applicant in her interview session",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3992",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "KYLA",
+    "task": "Ma’am Noemi guide me through the process of encashing of check and paying bills in the admin office",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261123-3993",
+    "year": 2026,
+    "month": 11,
+    "day": 23,
+    "date": "2026-11-23",
+    "assignedPerson": "KYLA",
+    "task": "Added the interns’ absence request letters in their respective 201 files.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-3994",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "NOEME",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-3995",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "NOEME",
+    "task": "posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress",
+    "details": [
+      "Taguig, 1,000 Wawa",
+      "Laguna, 200 Santa Rosa City",
+      "Quezon City, 280 Tandang Sora",
+      "Pasig City, 198 Brgy. San Antonio",
+      "Bulacan, 1,600 Barangay Patubig"
+    ]
+  },
+  {
+    "id": "apg-20261124-3996",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "MARGAUX",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-3997",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "MARGAUX",
+    "task": "Update and Operate the Attendance System.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-3998",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "MARGAUX",
+    "task": "Assist and guide the intern applicants.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-3999",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "MARGAUX",
+    "task": "Continue to code the virtual office page UI revisions.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4000",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "MARGAUX",
+    "task": "Posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Virtual Office 2026",
+      "[x] Makati, 89 Valero Street Salcedo",
+      "[x] San Pedro, 224 Pacita Complex (Laguna)",
+      "[x] Cagayan De Oro, 1,000 Taboc Opol",
+      "[x] Sorsogon, 46 Gubat",
+      "[x] Batangas, 135,159 Sto. Tomas",
+      "[x] Sorsogon, 56 Manook St.",
+      "[x] *Pasig, 68.2 Pacific Place",
+      "[x] Surigao del Norte, 42-194 Siargao Island",
+      "[x] Cavite, 60 Bacoor (Niog Road)",
+      "[x] Taguig, 20 Maharlika",
+      "[x] Ilocos Sur, 1,400 Magsingal",
+      "[x] Taguig, 40 Barangay North Signal"
+    ]
+  },
+  {
+    "id": "apg-20261124-4001",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "FREDERIK",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4002",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting FB Page Album",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] (OFFICE SPACE)",
+      "[x] Quezon City, 283-566 Cubao Oxford St.",
+      "[x] Quezon City, 104 Gilmore",
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Pasig City, 21.55-23.04 Palatiw",
+      "[x] Cavite, 60 Bacoor (Molino 3)",
+      "[x] Candelaria, 700 Masin Sur (Quezon)",
+      "[x] Cavite, 700+ sqm GMA"
+    ]
+  },
+  {
+    "id": "apg-20261124-4003",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting contents on Tiktok",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4004",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "FREDERIK",
+    "task": "Return parcels",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4005",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting LF Marketing Interns",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4006",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "ARJEE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4007",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "ARJEE",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] 2026 V3.0 NEW VIRTUAL OFFICE",
+      "[x] *Pampanga, 236 Angeles City",
+      "[x] *Pampanga, 320 Floridablanca"
+    ]
+  },
+  {
+    "id": "apg-20261124-4008",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "LORRAINE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4009",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "ISHI",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4010",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "NARCISO",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4011",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "NARCISO",
+    "task": "Fix striplight",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4012",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "NARCISO",
+    "task": "Assisted in thelive chat",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4013",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "NARCISO",
+    "task": "Designed the ppt for orientation",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4014",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "NARCISO",
+    "task": "Designed new pubmats",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4015",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "NARCISO",
+    "task": "Helped sir deign in viber",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4016",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "NARCISO",
+    "task": "Helped maam sab in editing",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4017",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "NARCISO",
+    "task": "Edited sir mark’s photos",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4018",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "NARCISO",
+    "task": "Updated the system logos",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4019",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "NARCISO",
+    "task": "Got the approved date for the orientation",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4020",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "SOPHIA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4021",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "MELANIE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4022",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "MELANIE",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Muntinlupa, 36 Alabang",
+      "[x] Bacolod, 987 Brgy. 7"
+    ]
+  },
+  {
+    "id": "apg-20261124-4023",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "MELANIE",
+    "task": "Check daily attendance of fellow interns",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4024",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "MELANIE",
+    "task": "Cross check system DTR and physical DTR",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4025",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "MELANIE",
+    "task": "Turn over my daily task to Ma’am Rocel",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4026",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "MELANIE",
+    "task": "List name of interns who are almost done in rendering their hours",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4027",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "LHOIZE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4028",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "LHOIZE",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] 2026 V3.0 NEW VIRTUAL OFFICE",
+      "[x] Hiring Intern - Marketing",
+      "[x] Batangas, 1,515 Lipa City",
+      "[x] Laguna, 50-890 Los Baños",
+      "[x] Laguna, 177 Los Baños",
+      "[x] Makati City, 25 Pio del Pilar"
+    ]
+  },
+  {
+    "id": "apg-20261124-4029",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "LHOIZE",
+    "task": "Organized and edited the GDrive folders of Commercial Space listings",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] *Taguig, 41 BGC",
+      "[x] *Taguig, 71 Hagonoy",
+      "[x] *Taguig, 274 BGC",
+      "[x] Taguig, 283.7 BGC",
+      "[x] Batangas, 70 Tanauan City",
+      "[x] Tarlac, 109-165 Concepcion",
+      "[x] Tarlac, 200 Matatalaib Rd",
+      "[x] Rizal, 30-67 Teresa",
+      "[x] Cagayan, 120 Tuguegarao City",
+      "[x] Cagayan, 500 Tuguegarao City",
+      "[x] Valenzuela City, 18 Pasolo Road",
+      "[x] Valenzuela, 25.54-41.83 Sebastian Building",
+      "[x] Valenzuela City, 240 Brgy. Bagbaguin",
+      "[x] Catanduanes, 80 Virac",
+      "[x] Zambales, 85-300 Castillejos"
+    ]
+  },
+  {
+    "id": "apg-20261124-4030",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "LHOIZE",
+    "task": "Coordinated with the Admin office and Cashier for available parking slot inquiry",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4031",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "CJ",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 2,
+    "listingsCount": 4,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4032",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "CJ",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Manila City, 28 Sampaloc (Metro Manila)",
+      "[x] Manila, 700 Sampaloc",
+      "[x] Manila, 527.2 365 ESCOLTA STREET, BINONDO"
+    ]
+  },
+  {
+    "id": "apg-20261124-4033",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "CJ",
+    "task": "Improving Post-It UI/UX",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4034",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "CJ",
+    "task": "Preparing Post-It application for dry run and release",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Finding bugs",
+      "[x] Testing the application"
+    ]
+  },
+  {
+    "id": "apg-20261124-4035",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "CJ",
+    "task": "Asked sir Narci how to talk to a specific client",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4036",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "CJ",
+    "task": "Communicated with possible clients",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4037",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "CJ",
+    "task": "Asked sir Narci about the DTR",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4038",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
     "assignedPerson": "LORD",
     "task": "Look for listing and inquiries",
     "time": "",
@@ -108105,12 +114702,1562 @@ export const INITIAL_TASKS: TaskRecord[] = [
     "status": "In progress"
   },
   {
-    "id": "apg-20261116-3589",
+    "id": "apg-20261124-4039",
     "year": 2026,
     "month": 11,
-    "day": 16,
-    "date": "2026-11-16",
+    "day": 24,
+    "date": "2026-11-24",
     "assignedPerson": "PRINCE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 1,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4040",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "PRINCE",
+    "task": "Took out the trash",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4041",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "PRINCE",
+    "task": "Reviewed the backend of the Excuse Letter system for more updates",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4042",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "KYLA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261124-4043",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "KYLA",
+    "task": "Posting;",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Cavite , 675 (Brgy. Manggahan, General Trias City)",
+      "[x] Cavite, 1,200 x 3 Naic",
+      "[x] Caloocan City (North), 500",
+      "[x] Lf intern - Marketing",
+      "[x] Cainta, 10,367 Rizal, Ortigas Extension",
+      "[x] Cagayan De Oro, 1,000 Taboc Opol",
+      "[x] Bulacan, 4200 Guiguinto",
+      "[x] Bulacan, 3463 Meycauayan",
+      "[x] Bulacan, 2046 Pulilan",
+      "[x] Bulacan, 2000 Pulilan",
+      "[x] Bulacan, 1531 Pulilan"
+    ]
+  },
+  {
+    "id": "apg-20261124-4044",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "KYLA",
+    "task": "Inquired at the admin office and 2nd floor cashier for available parking slots",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4045",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "KYLA",
+    "task": "Communicate with possible listing and clients",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4046",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "KYLA",
+    "task": "Observed the process of editing and correcting attendance record errors in the system.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4047",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "KYLA",
+    "task": "Assisted the intern applicants",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4048",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "KYLA",
+    "task": "Participated in the audition for the Marketing Department’s promotional video by delivering the first few lines of the script. ( Got selected to do the promotional video)",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4049",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "ROCEL",
+    "task": "Look for listing and inquiries",
+    "time": "1 inquire",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4050",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "ROCEL",
+    "task": "Posting :",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Laguna, 224 San Pedro",
+      "[x] Las pinas, 102 Gloria Diaz",
+      "[x] *Makati, 35 Legazpi village",
+      "[x] Makati, 35 Legaspi village",
+      "[x] *Rizal. 23 Cainta",
+      "[x] Cebu, 73-500 Lapu lapu city",
+      "[x] Laguna, 177 Los Banos",
+      "[x] Makati City, 560 Brgy. Palanan",
+      "[x] Lf for Marketing intern"
+    ]
+  },
+  {
+    "id": "apg-20261124-4051",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "ROCEL",
+    "task": "Ma’am melanie teached and turnover the process of checking the system of DTR and physical DTR to me.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4052",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "ROCEL",
+    "task": "Communicate with possible listing and clients",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4053",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "ROCEL",
+    "task": "observed and  took notes during interview of intern applicant and assessed them.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261124-4054",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "ROCEL",
+    "task": "Memorized the script provided by Ma’am Tell for the marketing video.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Delivered a sample voice of the memorized script in the meeting room in front of Ma’am Jean, Ma’am Tell and Ma’am bea.",
+      "[x] Short meeting regarding the Marketing video"
+    ]
+  },
+  {
+    "id": "apg-20261124-4055",
+    "year": 2026,
+    "month": 11,
+    "day": 24,
+    "date": "2026-11-24",
+    "assignedPerson": "ROCEL",
+    "task": "Assisted the intern applicants",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4056",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "NOEME",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4057",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "MARGAUX",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4058",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "MARGAUX",
+    "task": "Update and Operate the Attendance System.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4059",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "MARGAUX",
+    "task": "Assist and guide the intern applicants.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4060",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "MARGAUX",
+    "task": "Continue to code the virtual office page UI revisions.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4061",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "MARGAUX",
+    "task": "Taught Ma’am Kyla on how to upload and add new property listings to Google Drive.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4062",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "MARGAUX",
+    "task": "Meeting with IT Interns regarding turnovers.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4063",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "MARGAUX",
+    "task": "Posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Hiring Intern",
+      "[x] Hiring Intern",
+      "[x] Virtual Office 2026",
+      "[x] Caloocan, 130 Amparo",
+      "[x] Taguig, 41 BGC",
+      "[x] Makati, 92 Stiles West Circuit",
+      "[x] Taguig, 50 Lower Bicutan",
+      "[x] *Pasay, 151.56 Bay Prime",
+      "[x] Taguig, 71 Hagonoy",
+      "[x] Bulacan, 2000 Pulilan",
+      "[x] Malabon, 350 Araneta"
+    ]
+  },
+  {
+    "id": "apg-20261125-4064",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "MARGAUX",
+    "task": "Add to Drive:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] *Pasay City, 279 MOA Complex",
+      "[x] *Malabon, 230.25 Santulan",
+      "[x] *Cavite, 30 Bacoor",
+      "[x] *Ortigas Center, 52.94 Brgy. San Antonio",
+      "[x] *Ortigas Center, 89.90 Brgy. San Antonio",
+      "[x] *Ortigas Center, 142.84 Brgy. San Antonio",
+      "[x] *Quezon City, 70 Banawe St.",
+      "[x] *Cavite, 140 Bacoor",
+      "[x] *Cavite, 213 Metrogate Silang",
+      "[x] *Cavite, 634 Bacoor",
+      "[x] *Cavite, 2123 General Trias",
+      "[x] *Parañaque, 90 Teoville 3",
+      "[x] *Las Piñas, 280 BF Homes"
+    ]
+  },
+  {
+    "id": "apg-20261125-4065",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "FREDERIK",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4066",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Pasig City, 1,700 San Miguel M. Suarez Ave",
+      "[x] Quezon City, 580 Aurora Boulevard",
+      "[x] Sta. Maria, 500 Ipil Street (Bulacan)"
+    ]
+  },
+  {
+    "id": "apg-20261125-4067",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "FREDERIK",
+    "task": "Give the sticker to sir arjee for parking slot",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4068",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "FREDERIK",
+    "task": "Buy food for maam jean",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4069",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting FB Page Album",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] (WAREHOUSE)",
+      "[x] Pasig City, 1,700 San Miguel M. Suarez Ave",
+      "[x] Sta. Maria, 500 Ipil Street (Bulacan)",
+      "[x] (COMMERCIAL SPACE)",
+      "[x] Quezon City, 580 Aurora Boulevard"
+    ]
+  },
+  {
+    "id": "apg-20261125-4070",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "ARJEE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4071",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "LORRAINE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 2,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4072",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "LORRAINE",
+    "task": "Edited Presello Video",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4073",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "LORRAINE",
+    "task": "Clean Boardroom",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4074",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "LORRAINE",
+    "task": "Meeting with IT Interns for Turnover",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4075",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "RAINEER",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4076",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "ISHI",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4077",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "NARCISO",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4078",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "NARCISO",
+    "task": "Finished the ppt for seminar",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4079",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "NARCISO",
+    "task": "Suggested additions for the listing system",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4080",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "NARCISO",
+    "task": "Gave sticker for parking",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4081",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "NARCISO",
+    "task": "Fix striplights",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4082",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "NARCISO",
+    "task": "Cleaned the office",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4083",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "NARCISO",
+    "task": "Checked the turnover",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4084",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "NARCISO",
+    "task": "Held a meeting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4085",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "NARCISO",
+    "task": "Helped ma’am sab",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4086",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "NARCISO",
+    "task": "Helpedndecorate the office w maam melanie",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4087",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "NARCISO",
+    "task": "Fixed the tv in the private office",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4088",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "SOPHIA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4089",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "MELANIE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4090",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "LHOIZE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4091",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "RAPHAEL",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4092",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "RAPHAEL",
+    "task": "Fixed the strip lights.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Wiped and cleaned the glass wall of the boardroom.",
+      "[x] Cleaned and organized our table.",
+      "[x] Handed out Facebook accounts.",
+      "[x] Discussed the bugs and fixes for the Post-it system with Sir CJ.",
+      "[x] Provided insights and suggestions, and planned the proposal for our ideas.",
+      "[x] Cloned the repository and started the UI/UX revisions for the Post-it system.",
+      "[x] Discussed the turnover process for the interns who are leaving.",
+      "[x] Attended the IT meeting.",
+      "[x] Helped Sir Narci design system logos.",
+      "[x] Implemented the logos and icons for each system and submitted a pull request for each repository.",
+      "[x] Gained access to all systems inside Keystone for the implementation of logos and icons.",
+      "[x] Finished the implementation of the logos and icons."
+    ]
+  },
+  {
+    "id": "apg-20261125-4093",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "CJ",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 1,
+    "listingsCount": 4,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4094",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "CJ",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4095",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "CJ",
+    "task": "Collaborated with sir Rap about the Post-It design and functions",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4096",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "CJ",
+    "task": "Give suggestions to sir Bart’s system",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4097",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "CJ",
+    "task": "Brainstormed with sir Bart about possible new features in Post-It",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4098",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "CJ",
+    "task": "Implemented a new feature in Post-It application",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Flyer Feature",
+      "[x] Collaborated with sir lord",
+      "[x] Applied it into the system"
+    ]
+  },
+  {
+    "id": "apg-20261125-4099",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "CJ",
+    "task": "Attended the IT meeting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4100",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "CJ",
+    "task": "Assisted sir Prince with his project",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4101",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "LORD",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 6,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4102",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "LORD",
+    "task": "Posting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Hiring Marketing (2x)",
+      "[x] Rizal, 30",
+      "[x] Rizal, 63"
+    ]
+  },
+  {
+    "id": "apg-20261125-4103",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "LORD",
+    "task": "Identified a UI issue in Sir CJ’s loading screen in their system.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Proposed a new feature for their system. ( brochure kinda thing )",
+      "[x] Developed a mockup for the feature sir CJ will be implementing",
+      "[x] Brainstormed on how the proposed feature should be"
+    ]
+  },
+  {
+    "id": "apg-20261125-4104",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "LORD",
+    "task": "Listened to sir Narci’s suggestion",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Took notes of all his recommendations for future plans"
+    ]
+  },
+  {
+    "id": "apg-20261125-4105",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "LORD",
+    "task": "Moved to sold",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Rizal 30, Taytay",
+      "[x] Cleaned-up Drive Folder",
+      "[x] Pasig, 21.55-23.04"
+    ]
+  },
+  {
+    "id": "apg-20261125-4106",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "LORD",
+    "task": "Helped Ma’am Tel clean the trash can",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4107",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "LORD",
+    "task": "Attended a quick IT meeting about handing turnovers",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4108",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "PRINCE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4109",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "PRINCE",
+    "task": "Continued Working on the APG Excuse Letter System",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4110",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "PRINCE",
+    "task": "Added sir Raph as a collaborator on the APG Excuse Letter system for him to work on.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4111",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "PRINCE",
+    "task": "Attended the IT Interns turnover meeting",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4112",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "PRINCE",
+    "task": "Postings",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Nueva Ecija, 700 Santa Rosa",
+      "[x] Nueva Ecija, 170 San Jose City",
+      "[x] Nueva Ecija, 600 Pob. Norte Licab",
+      "[x] Nueva Ecija, 1300 Baloc",
+      "[x] Oriental Mindoro, 500 Calapan"
+    ]
+  },
+  {
+    "id": "apg-20261125-4113",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "KYLA",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261125-4114",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "KYLA",
+    "task": "Posting;",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Lf intern - Marketing",
+      "[x] 2026 V3.0 NEW VIRTUAL OFFICE",
+      "[x] Laguna, 125 Biñan",
+      "[x] Laguna, 180 Biñan",
+      "[x] Laguna, 224 San Pedro",
+      "[x] Cebu, 73-500 Lapu-Lapu City",
+      "[x] *Las Piñas City, 10 Pamplona Tres",
+      "[x] Lf intern - Marketing",
+      "[x] Las Piñas City, 60 Brgy. Almanza Uno",
+      "[x] Las Piñas City, 72-251 Brgy. BF International"
+    ]
+  },
+  {
+    "id": "apg-20261125-4115",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "KYLA",
+    "task": "Assisted Intern applicants at the front desk",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4116",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "KYLA",
+    "task": "Observed and took notes in the walk in, IT Intern applicants interview",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4117",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "KYLA",
+    "task": "Ma’am Margaux turnover her daily or frequent task of backing up the system",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4118",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "KYLA",
+    "task": "Ma’am Margaux guided me through the process of adding the listings from viber to Gdrive",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4119",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "KYLA",
+    "task": "Communicate with possible listing and clients",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4120",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "KYLA",
+    "task": "Memorized script for the promotional video shoot tomorrow",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4121",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "ROCEL",
+    "task": "Look for listing and inquiries",
+    "time": "2 inquires",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4122",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "ROCEL",
+    "task": "Communicate with possible listing and clients",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4123",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "ROCEL",
+    "task": "Posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Las Pinas City, 10 Verdant Ave",
+      "[x] Las Pinas, 580 Along L. Hernandez",
+      "[x] Makati City, 600 Guazon & Guerrero St.",
+      "[x] Lf for Marketing Intern",
+      "[x] Las Pinas City, 60 Brgy. Almanza Uno",
+      "[x] Makati, 41 Guadalupe Nuevo",
+      "[x] Las Pinas City, 202 Brgy. Pamplona II",
+      "[x] Laguna, 50-890 Los Banos",
+      "[x] Makati City, 150-181.60 Aguiree St.",
+      "[x] Lf for Marketing Intern"
+    ]
+  },
+  {
+    "id": "apg-20261125-4124",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "ROCEL",
+    "task": "I assist and Interviewed the three intern applicants.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261125-4125",
+    "year": 2026,
+    "month": 11,
+    "day": 25,
+    "date": "2026-11-25",
+    "assignedPerson": "ROCEL",
+    "task": "Communicated with possible clients.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] Answered the call of potential client in viber. They want to set a schedule for viewing next week.",
+      "[x] Sending the details of 2 potential clients on viber gc."
+    ]
+  },
+  {
+    "id": "apg-20261126-4126",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "NOEME",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261126-4127",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "MARGAUX",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261126-4128",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "FREDERIK",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261126-4129",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "FREDERIK",
+    "task": "Help sir Raph fix the strip lights",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed"
+  },
+  {
+    "id": "apg-20261126-4130",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "FREDERIK",
+    "task": "Posting FB Page Album",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "Completed",
+    "details": [
+      "[x] (OFFICE SPACE)",
+      "[x] Ortigas Center, 89.90 Brgy. San Antonio",
+      "[x] (WAREHOUSE)",
+      "[x] San Pablo City, 505 (Laguna)"
+    ]
+  },
+  {
+    "id": "apg-20261126-4131",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "ARJEE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261126-4132",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "RAINEER",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261126-4133",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "ISHI",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261126-4134",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "NARCISO",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261126-4135",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "RAPHAEL",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261126-4136",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "CJ",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261126-4137",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "LORD",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 1,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261126-4138",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "LORD",
+    "task": "2 To Call",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261126-4139",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "LORD",
+    "task": "Asked for UI/UX feedback for the APG List-It from sir CJ",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress",
+    "details": [
+      "Helped sir CJ resolve the bug encountered on his system"
+    ]
+  },
+  {
+    "id": "apg-20261126-4140",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "LORD",
+    "task": "Observed sir Jhon work on calling the potential listings",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress",
+    "details": [
+      "Observed how he calls and communicate for future reference"
+    ]
+  },
+  {
+    "id": "apg-20261126-4141",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "PRINCE",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261126-4142",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "ROCEL",
+    "task": "Look for listing and inquiries",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261126-4143",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "ROCEL",
+    "task": "Communicate with possible listing and clients",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261126-4144",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "ROCEL",
+    "task": "Posting:",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress",
+    "details": [
+      "Quezon City, 36 brgy. vasra",
+      "Quezon City, 66 Eastwood",
+      "Quezon City, 299 Brgy. Bagong Pag asa",
+      "Quezon City, 900 Roces Avenue",
+      "San juan City, 75 Greenhills"
+    ]
+  },
+  {
+    "id": "apg-20261126-4145",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "ROCEL",
+    "task": "Message the posivle clients through sms and also I call them.",
+    "time": "",
+    "inquiriesCount": 0,
+    "listingsCount": 0,
+    "status": "In progress"
+  },
+  {
+    "id": "apg-20261126-4146",
+    "year": 2026,
+    "month": 11,
+    "day": 26,
+    "date": "2026-11-26",
+    "assignedPerson": "KYLA",
     "task": "Look for listing and inquiries",
     "time": "",
     "inquiriesCount": 0,

@@ -50,7 +50,7 @@ interface TaskTableProps {
   isListingRow: (t: TaskRecord, group: PersonTaskGroup) => boolean;
 }
 
-export const TaskTable: React.FC<TaskTableProps> = ({
+export const TaskTable: React.FC<TaskTableProps> = React.memo(({
   groupedTasks,
   visibleTasks,
   selectedDay,
@@ -1240,4 +1240,4 @@ export const TaskTable: React.FC<TaskTableProps> = ({
       </div>
     </div>
   );
-};
+});

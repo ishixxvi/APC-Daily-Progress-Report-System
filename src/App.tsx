@@ -3,11 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import {
   Calendar,
   Check,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ClipboardCheck,
   Plus,
   Download,
@@ -15,6 +17,7 @@ import {
   GraduationCap,
   RotateCw,
   Search,
+  Trash2,
   X,
   Users,
   UserPlus,
@@ -30,8 +33,8 @@ import {
   formatInternApgId,
   formatTitleCaseName,
   getFirstName,
-  getNextLegacyPlaceholderId,
   getNextNumericEmployeeNo,
+  isLegacyOrBelow90EmployeeNo,
   parseInternApgId,
 } from './data/internDirectory';
 import { TaskTable, PersonTaskGroup } from './components/TaskTable';
@@ -39,12 +42,18 @@ import { WeeklySchoolReportModal } from './components/WeeklySchoolReport';
 import { InternTurnoverView } from './components/InternTurnoverView';
 import dailyLogo from '../daily.png';
 import {
-  hasMigrationFlag,
+  batchDeleteTaskRows,
+  batchUpsertTaskRows,
+  deleteTaskRow,
+  getAvailableTaskYears,
+  incrementTaskCountAtomic,
   loadInternDirectory,
-  loadTasks,
-  markMigrationFlag,
+  patchTaskRow,
+  queryTasksByDateRange,
+  queryTasksByInternHistory,
+  queryTasksByMonth,
   saveInternDirectory,
-  saveTasks,
+  upsertTaskRow,
 } from './services/storage';
 
 export interface DailyProgressAppProps {
@@ -69,65 +78,41 @@ const uncheckAllDetails = (details?: string[]): string[] | undefined => {
 };
 
 export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {}) {
-  // Tasks state with namespaced `apg_dpr_*` storage service persistence
-  const [tasks, setTasks] = useState<TaskRecord[]>(() => {
-    const { tasks: storedTasks, wasLoadedFromStorage } = loadTasks(INITIAL_TASKS);
-    let loaded: TaskRecord[] = storedTasks;
+  // Real-time system date ("Today") auto-detected and kept fresh
+  const [realTimeNow, setRealTimeNow] = useState<Date>(() => new Date());
 
-    // One-time sync: ensure already-Completed tasks with completely unchecked checklists are checked
-    if (!hasMigrationFlag('completedChecklistsSynced')) {
-      markMigrationFlag('completedChecklistsSynced');
-      loaded = loaded.map((t) => {
-        if (t.status === 'Completed' && t.details && t.details.length > 0) {
-          const anyChecked = t.details.some(
-            (d) => d.startsWith('[x] ') || d.startsWith('[X] ')
-          );
-          if (!anyChecked) {
-            return { ...t, details: checkAllDetails(t.details) };
-          }
-        }
-        return t;
-      });
-    }
-
-    // One-time cleanup: clear old auto-filled '9:00 AM - 5:00 PM' on default Look for listing and inquiries rows
-    if (!hasMigrationFlag('clearedPrefilledListingTime')) {
-      markMigrationFlag('clearedPrefilledListingTime');
-      loaded = loaded.map((t) => {
-        const lower = t.task.toLowerCase();
-        const isDefaultListing =
-          /\blook(?:ing)?\s+for\b/.test(lower) &&
-          (lower.includes('listing') || lower.includes('inquir'));
-        if (isDefaultListing && (t.time || '').trim() === '9:00 AM - 5:00 PM') {
-          return { ...t, time: '' };
-        }
-        return t;
-      });
-    }
-
-    // One-time merge: import newly added March-August 2026 historical records into existing saved sessions
-    if (!hasMigrationFlag('mergedMarAug2026') && wasLoadedFromStorage) {
-      markMigrationFlag('mergedMarAug2026');
-      const existingIds = new Set(loaded.map((t) => t.id));
-      const historicalToAdd = INITIAL_TASKS.filter(
-        (t) => t.date < '2026-09-01' && !existingIds.has(t.id)
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      const current = new Date();
+      setRealTimeNow((prev) =>
+        prev.getFullYear() !== current.getFullYear() ||
+        prev.getMonth() !== current.getMonth() ||
+        prev.getDate() !== current.getDate()
+          ? current
+          : prev
       );
-      if (historicalToAdd.length > 0) {
-        loaded = [...historicalToAdd, ...loaded];
-      }
-    }
+    }, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
 
-    // One-time cleanup: remove MA'AM JEAN and CRIS records from existing saved sessions
-    if (!hasMigrationFlag('removedMaamJeanCris')) {
-      markMigrationFlag('removedMaamJeanCris');
-      loaded = loaded.filter((t) => {
-        const person = t.assignedPerson.trim().toUpperCase();
-        return person !== "MA'AM JEAN" && person !== 'MAAM JEAN' && person !== 'CRIS';
-      });
-    }
+  const todayYear = realTimeNow.getFullYear();
+  const todayMonth = realTimeNow.getMonth() + 1;
+  const todayDay = realTimeNow.getDate();
 
-    return loaded;
+  // Date navigation: defaults automatically to real-time Today (Year, Month, Day)
+  const [selectedYear, setSelectedYear] = useState<number>(() => new Date().getFullYear());
+  const [selectedMonth, setSelectedMonth] = useState<number>(() => new Date().getMonth() + 1);
+  const [selectedDay, setSelectedDay] = useState<number | 'all'>(() => new Date().getDate());
+
+  // Query ONLY the tasks for the currently selected Year & Month (no full-history initial state load)
+  const [tasks, setTasks] = useState<TaskRecord[]>(() => {
+    const now = new Date();
+    return queryTasksByMonth(now.getFullYear(), now.getMonth() + 1);
   });
+
+  useEffect(() => {
+    setTasks(queryTasksByMonth(selectedYear, selectedMonth));
+  }, [selectedYear, selectedMonth]);
 
   // Weekly School Report pop-up modal state
   const [isSchoolReportOpen, setIsSchoolReportOpen] = useState<boolean>(false);
@@ -135,22 +120,44 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
   // Inline Intern Turnover main-page view toggle
   const [isTurnoverViewOpen, setIsTurnoverViewOpen] = useState<boolean>(false);
 
-  // Date navigation: Year, Month, Day (organized by month, with Date selector directly following Month)
-  const [selectedYear, setSelectedYear] = useState<number>(2026);
-  const [selectedMonth, setSelectedMonth] = useState<number>(11); // 1-12 (November 2026)
-  const [selectedDay, setSelectedDay] = useState<number | 'all'>(4);
-
   // Search & Status filters
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
 
   // Add person present in office state (supports multi-select batch add from active roster)
   const [newPersonName, setNewPersonName] = useState<string>('');
-  const [entryDay, setEntryDay] = useState<number>(4);
+  const [entryDay, setEntryDay] = useState<number>(() => new Date().getDate());
   const [selectedInternsToAdd, setSelectedInternsToAdd] = useState<string[]>([]);
   const [isInternPickerOpen, setIsInternPickerOpen] = useState<boolean>(false);
   const [confirmRemovePickerName, setConfirmRemovePickerName] = useState<string | null>(null);
   const internPickerRef = useRef<HTMLDivElement | null>(null);
+
+  // Interactive Header Calendar Popover state
+  const [isCalendarOpen, setIsCalendarOpen] = useState<boolean>(false);
+  const calendarPopoverRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!isCalendarOpen) return;
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        calendarPopoverRef.current &&
+        !calendarPopoverRef.current.contains(event.target as Node)
+      ) {
+        setIsCalendarOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsCalendarOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isCalendarOpen]);
 
   useEffect(() => {
     if (!isInternPickerOpen) {
@@ -169,23 +176,23 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, [isInternPickerOpen]);
 
-  // Unified Intern Directory state (seeded from `attendance-backup-20261125-064032.apbackup` + Legacy DPR logs)
+  // Unified Intern Directory state (seeded from `attendance-backup-20261125-064032.apbackup`, excluding legacy <= 89)
   const [internDirectory, setInternDirectory] = useState<InternProfile[]>(() => {
     const historicalNames = Array.from(
       new Set(INITIAL_TASKS.map((t) => t.assignedPerson.trim().toUpperCase()))
     );
     return loadInternDirectory(historicalNames).filter((p) => {
+      if (isLegacyOrBelow90EmployeeNo(p)) return false;
       const up = p.display_name.trim().toUpperCase();
       return up !== "MA'AM JEAN" && up !== 'MAAM JEAN' && up !== 'CRIS' && up !== 'GROUP TASK';
     });
   });
 
   useEffect(() => {
-    saveInternDirectory(internDirectory);
+    saveInternDirectory(internDirectory, 450);
   }, [internDirectory]);
 
-  // Ensure any person appearing in `tasks` who is missing from `internDirectory` gets an available ID from 89 downwards,
-  // and restore original display_name if any task had an employeeNo linked
+  // Restore original display_name if any task had an employeeNo linked
   useEffect(() => {
     const profileByEmpNo = new Map<string, InternProfile>();
     internDirectory.forEach((p) => {
@@ -223,52 +230,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         })
       );
     }
-
-    const knownDisplay = new Set(internDirectory.map((p) => p.display_name.trim().toUpperCase()));
-    const knownEmpNo = new Set(internDirectory.map((p) => p.employee_no.trim().toUpperCase()));
-    const missingNames: string[] = [];
-
-    tasks.forEach((t) => {
-      const clean = t.assignedPerson.trim().toUpperCase();
-      if (
-        !clean ||
-        clean === 'GROUP TASK' ||
-        clean === "MA'AM JEAN" ||
-        clean === 'MAAM JEAN' ||
-        clean === 'CRIS'
-      ) {
-        return;
-      }
-      if (t.employeeNo && knownEmpNo.has(t.employeeNo.trim().toUpperCase())) {
-        return;
-      }
-      if (!knownDisplay.has(clean) && !missingNames.includes(clean)) {
-        missingNames.push(clean);
-      }
-    });
-
-    if (missingNames.length === 0) return;
-
-    setInternDirectory((prev) => {
-      const next = [...prev];
-      const existingDisplay = new Set(next.map((p) => p.display_name.trim().toUpperCase()));
-      for (const rawName of missingNames.sort((a, b) => a.localeCompare(b))) {
-        if (!existingDisplay.has(rawName)) {
-          const nextId = getNextLegacyPlaceholderId(next);
-          next.push({
-            employee_no: nextId,
-            user_id: formatInternApgId('2026', nextId),
-            full_name: formatTitleCaseName(rawName),
-            display_name: rawName,
-            role: 'Intern',
-            status: 'Completed',
-            source: 'legacy',
-          });
-          existingDisplay.add(rawName);
-        }
-      }
-      return next;
-    });
   }, [tasks, internDirectory]);
 
   // Derived Active Intern Roster (display_name list for daily "Add Intern (Present in Office)" picker)
@@ -315,8 +276,12 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
   const [newRosterYear, setNewRosterYear] = useState<string>('2026');
   const [newRosterEmpNo, setNewRosterEmpNo] = useState<string>('');
   const [manageSearchQuery, setManageSearchQuery] = useState<string>('');
-  const [manageStatusTab, setManageStatusTab] = useState<'Active' | 'Completed' | 'All'>('Active');
+  const [manageStatusTab, setManageStatusTab] = useState<'Active' | 'Completed'>('Active');
   const [rosterFeedback, setRosterFeedback] = useState<string | null>(null);
+  const [pendingRosterAction, setPendingRosterAction] = useState<{
+    type: 'complete' | 'delete';
+    profile: InternProfile;
+  } | null>(null);
 
   // Inline edit state
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -328,16 +293,37 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
   // Download report modal (Daily / Weekly / Monthly PDF with independent Year & Month selection)
   const [isExportOpen, setIsExportOpen] = useState<boolean>(false);
   const [downloadScope, setDownloadScope] = useState<'daily' | 'weekly' | 'monthly'>('daily');
-  const [downloadYear, setDownloadYear] = useState<number>(2026);
-  const [downloadMonth, setDownloadMonth] = useState<number>(11);
-  const [downloadDay, setDownloadDay] = useState<number>(4);
+  const [downloadYear, setDownloadYear] = useState<number>(() => new Date().getFullYear());
+  const [downloadMonth, setDownloadMonth] = useState<number>(() => new Date().getMonth() + 1);
+  const [downloadDay, setDownloadDay] = useState<number>(() => new Date().getDate());
   const [downloadWeekIdx, setDownloadWeekIdx] = useState<number>(0);
   const [downloadFeedback, setDownloadFeedback] = useState<string | null>(null);
+  const [isDownloadCalendarOpen, setIsDownloadCalendarOpen] = useState<boolean>(false);
+  const [hoveredDownloadWeekIdx, setHoveredDownloadWeekIdx] = useState<number | null>(null);
+  const downloadCalendarRef = useRef<HTMLDivElement | null>(null);
 
-  // Sync to namespaced module storage
   useEffect(() => {
-    saveTasks(tasks);
-  }, [tasks]);
+    if (!isDownloadCalendarOpen) return;
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        downloadCalendarRef.current &&
+        !downloadCalendarRef.current.contains(event.target as Node)
+      ) {
+        setIsDownloadCalendarOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsDownloadCalendarOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isDownloadCalendarOpen]);
 
   // Active days computation (1 to 30 or 1 to 31 based on year and month)
   const WEEKDAY_NAMES_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -356,16 +342,20 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     return new Date(selectedYear, selectedMonth, 0).getDate();
   }, [selectedYear, selectedMonth]);
 
-  // Calendar days 1 to 30/31 with weekend detection for the exact year and month
+  // Calendar days 1 to 30/31 with O(M) single-pass task count lookup for the selected month
   const calendarDays = useMemo(() => {
+    const countsByDay = new Uint16Array(32);
+    for (const t of tasks) {
+      if (t.year === selectedYear && t.month === selectedMonth && t.day >= 1 && t.day <= 31) {
+        countsByDay[t.day]++;
+      }
+    }
+
     const list = [];
     for (let d = 1; d <= totalDaysInSelectedMonth; d++) {
       const dateObj = new Date(selectedYear, selectedMonth - 1, d);
       const dayOfWeek = dateObj.getDay(); // 0 = Sunday, 6 = Saturday
       const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
-      const count = tasks.filter(
-        (t) => t.year === selectedYear && t.month === selectedMonth && t.day === d
-      ).length;
 
       list.push({
         day: d,
@@ -373,7 +363,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         dayName: WEEKDAY_NAMES_SHORT[dayOfWeek],
         dayFullName: WEEKDAY_NAMES_FULL[dayOfWeek],
         isWeekend,
-        taskCount: count,
+        taskCount: countsByDay[d],
       });
     }
     return list;
@@ -385,20 +375,11 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     return entryDay;
   }, [selectedDay, entryDay]);
 
-  // Available years sorted ascending; new years automatically unlock on January 1 of that year
+  // Available years sorted descending from indexed repository (no full-array scan)
   const currentCalendarYear = new Date().getFullYear();
   const availableYears = useMemo(() => {
-    const yearSet = new Set<number>();
-    for (let y = 2025; y <= currentCalendarYear; y++) {
-      yearSet.add(y);
-    }
-    tasks.forEach((t) => {
-      if (t.year <= currentCalendarYear) {
-        yearSet.add(t.year);
-      }
-    });
-    return Array.from(yearSet).sort((a, b) => b - a);
-  }, [tasks, currentCalendarYear]);
+    return getAvailableTaskYears(currentCalendarYear);
+  }, [currentCalendarYear, tasks.length]);
 
   // Filtered tasks in view
   const visibleTasks = useMemo(() => {
@@ -422,7 +403,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
       });
   }, [tasks, selectedYear, selectedMonth, selectedDay, statusFilter, searchQuery]);
 
-  // Monthly statistics (Listings & Inquiries for the month)
+  // Monthly statistics (Listings, Inquiries, Top Lister & Top Inquirer for the selected month)
   const monthStats = useMemo(() => {
     const monthTasks = tasks.filter((t) => t.year === selectedYear && t.month === selectedMonth);
     const inProgress = monthTasks.filter((t) => t.status === 'In progress').length;
@@ -431,6 +412,46 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     const listings = monthTasks.reduce((acc, t) => acc + (t.listingsCount || 0), 0);
     const inquiries = monthTasks.reduce((acc, t) => acc + (t.inquiriesCount || 0), 0);
 
+    const listingsByPerson = new Map<string, number>();
+    const inquiriesByPerson = new Map<string, number>();
+
+    for (const t of monthTasks) {
+      const person = t.assignedPerson.trim().toUpperCase();
+      if (!person || person === 'GROUP TASK') continue;
+      const l = t.listingsCount || 0;
+      const i = t.inquiriesCount || 0;
+      if (l > 0) {
+        listingsByPerson.set(person, (listingsByPerson.get(person) || 0) + l);
+      }
+      if (i > 0) {
+        inquiriesByPerson.set(person, (inquiriesByPerson.get(person) || 0) + i);
+      }
+    }
+
+    let maxListings = 0;
+    for (const val of listingsByPerson.values()) {
+      if (val > maxListings) maxListings = val;
+    }
+    const topListers =
+      maxListings > 0
+        ? Array.from(listingsByPerson.entries())
+            .filter(([, val]) => val === maxListings)
+            .map(([name]) => name)
+            .sort((a, b) => a.localeCompare(b))
+        : [];
+
+    let maxInquiries = 0;
+    for (const val of inquiriesByPerson.values()) {
+      if (val > maxInquiries) maxInquiries = val;
+    }
+    const topInquirers =
+      maxInquiries > 0
+        ? Array.from(inquiriesByPerson.entries())
+            .filter(([, val]) => val === maxInquiries)
+            .map(([name]) => name)
+            .sort((a, b) => a.localeCompare(b))
+        : [];
+
     return {
       total: monthTasks.length,
       inProgress,
@@ -438,6 +459,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
       completed,
       listings,
       inquiries,
+      topListerLabel: topListers.length > 0 ? `${topListers.join(', ')} (${maxListings})` : '—',
+      topInquirerLabel: topInquirers.length > 0 ? `${topInquirers.join(', ')} (${maxInquiries})` : '—',
     };
   }, [tasks, selectedYear, selectedMonth]);
 
@@ -487,9 +510,9 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
   }, [visibleTasks]);
 
   // Designated listing/inquiries row is strictly the primary top row per person so all rows below merge cleanly
-  const isListingRow = (t: TaskRecord, group: PersonTaskGroup) => {
+  const isListingRow = useCallback((t: TaskRecord, group: PersonTaskGroup) => {
     return group.tasks[0]?.id === t.id;
-  };
+  }, []);
 
   // Interns already logged on the target day (prevents duplicates & marks them as Added in picker)
   const presentOnTargetDaySet = useMemo(() => {
@@ -571,6 +594,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     });
 
     if (newRecords.length > 0) {
+      batchUpsertTaskRows(newRecords, 200);
       setTasks((prev) => [...newRecords, ...prev]);
     }
     setSelectedInternsToAdd([]);
@@ -579,60 +603,77 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
   };
 
   // Add another task specifically under a person (supports multi-line: line 1 = task title, lines 2+ = checklist items)
-  const handleAddTaskForPerson = (personName: string, day: number, rawText: string = '') => {
-    const cleanName = personName.trim().toUpperCase();
-    if (!cleanName) return;
+  const handleAddTaskForPerson = useCallback(
+    (personName: string, day: number, rawText: string = '') => {
+      const cleanName = personName.trim().toUpperCase();
+      if (!cleanName) return;
 
-    const lines = rawText.split('\n').map((l) => l.trim()).filter(Boolean);
-    const taskTitle = lines.length > 0 ? lines[0].replace(/^[•\-*]\s*/, '') : (rawText.trim() || 'New task');
-    const initialDetails =
-      lines.length > 1
-        ? lines
-            .slice(1)
-            .map((l) => l.replace(/^(?:☐|☑|\[\s?\]|[-*•])\s*/, '').trim())
-            .filter(Boolean)
-        : [];
+      const lines = rawText.split('\n').map((l) => l.trim()).filter(Boolean);
+      const taskTitle =
+        lines.length > 0 ? lines[0].replace(/^[•\-*]\s*/, '') : rawText.trim() || 'New task';
+      const initialDetails =
+        lines.length > 1
+          ? lines
+              .slice(1)
+              .map((l) => l.replace(/^(?:☐|☑|\[\s?\]|[-*•])\s*/, '').trim())
+              .filter(Boolean)
+          : [];
 
-    const formattedM = String(selectedMonth).padStart(2, '0');
-    const formattedD = String(day).padStart(2, '0');
-    const newId = `task-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`;
+      const formattedM = String(selectedMonth).padStart(2, '0');
+      const formattedD = String(day).padStart(2, '0');
+      const newId = `task-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      const profile = findInternProfile(internDirectory, cleanName);
 
-    const newTaskRecord: TaskRecord = {
-      id: newId,
-      year: selectedYear,
-      month: selectedMonth,
-      day: day,
-      date: `${selectedYear}-${formattedM}-${formattedD}`,
-      assignedPerson: cleanName,
-      task: taskTitle,
-      time: '',
-      listingsCount: 0,
-      inquiriesCount: 0,
-      status: 'In progress',
-      details: initialDetails,
-    };
+      const newTaskRecord: TaskRecord = {
+        id: newId,
+        year: selectedYear,
+        month: selectedMonth,
+        day: day,
+        date: `${selectedYear}-${formattedM}-${formattedD}`,
+        assignedPerson: cleanName,
+        employeeNo: profile?.employee_no,
+        task: taskTitle,
+        time: '',
+        listingsCount: 0,
+        inquiriesCount: 0,
+        status: 'In progress',
+        details: initialDetails,
+      };
 
-    setTasks((prev) => [...prev, newTaskRecord]);
-    if (!rawText.trim()) {
-      setEditingId(newId);
-      setEditingText('');
-    }
-  };
+      upsertTaskRow(newTaskRecord, 250);
+      setTasks((prev) => [...prev, newTaskRecord]);
+      if (!rawText.trim()) {
+        setEditingId(newId);
+        setEditingText('');
+      }
+    },
+    [selectedYear, selectedMonth, internDirectory]
+  );
 
   // Update person's name across all their tasks on that day
-  const handleUpdatePersonName = (oldName: string, newName: string, day: number) => {
-    const cleanNew = newName.toUpperCase();
-    setTasks((prev) =>
-      prev.map((t) =>
-        t.year === selectedYear &&
-        t.month === selectedMonth &&
-        t.day === day &&
-        t.assignedPerson.trim().toUpperCase() === oldName.trim().toUpperCase()
-          ? { ...t, assignedPerson: cleanNew }
-          : t
-      )
-    );
-  };
+  const handleUpdatePersonName = useCallback(
+    (oldName: string, newName: string, day: number) => {
+      const cleanNew = newName.toUpperCase();
+      const cleanOld = oldName.trim().toUpperCase();
+      const matchedProfile = findInternProfile(internDirectory, cleanNew);
+      setTasks((prev) =>
+        prev.map((t) => {
+          if (
+            t.year === selectedYear &&
+            t.month === selectedMonth &&
+            t.day === day &&
+            t.assignedPerson.trim().toUpperCase() === cleanOld
+          ) {
+            const nextEmpNo = matchedProfile?.employee_no ?? t.employeeNo;
+            patchTaskRow(t.id, { assignedPerson: cleanNew, employeeNo: nextEmpNo }, 600);
+            return { ...t, assignedPerson: cleanNew, employeeNo: nextEmpNo };
+          }
+          return t;
+        })
+      );
+    },
+    [selectedYear, selectedMonth, internDirectory]
+  );
 
   const handleAddPersonSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -773,6 +814,11 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 t.employeeNo!.trim().toUpperCase() === empNoUpper;
               const matchByName = t.assignedPerson.trim().toUpperCase() === oldDisplay;
               if (matchByEmp || matchByName) {
+                patchTaskRow(
+                  t.id,
+                  { assignedPerson: derivedFirst, employeeNo: current.employee_no },
+                  600
+                );
                 return {
                   ...t,
                   assignedPerson: derivedFirst,
@@ -818,6 +864,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
               t.employeeNo!.trim().toUpperCase() === oldEmpNo;
             const matchByName = t.assignedPerson.trim().toUpperCase() === dispUpper;
             if (matchByEmp || matchByName) {
+              patchTaskRow(t.id, { employeeNo: cleanVal }, 600);
               return { ...t, employeeNo: cleanVal };
             }
             return t;
@@ -828,16 +875,20 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     }
 
     if (field === 'status') {
+      // Completed interns are locked and cannot be switched back to Active inline
+      if (current.status === 'Completed') {
+        return;
+      }
       const nextStatus: InternStatus = rawValue === 'Active' ? 'Active' : 'Completed';
       setInternDirectory((prev) =>
         prev.map((p, idx) => (idx === targetIndex ? { ...p, status: nextStatus } : p))
       );
-      setRosterFeedback(
-        nextStatus === 'Active'
-          ? `Restored ${current.display_name} to Active Interns.`
-          : `Moved ${current.display_name} to Completed Interns. All previous records remain saved.`
-      );
-      setTimeout(() => setRosterFeedback(null), 3500);
+      if (nextStatus === 'Completed') {
+        setRosterFeedback(
+          `Moved ${current.display_name} to Completed Interns. All previous records remain saved.`
+        );
+        setTimeout(() => setRosterFeedback(null), 3500);
+      }
       return;
     }
 
@@ -878,127 +929,173 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     setTimeout(() => setRosterFeedback(null), 3000);
   };
 
+  // Permanently delete a newly-added custom intern that has zero logged tasks
+  const handleDeleteCustomIntern = (empNoOrName: string) => {
+    const clean = empNoOrName.trim().toUpperCase();
+    setInternDirectory((prev) =>
+      prev.filter(
+        (p) =>
+          p.employee_no.trim().toUpperCase() !== clean &&
+          p.display_name.trim().toUpperCase() !== clean
+      )
+    );
+    setRosterFeedback(`Deleted ${clean} from the intern directory.`);
+    setTimeout(() => setRosterFeedback(null), 3500);
+  };
+
   // Reset intern directory to defaults (never deletes or modifies past task data)
   const handleResetRoster = () => {
+    setPendingRosterAction(null);
     setInternDirectory(DEFAULT_INTERN_DIRECTORY.map((p) => ({ ...p })));
     setRosterFeedback('Restored the default intern list.');
     setTimeout(() => setRosterFeedback(null), 3500);
   };
 
 
-  // Update assigned person name directly
-  const handleUpdatePerson = (taskId: string, newName: string) => {
+  // Update assigned person name directly (row-level debounced write)
+  const handleUpdatePerson = useCallback((taskId: string, newName: string) => {
+    const clean = newName.toUpperCase();
+    patchTaskRow(taskId, { assignedPerson: clean }, 600);
     setTasks((prev) =>
-      prev.map((t) => (t.id === taskId ? { ...t, assignedPerson: newName.toUpperCase() } : t))
+      prev.map((t) => (t.id === taskId ? { ...t, assignedPerson: clean } : t))
     );
-  };
+  }, []);
 
-  // Update time directly
-  const handleUpdateTime = (taskId: string, newTime: string) => {
+  // Update time directly (optimistic UI + debounced row-level write)
+  const handleUpdateTime = useCallback((taskId: string, newTime: string) => {
+    patchTaskRow(taskId, { time: newTime }, 600);
     setTasks((prev) =>
       prev.map((t) => (t.id === taskId ? { ...t, time: newTime } : t))
     );
-  };
+  }, []);
 
-  // Direct set count (from typing number directly)
-  const handleSetCount = (taskId: string, field: 'listingsCount' | 'inquiriesCount', val: number) => {
-    const safeVal = isNaN(val) ? 0 : Math.max(0, val);
-    setTasks((prev) =>
-      prev.map((t) => (t.id === taskId ? { ...t, [field]: safeVal } : t))
-    );
-  };
+  // Direct set count (optimistic UI + debounced row-level write)
+  const handleSetCount = useCallback(
+    (taskId: string, field: 'listingsCount' | 'inquiriesCount', val: number) => {
+      const safeVal = isNaN(val) ? 0 : Math.max(0, val);
+      patchTaskRow(taskId, { [field]: safeVal }, 550);
+      setTasks((prev) =>
+        prev.map((t) => (t.id === taskId ? { ...t, [field]: safeVal } : t))
+      );
+    },
+    []
+  );
 
-  // Steppers (+ / -)
-  const handleAdjustCount = (taskId: string, field: 'listingsCount' | 'inquiriesCount', delta: number) => {
-    setTasks((prev) =>
-      prev.map((t) => {
-        if (t.id !== taskId) return t;
-        const current = t[field] || 0;
-        return { ...t, [field]: Math.max(0, current + delta) };
-      })
-    );
-  };
+  // Steppers (+ / -) with atomic row-level delta increment
+  const handleAdjustCount = useCallback(
+    (taskId: string, field: 'listingsCount' | 'inquiriesCount', delta: number) => {
+      incrementTaskCountAtomic(taskId, field, delta, 400);
+      setTasks((prev) =>
+        prev.map((t) => {
+          if (t.id !== taskId) return t;
+          const current = t[field] || 0;
+          return { ...t, [field]: Math.max(0, current + delta) };
+        })
+      );
+    },
+    []
+  );
 
   // Status Switcher (auto-checks all checklist items on Completed, unchecks on In progress / Blocked)
-  const handleUpdateStatus = (taskId: string, status: TaskStatus) => {
+  const handleUpdateStatus = useCallback((taskId: string, status: TaskStatus) => {
     setTasks((prev) =>
       prev.map((t) => {
         if (t.id !== taskId) return t;
         if (t.details && t.details.length > 0) {
+          const nextDetails =
+            status === 'Completed'
+              ? checkAllDetails(t.details)
+              : uncheckAllDetails(t.details);
+          patchTaskRow(taskId, { status, details: nextDetails }, 200);
           return {
             ...t,
             status,
-            details:
-              status === 'Completed'
-                ? checkAllDetails(t.details)
-                : uncheckAllDetails(t.details),
+            details: nextDetails,
           };
         }
+        patchTaskRow(taskId, { status }, 200);
         return { ...t, status };
       })
     );
-  };
+  }, []);
 
-  // Delete Task
-  const handleDeleteTask = (taskId: string) => {
+  // Delete Task (atomic row-level delete)
+  const handleDeleteTask = useCallback((taskId: string) => {
+    deleteTaskRow(taskId, 150);
     setTasks((prev) => prev.filter((t) => t.id !== taskId));
-  };
+  }, []);
 
   // Check if an intern already has logged tasks, counts, checklist items, or completed work on a given day
-  const hasPersonLoggedWork = (personName: string, year: number, month: number, day: number) => {
-    const clean = personName.trim().toUpperCase();
-    const personDayTasks = tasks.filter(
-      (t) =>
-        t.year === year &&
-        t.month === month &&
-        t.day === day &&
-        t.assignedPerson.trim().toUpperCase() === clean
-    );
-    if (personDayTasks.length === 0) return false;
-    if (personDayTasks.length > 1) return true;
-    const only = personDayTasks[0];
-    const lower = only.task.toLowerCase();
-    const isDefaultListing =
-      /\blook(?:ing)?\s+for\b/.test(lower) &&
-      (lower.includes('listing') || lower.includes('inquir'));
-    if (!isDefaultListing) return true;
-    if ((only.listingsCount || 0) > 0 || (only.inquiriesCount || 0) > 0) return true;
-    if (only.details && only.details.length > 0) return true;
-    if (only.status === 'Completed') return true;
-    return false;
-  };
+  const hasPersonLoggedWork = useCallback(
+    (personName: string, year: number, month: number, day: number) => {
+      const clean = personName.trim().toUpperCase();
+      const personDayTasks = tasks.filter(
+        (t) =>
+          t.year === year &&
+          t.month === month &&
+          t.day === day &&
+          t.assignedPerson.trim().toUpperCase() === clean
+      );
+      if (personDayTasks.length === 0) return false;
+      if (personDayTasks.length > 1) return true;
+      const only = personDayTasks[0];
+      const lower = only.task.toLowerCase();
+      const isDefaultListing =
+        /\blook(?:ing)?\s+for\b/.test(lower) &&
+        (lower.includes('listing') || lower.includes('inquir'));
+      if (!isDefaultListing) return true;
+      if ((only.listingsCount || 0) > 0 || (only.inquiriesCount || 0) > 0) return true;
+      if (only.details && only.details.length > 0) return true;
+      if (only.status === 'Completed') return true;
+      return false;
+    },
+    [tasks]
+  );
 
   // Remove an intern (and all their rows for that specific date only — never affects other dates or roster)
-  const handleRemovePersonFromDay = (personName: string, year: number, month: number, day: number) => {
-    const clean = personName.trim().toUpperCase();
-    setTasks((prev) =>
-      prev.filter(
-        (t) =>
-          !(
+  const handleRemovePersonFromDay = useCallback(
+    (personName: string, year: number, month: number, day: number) => {
+      const clean = personName.trim().toUpperCase();
+      setTasks((prev) => {
+        const idsToRemove: string[] = [];
+        const remaining = prev.filter((t) => {
+          const matches =
             t.year === year &&
             t.month === month &&
             t.day === day &&
-            t.assignedPerson.trim().toUpperCase() === clean
-          )
-      )
-    );
-    setConfirmRemovePickerName((prev) => (prev === clean ? null : prev));
-  };
+            t.assignedPerson.trim().toUpperCase() === clean;
+          if (matches) idsToRemove.push(t.id);
+          return !matches;
+        });
+        if (idsToRemove.length > 0) {
+          batchDeleteTaskRows(idsToRemove, 150);
+        }
+        return remaining;
+      });
+      setConfirmRemovePickerName((prev) => (prev === clean ? null : prev));
+    },
+    []
+  );
 
-  // Inline edit save
-  const handleSaveInlineEdit = (taskId: string) => {
-    if (!editingText.trim()) {
+  // Inline edit save (immediate row-level write on blur / Enter)
+  const handleSaveInlineEdit = useCallback(
+    (taskId: string) => {
+      if (!editingText.trim()) {
+        setEditingId(null);
+        return;
+      }
+      const nextText = editingText.trim();
+      patchTaskRow(taskId, { task: nextText }, 150);
+      setTasks((prev) =>
+        prev.map((t) => (t.id === taskId ? { ...t, task: nextText } : t))
+      );
       setEditingId(null);
-      return;
-    }
-    setTasks((prev) =>
-      prev.map((t) => (t.id === taskId ? { ...t, task: editingText.trim() } : t))
-    );
-    setEditingId(null);
-  };
+    },
+    [editingText]
+  );
 
   // Add detail bullet / checklist item (supports single line or multiline split)
-  const handleAddDetailBullet = (taskId: string, text: string) => {
+  const handleAddDetailBullet = useCallback((taskId: string, text: string) => {
     if (!text.trim()) return;
     const lines = text
       .split('\n')
@@ -1008,14 +1105,15 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     setTasks((prev) =>
       prev.map((t) => {
         if (t.id !== taskId) return t;
-        const details = t.details || [];
-        return { ...t, details: [...details, ...lines] };
+        const nextDetails = [...(t.details || []), ...lines];
+        patchTaskRow(taskId, { details: nextDetails }, 300);
+        return { ...t, details: nextDetails };
       })
     );
-  };
+  }, []);
 
   // Toggle checklist item status between [x] and normal
-  const handleToggleDetailItem = (taskId: string, index: number) => {
+  const handleToggleDetailItem = useCallback((taskId: string, index: number) => {
     setTasks((prev) =>
       prev.map((t) => {
         if (t.id !== taskId) return t;
@@ -1028,70 +1126,88 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
             return `[x] ${d}`;
           }
         });
+        patchTaskRow(taskId, { details: updated }, 250);
         return { ...t, details: updated };
       })
     );
-  };
+  }, []);
 
   // Edit checklist item text
-  const handleEditDetailItem = (taskId: string, index: number, newText: string) => {
-    setTasks((prev) =>
-      prev.map((t) => {
-        if (t.id !== taskId) return t;
-        const details = t.details || [];
-        const updated = details.map((d, i) => {
-          if (i !== index) return d;
-          const isDone = d.startsWith('[x] ') || d.startsWith('[X] ');
-          const trimmed = newText.trim();
-          return isDone ? `[x] ${trimmed}` : trimmed;
-        });
-        return { ...t, details: updated };
-      })
-    );
-  };
+  const handleEditDetailItem = useCallback(
+    (taskId: string, index: number, newText: string) => {
+      setTasks((prev) =>
+        prev.map((t) => {
+          if (t.id !== taskId) return t;
+          const details = t.details || [];
+          const updated = details.map((d, i) => {
+            if (i !== index) return d;
+            const isDone = d.startsWith('[x] ') || d.startsWith('[X] ');
+            const trimmed = newText.trim();
+            return isDone ? `[x] ${trimmed}` : trimmed;
+          });
+          patchTaskRow(taskId, { details: updated }, 550);
+          return { ...t, details: updated };
+        })
+      );
+    },
+    []
+  );
 
   // Replace checklist details array directly (used for inline Enter new line, Backspace delete, paste split)
-  const handleUpdateDetails = (taskId: string, newDetails: string[]) => {
+  const handleUpdateDetails = useCallback((taskId: string, newDetails: string[]) => {
+    patchTaskRow(taskId, { details: newDetails }, 450);
     setTasks((prev) =>
       prev.map((t) => (t.id === taskId ? { ...t, details: newDetails } : t))
     );
-  };
+  }, []);
 
   // Remove detail bullet
-  const handleRemoveDetailBullet = (taskId: string, index: number) => {
+  const handleRemoveDetailBullet = useCallback((taskId: string, index: number) => {
     setTasks((prev) =>
       prev.map((t) => {
         if (t.id !== taskId) return t;
         const details = t.details || [];
-        return { ...t, details: details.filter((_, i) => i !== index) };
+        const nextDetails = details.filter((_, i) => i !== index);
+        patchTaskRow(taskId, { details: nextDetails }, 250);
+        return { ...t, details: nextDetails };
       })
     );
-  };
+  }, []);
 
-  // Helper: build Mon-Fri weekdays for any year/month
-  const buildWeekdaysForMonth = (year: number, month: number) => {
-    const totalDays = new Date(year, month, 0).getDate();
-    const list: { day: number; dayName: string; taskCount: number }[] = [];
-    for (let d = 1; d <= totalDays; d++) {
-      const dow = new Date(year, month - 1, d).getDay();
-      if (dow === 0 || dow === 6) continue;
-      const taskCount = tasks.filter(
-        (t) => t.year === year && t.month === month && t.day === d
-      ).length;
-      list.push({
-        day: d,
-        dayName: WEEKDAY_NAMES_SHORT[dow],
-        taskCount,
-      });
-    }
-    return list;
-  };
+  // Helper: build Mon-Fri weekdays for any year/month using indexed month query
+  const buildWeekdaysForMonth = useCallback(
+    (year: number, month: number) => {
+      const monthRows =
+        year === selectedYear && month === selectedMonth
+          ? tasks
+          : queryTasksByMonth(year, month);
+      const countsByDay = new Uint16Array(32);
+      for (const t of monthRows) {
+        if (t.day >= 1 && t.day <= 31) countsByDay[t.day]++;
+      }
+
+      const totalDays = new Date(year, month, 0).getDate();
+      const list: { day: number; dayName: string; taskCount: number }[] = [];
+      for (let d = 1; d <= totalDays; d++) {
+        const dow = new Date(year, month - 1, d).getDay();
+        if (dow === 0 || dow === 6) continue;
+        list.push({
+          day: d,
+          dayName: WEEKDAY_NAMES_SHORT[dow],
+          taskCount: countsByDay[d],
+        });
+      }
+      return list;
+    },
+    [selectedYear, selectedMonth, tasks]
+  );
 
   // Helper: build Mon-Fri workweeks starting in any year/month (crossing month-end into next month's weekdays)
   const buildWorkweeksForMonth = (year: number, month: number) => {
     const weeks: {
       label: string;
       periodLabel: string;
+      shortButtonLabel: string;
       startTs: number;
       endTs: number;
     }[] = [];
@@ -1114,32 +1230,40 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
       );
 
       const sm = MONTH_NAMES[currentStart.getMonth()];
+      const smShort = sm.slice(0, 3);
       const sd = currentStart.getDate();
       const sy = currentStart.getFullYear();
 
       const em = MONTH_NAMES[weekEnd.getMonth()];
+      const emShort = em.slice(0, 3);
       const ed = weekEnd.getDate();
       const ey = weekEnd.getFullYear();
 
       let rangeShort = '';
       let periodLabel = '';
+      let shortButtonLabel = '';
       if (sy !== ey) {
         rangeShort = `${sm} ${sd}, ${sy} – ${em} ${ed}, ${ey}`;
         periodLabel = rangeShort;
+        shortButtonLabel = `${smShort} ${sd}, ${sy} – ${emShort} ${ed}, ${ey}`;
       } else if (sm !== em) {
         rangeShort = `${sm} ${sd} – ${em} ${ed}`;
         periodLabel = `${sm} ${sd} – ${em} ${ed}, ${sy}`;
+        shortButtonLabel = `${smShort} ${sd} – ${emShort} ${ed}, ${sy}`;
       } else if (sd === ed) {
         rangeShort = `${sm} ${sd}`;
         periodLabel = `${sm} ${sd}, ${sy}`;
+        shortButtonLabel = `${smShort} ${sd}, ${sy}`;
       } else {
         rangeShort = `${sm} ${sd}–${ed}`;
         periodLabel = `${sm} ${sd}–${ed}, ${sy}`;
+        shortButtonLabel = `${smShort} ${sd}–${ed}, ${sy}`;
       }
 
       weeks.push({
         label: `Week ${weeks.length + 1} (${rangeShort})`,
         periodLabel,
+        shortButtonLabel,
         startTs: new Date(sy, currentStart.getMonth(), sd).getTime(),
         endTs: new Date(ey, weekEnd.getMonth(), ed).getTime(),
       });
@@ -1202,6 +1326,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     setDownloadWeekIdx(matchingWeek >= 0 ? matchingWeek : 0);
     setDownloadScope(selectedDay === 'all' ? 'monthly' : 'daily');
     setDownloadFeedback(null);
+    setIsDownloadCalendarOpen(false);
     setIsExportOpen(true);
   };
 
@@ -1221,7 +1346,20 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
       endTs: new Date(downloadYear, downloadMonth - 1, lastWeekday).getTime(),
     };
 
-    const filtered = tasks
+    const candidateRows: TaskRecord[] =
+      downloadScope === 'weekly'
+        ? (() => {
+            const s = new Date(safeWeek.startTs);
+            const e = new Date(safeWeek.endTs);
+            const sIso = `${s.getFullYear()}-${String(s.getMonth() + 1).padStart(2, '0')}-${String(s.getDate()).padStart(2, '0')}`;
+            const eIso = `${e.getFullYear()}-${String(e.getMonth() + 1).padStart(2, '0')}-${String(e.getDate()).padStart(2, '0')}`;
+            return queryTasksByDateRange(sIso, eIso);
+          })()
+        : downloadYear === selectedYear && downloadMonth === selectedMonth
+        ? tasks
+        : queryTasksByMonth(downloadYear, downloadMonth);
+
+    const filtered = candidateRows
       .filter((t) => {
         const dObj = new Date(t.year, t.month - 1, t.day);
         const dow = dObj.getDay();
@@ -1464,89 +1602,31 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
           </div>
         </div>
 
-        {/* Band 2: Full-Width Controls Toolbar (Month/Date/Year left, Download actions right) */}
+        {/* Band 2: Full-Width Controls Toolbar (Left: Year + Interactive Calendar Picker | Right: Download Report, Weekly School Report, Intern Turnover) */}
         <div className="bg-[#FDFBF6]">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:flex-nowrap items-stretch lg:items-center justify-between gap-2.5 lg:gap-3">
-            {/* Left Group: Responsive Month, Date, Year Dropdowns */}
-            <div className="grid grid-cols-2 sm:grid-cols-12 lg:flex lg:flex-1 lg:min-w-0 items-center gap-2 sm:gap-2.5 text-xs">
-              {/* Month Dropdown */}
-              <label className="col-span-1 sm:col-span-4 lg:flex-[1.1] lg:min-w-[175px] min-w-0 inline-flex items-center gap-1.5 sm:gap-2 bg-white border border-[#D8C17E] hover:border-[#C9A227] focus-within:ring-2 focus-within:ring-[#C9A227]/25 rounded-lg px-2.5 sm:px-3 py-1.5 cursor-pointer shadow-2xs transition-colors">
-                <Calendar className="w-3.5 h-3.5 text-[#B5891C] shrink-0" />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0 hidden sm:inline">
-                  Month:
-                </span>
-                <select
-                  aria-label="Select Month"
-                  value={selectedMonth}
-                  onChange={(e) => {
-                    const nextMonth = Number(e.target.value);
-                    setSelectedMonth(nextMonth);
-                    setSelectedDay('all');
-                    const firstWeekday =
-                      Array.from(
-                        { length: new Date(selectedYear, nextMonth, 0).getDate() },
-                        (_, i) => i + 1
-                      ).find((d) => {
-                        const dow = new Date(selectedYear, nextMonth - 1, d).getDay();
-                        return dow !== 0 && dow !== 6;
-                      }) || 1;
-                    setEntryDay(firstWeekday);
-                  }}
-                  className="flex-1 min-w-0 w-full bg-transparent font-display font-bold text-zinc-950 cursor-pointer focus:outline-hidden pr-1"
-                >
-                  {MONTH_NAMES.map((mName, idx) => (
-                    <option key={mName} value={idx + 1} className="bg-white text-zinc-950">
-                      {mName}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              {/* Date Dropdown (All Days + e.g. November 1 (Sunday) .. November 30 (Monday)) */}
-              <label className="col-span-2 order-3 sm:order-none sm:col-span-5 lg:flex-[1.75] lg:min-w-[235px] min-w-0 inline-flex items-center gap-2 bg-white border border-[#D8C17E] hover:border-[#C9A227] focus-within:ring-2 focus-within:ring-[#C9A227]/25 rounded-lg px-2.5 sm:px-3 py-1.5 cursor-pointer shadow-2xs transition-colors">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0">
-                  Date:
-                </span>
-                <select
-                  aria-label="Select Date"
-                  value={selectedDay === 'all' ? 'all' : String(selectedDay)}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    if (val === 'all') {
-                      setSelectedDay('all');
-                    } else {
-                      const dayNum = Number(val);
-                      setSelectedDay(dayNum);
-                      setEntryDay(dayNum);
-                    }
-                  }}
-                  className="flex-1 min-w-0 w-full bg-transparent font-display font-bold text-[#8A650C] cursor-pointer focus:outline-hidden pr-1"
-                >
-                  <option value="all" className="bg-white text-zinc-950 font-semibold">
-                    All Days
-                  </option>
-                  {calendarDays.map((item) => (
-                    <option
-                      key={item.day}
-                      value={item.day}
-                      className="bg-white text-zinc-950"
-                    >
-                      {MONTH_NAMES[selectedMonth - 1]} {item.day} ({item.dayFullName})
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              {/* Year Dropdown */}
-              <label className="col-span-1 sm:col-span-3 lg:flex-[0.75] lg:min-w-[120px] min-w-0 inline-flex items-center gap-1.5 sm:gap-2 bg-white border border-[#D8C17E] hover:border-[#C9A227] focus-within:ring-2 focus-within:ring-[#C9A227]/25 rounded-lg px-2.5 sm:px-3 py-1.5 cursor-pointer shadow-2xs transition-colors">
+            {/* Left Group: Two-Part Year Selector + Interactive Date / Calendar Picker */}
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-2.5 text-xs min-w-0">
+              {/* 1. Far Left: Year Selector (YEAR: 2026) */}
+              <label className="inline-flex items-center gap-1.5 bg-white border border-[#D8C17E] hover:border-[#C9A227] focus-within:ring-2 focus-within:ring-[#C9A227]/25 rounded-full px-3 py-1.5 cursor-pointer shadow-2xs transition-colors shrink-0">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0">
                   Year:
                 </span>
                 <select
                   aria-label="Select Year"
                   value={selectedYear}
-                  onChange={(e) => setSelectedYear(Number(e.target.value))}
-                  className="flex-1 min-w-0 w-full bg-transparent font-mono font-bold text-zinc-950 cursor-pointer focus:outline-hidden pr-1"
+                  onChange={(e) => {
+                    const nextYear = Number(e.target.value);
+                    setSelectedYear(nextYear);
+                    if (selectedDay !== 'all') {
+                      const maxDays = new Date(nextYear, selectedMonth, 0).getDate();
+                      if (selectedDay > maxDays) {
+                        setSelectedDay(maxDays);
+                        setEntryDay(maxDays);
+                      }
+                    }
+                  }}
+                  className="bg-transparent font-mono font-bold text-zinc-950 cursor-pointer focus:outline-hidden pr-1"
                 >
                   {availableYears.map((yr) => (
                     <option key={yr} value={yr} className="bg-white text-zinc-950">
@@ -1555,27 +1635,282 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   ))}
                 </select>
               </label>
+
+              {/* 2. Next to Year: Single Interactive Date / Calendar Picker Button + Popover */}
+              <div ref={calendarPopoverRef} className="relative flex-1 sm:flex-initial min-w-0">
+                <button
+                  type="button"
+                  onClick={() => setIsCalendarOpen((prev) => !prev)}
+                  aria-expanded={isCalendarOpen}
+                  aria-label="Open calendar date picker"
+                  className={`w-full sm:w-auto inline-flex items-center justify-between gap-2 bg-white border rounded-full px-3.5 py-1.5 cursor-pointer shadow-2xs transition-all ${
+                    isCalendarOpen
+                      ? 'border-[#C9A227] ring-2 ring-[#C9A227]/25'
+                      : 'border-[#D8C17E] hover:border-[#C9A227]'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2 min-w-0">
+                    <Calendar className="w-3.5 h-3.5 text-[#B5891C] shrink-0" />
+                    <span className="font-display font-bold text-zinc-950 truncate">
+                      {selectedDay === 'all' ? (
+                        <>
+                          {MONTH_NAMES[selectedMonth - 1]}{' '}
+                          <span className="text-[#8A650C]">— All Days</span>
+                        </>
+                      ) : (
+                        <>
+                          {MONTH_NAMES[selectedMonth - 1]} {selectedDay}{' '}
+                          <span className="text-[#8A650C]">
+                            ({calendarDays.find((c) => c.day === selectedDay)?.dayFullName || ''})
+                          </span>
+                        </>
+                      )}
+                    </span>
+                  </span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-zinc-500 shrink-0 transition-transform duration-150 ${
+                      isCalendarOpen ? 'rotate-180 text-[#8A650C]' : ''
+                    }`}
+                  />
+                </button>
+
+                {/* Interactive Calendar Popover */}
+                {isCalendarOpen && (
+                  <div className="absolute left-0 top-full mt-2 z-50 w-[310px] sm:w-[332px] max-w-[calc(100vw-1.5rem)] rounded-2xl bg-white border border-[#D8C17E] shadow-[0_14px_38px_rgba(18,19,22,0.18)] p-3.5 text-xs">
+                    {/* Month & Year Navigation Header */}
+                    <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#EFE6CA]">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          let nextMonth = selectedMonth - 1;
+                          let nextYear = selectedYear;
+                          if (nextMonth < 1) {
+                            nextMonth = 12;
+                            if (availableYears.includes(selectedYear - 1)) {
+                              nextYear = selectedYear - 1;
+                              setSelectedYear(nextYear);
+                            }
+                          }
+                          setSelectedMonth(nextMonth);
+                          if (selectedDay !== 'all') {
+                            const maxD = new Date(nextYear, nextMonth, 0).getDate();
+                            if (selectedDay > maxD) {
+                              setSelectedDay(maxD);
+                              setEntryDay(maxD);
+                            }
+                          }
+                        }}
+                        className="p-1.5 rounded-lg hover:bg-[#FAF5E4] text-zinc-700 hover:text-zinc-950 transition-colors cursor-pointer"
+                        aria-label="Previous month"
+                        title="Previous month"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+
+                      <div className="flex items-center gap-1.5 font-display font-bold text-sm text-zinc-950">
+                        <span>{MONTH_NAMES[selectedMonth - 1]}</span>
+                        <span className="text-[#8A650C] font-mono">{selectedYear}</span>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          let nextMonth = selectedMonth + 1;
+                          let nextYear = selectedYear;
+                          if (nextMonth > 12) {
+                            nextMonth = 1;
+                            if (availableYears.includes(selectedYear + 1)) {
+                              nextYear = selectedYear + 1;
+                              setSelectedYear(nextYear);
+                            }
+                          }
+                          setSelectedMonth(nextMonth);
+                          if (selectedDay !== 'all') {
+                            const maxD = new Date(nextYear, nextMonth, 0).getDate();
+                            if (selectedDay > maxD) {
+                              setSelectedDay(maxD);
+                              setEntryDay(maxD);
+                            }
+                          }
+                        }}
+                        className="p-1.5 rounded-lg hover:bg-[#FAF5E4] text-zinc-700 hover:text-zinc-950 transition-colors cursor-pointer"
+                        aria-label="Next month"
+                        title="Next month"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    {/* Weekday Headers (Sun–Sat) */}
+                    <div className="grid grid-cols-7 gap-1 mb-1.5 text-center">
+                      {WEEKDAY_NAMES_SHORT.map((dayLbl, idx) => {
+                        const isWknd = idx === 0 || idx === 6;
+                        return (
+                          <div
+                            key={dayLbl}
+                            className={`text-[10px] font-bold uppercase tracking-wider py-0.5 ${
+                              isWknd ? 'text-zinc-400' : 'text-zinc-500'
+                            }`}
+                          >
+                            {dayLbl}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Calendar Days Grid (1..30/31) — Solid Gold for Real-Time Today, Light Gold for Logged Tasks, Ring for Other Selected Date (No Dots) */}
+                    <div className="grid grid-cols-7 gap-1">
+                      {Array.from({
+                        length: new Date(selectedYear, selectedMonth - 1, 1).getDay(),
+                      }).map((_, idx) => (
+                        <div key={`cal-empty-${idx}`} className="h-8" />
+                      ))}
+
+                      {calendarDays.map((item) => {
+                        const isRealToday =
+                          selectedYear === todayYear &&
+                          selectedMonth === todayMonth &&
+                          item.day === todayDay;
+                        const isSelected = selectedDay === item.day;
+                        const hasLogs = item.taskCount > 0;
+                        return (
+                          <button
+                            key={item.day}
+                            type="button"
+                            onClick={() => {
+                              setSelectedDay(item.day);
+                              setEntryDay(item.day);
+                              setIsCalendarOpen(false);
+                            }}
+                            title={
+                              isRealToday
+                                ? `Today · ${MONTH_NAMES[selectedMonth - 1]} ${item.day}, ${selectedYear} (${item.dayFullName})${
+                                    hasLogs
+                                      ? ` · ${item.taskCount} task${item.taskCount === 1 ? '' : 's'} logged`
+                                      : ''
+                                  }`
+                                : hasLogs
+                                ? `${MONTH_NAMES[selectedMonth - 1]} ${item.day}, ${selectedYear} (${item.dayFullName}) · ${item.taskCount} task${item.taskCount === 1 ? '' : 's'} logged`
+                                : `${MONTH_NAMES[selectedMonth - 1]} ${item.day}, ${selectedYear} (${item.dayFullName})`
+                            }
+                            className={`relative h-8 rounded-lg text-[11px] font-mono flex items-center justify-center transition-all cursor-pointer ${
+                              isRealToday
+                                ? `bg-gradient-to-b from-[#E2C267] via-[#CCA43B] to-[#B5891C] text-zinc-950 font-bold shadow-xs ${
+                                    isSelected
+                                      ? 'ring-2 ring-zinc-950'
+                                      : 'ring-1 ring-[#8A650C]/50 hover:brightness-105'
+                                  }`
+                                : isSelected
+                                ? `${
+                                    hasLogs
+                                      ? 'bg-[#FFF6D6] text-zinc-950'
+                                      : 'bg-[#FAF5E4] text-zinc-950'
+                                  } font-bold ring-2 ring-[#121316] border border-[#C9A227]`
+                                : hasLogs
+                                ? 'bg-[#FFF6D6] hover:bg-[#F5E4AE] text-[#7A5908] font-semibold border border-[#E5C975]/75'
+                                : item.isWeekend
+                                ? 'text-zinc-400 hover:bg-zinc-100'
+                                : 'text-zinc-700 hover:bg-[#FAF5E4] hover:text-zinc-950'
+                            }`}
+                          >
+                            <span className="leading-none">{item.day}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Legend strip (Solid Gold = Today, Light Gold = Dates with logged tasks) */}
+                    <div className="mt-2.5 pt-2 border-t border-[#EFE6CA] flex flex-wrap items-center justify-between gap-2 text-[10px] text-zinc-600">
+                      <div className="flex items-center gap-3">
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-[4px] bg-gradient-to-b from-[#E2C267] to-[#B5891C] border border-[#8A650C]/45 inline-block shrink-0" />
+                          <span className="font-semibold text-zinc-800">Today</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-[4px] bg-[#FFF6D6] border border-[#E5C975] inline-block shrink-0" />
+                          <span>Dates with logged tasks</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Footer Quick-Select Actions: "All Days (Whole Month)" + "Today" */}
+                    <div className="mt-2.5 pt-2.5 border-t border-[#EFE6CA] flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedDay('all');
+                          setIsCalendarOpen(false);
+                        }}
+                        className={`flex-1 py-1.5 px-3 rounded-xl font-display font-bold text-[11px] transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                          selectedDay === 'all'
+                            ? 'bg-[#121316] text-[#F2D379] border border-[#C9A227] shadow-xs'
+                            : 'bg-[#FFFBEA] hover:bg-[#F7EBC7] text-[#8A650C] border border-[#D9C27C]'
+                        }`}
+                      >
+                        <Calendar className="w-3.5 h-3.5 shrink-0" />
+                        <span>All Days (Whole Month)</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const now = new Date();
+                          setRealTimeNow(now);
+                          const yr = now.getFullYear();
+                          const mo = now.getMonth() + 1;
+                          const dy = now.getDate();
+                          setSelectedYear(yr);
+                          setSelectedMonth(mo);
+                          setSelectedDay(dy);
+                          setEntryDay(dy);
+                          setIsCalendarOpen(false);
+                        }}
+                        className={`py-1.5 px-3 rounded-xl font-bold text-[11px] border transition-colors cursor-pointer shrink-0 ${
+                          selectedYear === todayYear &&
+                          selectedMonth === todayMonth &&
+                          selectedDay === todayDay
+                            ? 'bg-gradient-to-b from-[#E2C267] to-[#B5891C] text-zinc-950 border-[#8A650C]/50 shadow-2xs'
+                            : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border-zinc-200/90'
+                        }`}
+                        title="Jump to today's real-time date"
+                      >
+                        Today
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
-            {/* Right Group: Download Report & Weekly School Report (Side-by-Side) */}
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
+            {/* Right Group: Download Report, Weekly School Report, and Intern Turnover (Single Clean Row) */}
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
                 onClick={openDownloadModal}
-                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold bg-gradient-to-b from-[#E2C267] via-[#CCA43B] to-[#B5891C] hover:brightness-105 text-zinc-950 rounded-full transition-all duration-150 shadow-[0_3px_12px_rgba(181,137,28,0.28)] ring-1 ring-[#B5891C]/40 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold bg-gradient-to-b from-[#E2C267] via-[#CCA43B] to-[#B5891C] hover:brightness-105 text-zinc-950 rounded-full transition-all duration-150 shadow-[0_3px_12px_rgba(181,137,28,0.28)] ring-1 ring-[#B5891C]/40 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5 text-zinc-950 stroke-[2.25] shrink-0" />
-                <span className="truncate">Download Report</span>
+                <span>Download Report</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsSchoolReportOpen(true)}
-                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold bg-[#121316] hover:bg-zinc-800 text-[#F2D379] border border-[#C9A227]/75 rounded-full transition-all duration-150 shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold bg-[#121316] hover:bg-zinc-800 text-[#F2D379] border border-[#C9A227]/75 rounded-full transition-all duration-150 shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
                 title="Open Weekly School Report pop-up per intern (Word & PDF)"
               >
                 <GraduationCap className="w-3.5 h-3.5 text-[#E5C158] shrink-0" />
-                <span className="truncate">Weekly School Report</span>
+                <span>Weekly School Report</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsTurnoverViewOpen(true)}
+                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold bg-[#121316] hover:bg-zinc-800 text-[#F2D379] border border-[#C9A227]/75 rounded-full transition-all duration-150 shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
+                title="Compile, edit, and export formal intern handover turnover documents"
+              >
+                <ClipboardCheck className="w-3.5 h-3.5 text-[#E5C158] shrink-0" />
+                <span>Intern Turnover</span>
               </button>
             </div>
           </div>
@@ -1588,21 +1923,31 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         <div className="grid grid-cols-2 lg:grid-cols-12 items-stretch gap-3 sm:gap-4 text-xs">
           {/* KPI 1: Total Listings */}
           <div className="col-span-1 lg:col-span-3 rounded-[18px] border border-[#D8C17E] bg-[#E7E9ED] p-[3px] shadow-[0_6px_22px_rgba(15,23,42,0.06)] flex">
-            <div className="flex-1 rounded-[14px] bg-white px-3.5 py-3 sm:px-5 sm:py-4 flex items-center justify-between gap-2 sm:gap-3 min-w-0">
-              <div className="space-y-0.5 sm:space-y-1 min-w-0">
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="w-1.5 h-3.5 sm:h-4 rounded-full bg-gradient-to-b from-[#E5C25C] to-[#A67B13] shrink-0" />
-                  <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-zinc-950 truncate">
-                    Total Listings
+            <div className="flex-1 rounded-[14px] bg-white px-3.5 py-3 sm:px-5 sm:py-3.5 flex flex-col justify-between gap-2.5 min-w-0">
+              <div className="flex items-center justify-between gap-2 sm:gap-3 min-w-0">
+                <div className="space-y-0.5 min-w-0">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
+                    <span className="w-1.5 h-3.5 sm:h-4 rounded-full bg-gradient-to-b from-[#E5C25C] to-[#A67B13] shrink-0" />
+                    <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-zinc-950 truncate">
+                      Total Listings
+                    </span>
+                  </div>
+                  <span className="text-[11px] sm:text-xs text-zinc-500 block pl-3 sm:pl-3.5 truncate">
+                    {MONTH_NAMES[selectedMonth - 1]} {selectedYear}
                   </span>
                 </div>
-                <span className="text-[11px] sm:text-xs text-zinc-500 block pl-3 sm:pl-3.5 truncate">
-                  {MONTH_NAMES[selectedMonth - 1]} {selectedYear}
-                </span>
+                <div className="min-w-[44px] h-[40px] sm:min-w-[58px] sm:h-[50px] px-2 sm:px-3 rounded-xl sm:rounded-2xl bg-[#FFFBEA] border border-[#D9C27C] flex items-center justify-center shrink-0">
+                  <span className="text-lg sm:text-2xl font-display font-bold tabular-nums text-[#8F680C]">
+                    {monthStats.listings}
+                  </span>
+                </div>
               </div>
-              <div className="min-w-[44px] h-[40px] sm:min-w-[58px] sm:h-[50px] px-2 sm:px-3 rounded-xl sm:rounded-2xl bg-[#FFFBEA] border border-[#D9C27C] flex items-center justify-center shrink-0">
-                <span className="text-lg sm:text-2xl font-display font-bold tabular-nums text-[#8F680C]">
-                  {monthStats.listings}
+              <div className="pt-2 border-t border-zinc-200/75 flex items-center min-w-0">
+                <span
+                  className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-500 block pl-3 sm:pl-3.5 truncate leading-tight"
+                  title={`Top Lister (${MONTH_NAMES[selectedMonth - 1]} ${selectedYear}): ${monthStats.topListerLabel}`}
+                >
+                  TOP LISTER: <strong className="font-bold text-[#8A650C]">{monthStats.topListerLabel}</strong>
                 </span>
               </div>
             </div>
@@ -1610,21 +1955,31 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
 
           {/* KPI 2: Total Inquiries */}
           <div className="col-span-1 lg:col-span-3 rounded-[18px] border border-[#D8C17E] bg-[#E7E9ED] p-[3px] shadow-[0_6px_22px_rgba(15,23,42,0.06)] flex">
-            <div className="flex-1 rounded-[14px] bg-white px-3.5 py-3 sm:px-5 sm:py-4 flex items-center justify-between gap-2 sm:gap-3 min-w-0">
-              <div className="space-y-0.5 sm:space-y-1 min-w-0">
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="w-1.5 h-3.5 sm:h-4 rounded-full bg-gradient-to-b from-[#E5C25C] to-[#A67B13] shrink-0" />
-                  <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-zinc-950 truncate">
-                    Total Inquiries
+            <div className="flex-1 rounded-[14px] bg-white px-3.5 py-3 sm:px-5 sm:py-3.5 flex flex-col justify-between gap-2.5 min-w-0">
+              <div className="flex items-center justify-between gap-2 sm:gap-3 min-w-0">
+                <div className="space-y-0.5 min-w-0">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
+                    <span className="w-1.5 h-3.5 sm:h-4 rounded-full bg-gradient-to-b from-[#E5C25C] to-[#A67B13] shrink-0" />
+                    <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-zinc-950 truncate">
+                      Total Inquiries
+                    </span>
+                  </div>
+                  <span className="text-[11px] sm:text-xs text-zinc-500 block pl-3 sm:pl-3.5 truncate">
+                    {MONTH_NAMES[selectedMonth - 1]} {selectedYear}
                   </span>
                 </div>
-                <span className="text-[11px] sm:text-xs text-zinc-500 block pl-3 sm:pl-3.5 truncate">
-                  {MONTH_NAMES[selectedMonth - 1]} {selectedYear}
-                </span>
+                <div className="min-w-[44px] h-[40px] sm:min-w-[58px] sm:h-[50px] px-2 sm:px-3 rounded-xl sm:rounded-2xl bg-[#FFFBEA] border border-[#D9C27C] flex items-center justify-center shrink-0">
+                  <span className="text-lg sm:text-2xl font-display font-bold tabular-nums text-[#8F680C]">
+                    {monthStats.inquiries}
+                  </span>
+                </div>
               </div>
-              <div className="min-w-[44px] h-[40px] sm:min-w-[58px] sm:h-[50px] px-2 sm:px-3 rounded-xl sm:rounded-2xl bg-[#FFFBEA] border border-[#D9C27C] flex items-center justify-center shrink-0">
-                <span className="text-lg sm:text-2xl font-display font-bold tabular-nums text-[#8F680C]">
-                  {monthStats.inquiries}
+              <div className="pt-2 border-t border-zinc-200/75 flex items-center min-w-0">
+                <span
+                  className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-500 block pl-3 sm:pl-3.5 truncate leading-tight"
+                  title={`Top Inquirer (${MONTH_NAMES[selectedMonth - 1]} ${selectedYear}): ${monthStats.topInquirerLabel}`}
+                >
+                  TOP INQUIRER: <strong className="font-bold text-[#8A650C]">{monthStats.topInquirerLabel}</strong>
                 </span>
               </div>
             </div>
@@ -1640,16 +1995,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 </span>
 
                 <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setIsTurnoverViewOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold bg-[#121316] hover:bg-zinc-800 text-[#F2D379] border border-[#C9A227]/75 rounded-full transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
-                    title="Compile, edit, and export formal intern handover turnover documents"
-                  >
-                    <ClipboardCheck className="w-3 h-3 text-[#E5C158]" />
-                    <span>Intern Turnover</span>
-                  </button>
-
                   <button
                     type="button"
                     onClick={() => setIsManageRosterOpen(true)}
@@ -1729,12 +2074,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                     {/* Multi-Select Active Interns Dropdown Checklist */}
                     {isInternPickerOpen && selectedDay !== 'all' && (
                       <div className="absolute left-0 right-0 top-full mt-2 z-40 w-full rounded-2xl border border-[#D8C17E] bg-white shadow-[0_14px_36px_rgba(15,23,42,0.14)] overflow-hidden">
-                        {/* Picker Header: Select All / Clear */}
+                        {/* Picker Header: Steady Label on Left + Select All / Clear on Right */}
                         <div className="px-3 py-2 bg-[#FAF8F2] border-b border-zinc-200 flex items-center justify-between gap-2 text-[11px]">
                           <span className="font-semibold text-zinc-700 truncate">
-                            {selectedInternsToAdd.length > 0
-                              ? `${selectedInternsToAdd.length} selected`
-                              : `Active Interns (${selectableRosterInterns.length} available)`}
+                            Active Interns ({selectableRosterInterns.length} available)
                           </span>
                           <div className="flex items-center gap-2 shrink-0">
                             <button
@@ -1752,18 +2095,15 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                             >
                               Select All
                             </button>
-                            {selectedInternsToAdd.length > 0 && (
-                              <>
-                                <span className="text-zinc-300">|</span>
-                                <button
-                                  type="button"
-                                  onClick={() => setSelectedInternsToAdd([])}
-                                  className="font-semibold text-zinc-500 hover:text-rose-600 cursor-pointer"
-                                >
-                                  Clear
-                                </button>
-                              </>
-                            )}
+                            <span className="text-zinc-300">|</span>
+                            <button
+                              type="button"
+                              disabled={selectedInternsToAdd.length === 0}
+                              onClick={() => setSelectedInternsToAdd([])}
+                              className="font-semibold text-zinc-500 hover:text-zinc-900 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                            >
+                              Clear
+                            </button>
                           </div>
                         </div>
 
@@ -1774,81 +2114,22 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                               const clean = name.trim().toUpperCase();
                               const isAlreadyPresent = presentOnTargetDaySet.has(clean);
                               const isChecked = selectedInternsToAdd.includes(clean);
-                              const isConfirmingRemove = confirmRemovePickerName === clean;
 
                               if (isAlreadyPresent) {
-                                if (isConfirmingRemove) {
-                                  return (
-                                    <div
-                                      key={clean}
-                                      className="flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-lg border border-rose-300 bg-rose-50 text-rose-900 text-left text-[11px] transition-all"
-                                    >
-                                      <span className="text-[10px] font-bold text-rose-800 truncate">
-                                        Remove {clean}?
-                                      </span>
-                                      <div className="flex items-center gap-1 shrink-0">
-                                        <button
-                                          type="button"
-                                          onClick={() =>
-                                            handleRemovePersonFromDay(
-                                              clean,
-                                              selectedYear,
-                                              selectedMonth,
-                                              activeTargetDay
-                                            )
-                                          }
-                                          className="px-1.5 py-0.5 rounded bg-rose-600 hover:bg-rose-700 text-white text-[9px] font-bold cursor-pointer"
-                                        >
-                                          Yes
-                                        </button>
-                                        <button
-                                          type="button"
-                                          onClick={() => setConfirmRemovePickerName(null)}
-                                          className="px-1.5 py-0.5 rounded bg-white hover:bg-zinc-100 text-zinc-700 border border-zinc-200 text-[9px] font-semibold cursor-pointer"
-                                        >
-                                          No
-                                        </button>
-                                      </div>
-                                    </div>
-                                  );
-                                }
-
                                 return (
-                                  <button
+                                  <div
                                     key={clean}
-                                    type="button"
-                                    onClick={() => {
-                                      if (
-                                        hasPersonLoggedWork(
-                                          clean,
-                                          selectedYear,
-                                          selectedMonth,
-                                          activeTargetDay
-                                        )
-                                      ) {
-                                        setConfirmRemovePickerName(clean);
-                                      } else {
-                                        handleRemovePersonFromDay(
-                                          clean,
-                                          selectedYear,
-                                          selectedMonth,
-                                          activeTargetDay
-                                        );
-                                      }
-                                    }}
-                                    className="flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg border border-emerald-200/80 bg-emerald-50/45 hover:border-rose-300 hover:bg-rose-50/50 text-zinc-700 text-left text-[11px] transition-all cursor-pointer group/added"
-                                    title={`Click to uncheck and remove ${clean} from this day's list`}
+                                    aria-disabled="true"
+                                    title={`${clean} is already added to this day's list`}
+                                    className="flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg border border-zinc-200/70 bg-zinc-100/75 text-zinc-400 text-left text-[11px] cursor-not-allowed select-none"
                                   >
                                     <span className="flex items-center gap-1.5 min-w-0">
-                                      <span className="w-3.5 h-3.5 rounded flex items-center justify-center shrink-0 border bg-emerald-600 border-emerald-600 text-white group-hover/added:bg-rose-500 group-hover/added:border-rose-500 transition-colors">
+                                      <span className="w-3.5 h-3.5 rounded flex items-center justify-center shrink-0 border bg-zinc-200 border-zinc-300 text-zinc-400">
                                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                                       </span>
                                       <span className="truncate font-medium">{clean}</span>
                                     </span>
-                                    <span className="text-[9px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-1.5 py-0.5 rounded-full shrink-0">
-                                      Added
-                                    </span>
-                                  </button>
+                                  </div>
                                 );
                               }
 
@@ -1896,23 +2177,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                             </div>
                           )}
                         </div>
-
-                        {/* Quick Batch Confirm Footer */}
-                        {selectedInternsToAdd.length > 0 && (
-                          <div className="px-3 py-2 bg-[#FAF8F2] border-t border-zinc-200 flex items-center justify-between gap-2">
-                            <span className="text-[10px] text-zinc-600 truncate">
-                              {selectedInternsToAdd.join(', ')}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => handleAddPersons(selectedInternsToAdd)}
-                              className="px-3 py-1 text-[11px] font-bold rounded-full shrink-0 flex items-center gap-1 cursor-pointer bg-gradient-to-b from-[#E2C267] via-[#CCA43B] to-[#B5891C] hover:brightness-105 text-zinc-950 shadow-xs"
-                            >
-                              <Plus className="w-3 h-3 stroke-[2.5]" />
-                              <span>Add {selectedInternsToAdd.length} Selected</span>
-                            </button>
-                          </div>
-                        )}
                       </div>
                     )}
                   </div>
@@ -2059,196 +2323,552 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         initialDay={selectedDay}
       />
 
-      {/* Download Report Modal (Obsidian & Gold Header + Crisp White Body · Mon-Fri · Built-in Month & Year) */}
+      {/* Download Report Modal (Obsidian & Gold Header + Crisp White Body · Compact Two-Column Row + Floating Calendar Popover) */}
       {isExportOpen && (
         <div
           className="fixed inset-0 z-50 bg-zinc-950/55 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setIsExportOpen(false);
+            if (e.target === e.currentTarget) {
+              setIsDownloadCalendarOpen(false);
+              setIsExportOpen(false);
+            }
           }}
         >
           <div className="rounded-[18px] border border-[#D8C17E] bg-[#E7E9ED] p-[3px] shadow-2xl max-w-lg w-full text-zinc-900">
-            <div className="bg-white rounded-[14px] overflow-hidden flex flex-col max-h-[92dvh]">
-            <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#F7E297] to-[#8A640D] shrink-0" />
-            <div className="px-4 sm:px-5 py-3 sm:py-3.5 bg-obsidian-luxury border-b-2 border-[#D4AF37] flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#F7E192] to-[#C29720] text-zinc-950 flex items-center justify-center shrink-0">
-                  <Download className="w-3.5 h-3.5 stroke-[2.25]" />
+            <div className="bg-white rounded-[14px] flex flex-col">
+              <div className="rounded-t-[14px] overflow-hidden shrink-0">
+                <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#F7E297] to-[#8A640D]" />
+                <div className="px-4 sm:px-5 py-3 sm:py-3.5 bg-obsidian-luxury border-b-2 border-[#D4AF37] flex items-center justify-between">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#F7E192] to-[#C29720] text-zinc-950 flex items-center justify-center shrink-0">
+                      <Download className="w-3.5 h-3.5 stroke-[2.25]" />
+                    </div>
+                    <span className="font-display font-bold text-xs tracking-wider text-[#F5DC86] uppercase truncate">
+                      Download Progress Report
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => {
+                      setIsDownloadCalendarOpen(false);
+                      setIsExportOpen(false);
+                    }}
+                    className="text-zinc-400 hover:text-white cursor-pointer transition-colors shrink-0 ml-2"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
-                <span className="font-display font-bold text-xs tracking-wider text-[#F5DC86] uppercase truncate">
-                  Download Progress Report
-                </span>
               </div>
-              <button
-                onClick={() => setIsExportOpen(false)}
-                className="text-zinc-400 hover:text-white cursor-pointer transition-colors shrink-0 ml-2"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
 
-            <div className="p-4 sm:p-5 space-y-4 text-xs overflow-y-auto">
-              {/* Coverage Scope Selection */}
-              <div className="space-y-2">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-700">
-                  Select Report Coverage
-                </label>
-                <div className="grid grid-cols-3 gap-1.5 bg-[#FAF8F2] border border-zinc-300 p-1 rounded-xl">
-                  {(
-                    [
-                      { key: 'daily', label: 'Selected Day' },
-                      { key: 'weekly', label: 'Weekly' },
-                      { key: 'monthly', label: 'Monthly' },
-                    ] as const
-                  ).map((opt) => {
-                    const active = downloadScope === opt.key;
-                    return (
-                      <button
-                        key={opt.key}
-                        type="button"
-                        onClick={() => {
-                          setDownloadScope(opt.key);
-                          setDownloadFeedback(null);
-                        }}
-                        className={`py-2 px-1.5 sm:px-3 rounded-lg font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${
-                          active
-                            ? 'bg-[#121317] text-[#F5DC86] shadow-xs ring-1 ring-[#D4AF37]/60'
-                            : 'text-zinc-700 hover:text-zinc-950 hover:bg-white'
-                        }`}
+              <div className="p-4 sm:p-5 space-y-3.5 text-xs">
+                {/* Coverage Scope Selection */}
+                <div className="space-y-1.5">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-700">
+                    Select Report Coverage
+                  </label>
+                  <div className="grid grid-cols-3 gap-1.5 bg-[#FAF8F2] border border-zinc-300 p-1 rounded-xl">
+                    {(
+                      [
+                        { key: 'daily', label: 'Selected Day' },
+                        { key: 'weekly', label: 'Weekly' },
+                        { key: 'monthly', label: 'Monthly' },
+                      ] as const
+                    ).map((opt) => {
+                      const active = downloadScope === opt.key;
+                      return (
+                        <button
+                          key={opt.key}
+                          type="button"
+                          onClick={() => {
+                            setDownloadScope(opt.key);
+                            setIsDownloadCalendarOpen(false);
+                            setDownloadFeedback(null);
+                          }}
+                          className={`py-2 px-1.5 sm:px-3 rounded-lg font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${
+                            active
+                              ? 'bg-[#121317] text-[#F5DC86] shadow-xs ring-1 ring-[#D4AF37]/60'
+                              : 'text-zinc-700 hover:text-zinc-950 hover:bg-white'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Two-Column Dropdown Row Below the Tabs: YEAR (Left) + DATE / WEEK / MONTH (Right) */}
+                <div className="grid grid-cols-12 gap-2.5">
+                  {/* Left Card: YEAR */}
+                  <div className="col-span-4 bg-[#FAF8F2] border border-zinc-200/90 rounded-xl px-3 py-2 flex flex-col justify-between gap-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                      Year
+                    </span>
+                    <select
+                      aria-label="Download report year"
+                      value={downloadYear}
+                      onChange={(e) =>
+                        handleDownloadPeriodChange(Number(e.target.value), downloadMonth)
+                      }
+                      className="w-full bg-white border border-zinc-300 hover:border-[#C59B22] rounded-lg px-2 py-1.5 font-mono font-bold text-zinc-950 text-xs cursor-pointer focus:outline-hidden focus:border-[#C59B22]"
+                    >
+                      {availableYears.map((yr) => (
+                        <option key={yr} value={yr} className="bg-white text-zinc-950">
+                          {yr}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Right Card: DATE (MON–FRI) / OFFICE WEEK (MON–FRI) / MONTH */}
+                  <div
+                    ref={downloadCalendarRef}
+                    className="col-span-8 relative bg-[#FAF8F2] border border-zinc-200/90 rounded-xl px-3 py-2 flex flex-col justify-between gap-1"
+                  >
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                      {downloadScope === 'daily'
+                        ? 'Date (Mon–Fri)'
+                        : downloadScope === 'weekly'
+                        ? 'Office Week (Mon–Fri)'
+                        : 'Month'}
+                    </span>
+
+                    {(downloadScope === 'daily' || downloadScope === 'weekly') &&
+                      (() => {
+                        const safeWeekIdx = Math.min(
+                          downloadWeekIdx,
+                          Math.max(0, downloadCalendarWeeks.length - 1)
+                        );
+                        const activeWeek = downloadCalendarWeeks[safeWeekIdx];
+                        const buttonLabel =
+                          downloadScope === 'daily'
+                            ? `${MONTH_NAMES[downloadMonth - 1]} ${downloadDay}, ${downloadYear} (${
+                                WEEKDAY_NAMES_FULL[
+                                  new Date(downloadYear, downloadMonth - 1, downloadDay).getDay()
+                                ]
+                              })`
+                            : activeWeek?.shortButtonLabel ||
+                              `${MONTH_NAMES[downloadMonth - 1].slice(0, 3)} ${downloadYear}`;
+
+                        return (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setHoveredDownloadWeekIdx(null);
+                                setIsDownloadCalendarOpen((prev) => !prev);
+                              }}
+                              className={`w-full flex items-center justify-between gap-2 bg-white border rounded-lg px-2.5 py-1.5 text-xs font-bold text-zinc-950 transition-all cursor-pointer ${
+                                isDownloadCalendarOpen
+                                  ? 'border-[#C59B22] ring-2 ring-[#D4AF37]/25'
+                                  : 'border-zinc-300 hover:border-[#C59B22]'
+                              }`}
+                            >
+                              <span className="flex items-center gap-2 min-w-0">
+                                <Calendar className="w-3.5 h-3.5 text-[#A87E15] shrink-0" />
+                                <span className="truncate">{buttonLabel}</span>
+                              </span>
+                              <ChevronDown
+                                className={`w-3.5 h-3.5 text-zinc-500 shrink-0 transition-transform duration-150 ${
+                                  isDownloadCalendarOpen ? 'rotate-180 text-[#8A650C]' : ''
+                                }`}
+                              />
+                            </button>
+
+                            {/* Floating Calendar Popover for Selected Day & Weekly Modes */}
+                            {isDownloadCalendarOpen &&
+                              (() => {
+                                const totalDaysInDlMonth = new Date(
+                                  downloadYear,
+                                  downloadMonth,
+                                  0
+                                ).getDate();
+                                const firstDow = new Date(
+                                  downloadYear,
+                                  downloadMonth - 1,
+                                  1
+                                ).getDay();
+                                const taskCountByDay = new Map<number, number>();
+                                downloadWeekdayDays.forEach((d) => {
+                                  taskCountByDay.set(d.day, d.taskCount);
+                                });
+
+                                const POPOVER_WEEKDAYS = [
+                                  'SU',
+                                  'MO',
+                                  'TU',
+                                  'WE',
+                                  'TH',
+                                  'FR',
+                                  'SA',
+                                ];
+
+                                // Helper to resolve which Mon-Fri office week a calendar cell belongs to
+                                const getWeekIdxForDay = (dayNum: number): number => {
+                                  const dObj = new Date(downloadYear, downloadMonth - 1, dayNum);
+                                  const dow = dObj.getDay();
+                                  const probeDate =
+                                    dow === 0
+                                      ? new Date(downloadYear, downloadMonth - 1, dayNum + 1)
+                                      : dow === 6
+                                      ? new Date(downloadYear, downloadMonth - 1, dayNum - 1)
+                                      : dObj;
+                                  const probeTs = probeDate.getTime();
+                                  return downloadCalendarWeeks.findIndex(
+                                    (w) => probeTs >= w.startTs && probeTs <= w.endTs
+                                  );
+                                };
+
+                                const effectiveHighlightedWeekIdx =
+                                  hoveredDownloadWeekIdx !== null
+                                    ? hoveredDownloadWeekIdx
+                                    : safeWeekIdx;
+
+                                return (
+                                  <div
+                                    className="absolute right-0 top-full mt-2 z-50 w-[308px] sm:w-[328px] rounded-2xl border border-[#D8C17E] bg-white p-3.5 shadow-[0_18px_48px_rgba(15,23,42,0.22)] space-y-2.5 text-zinc-900"
+                                    onMouseLeave={() => setHoveredDownloadWeekIdx(null)}
+                                  >
+                                    {/* Popover Header: Month/Year + Left/Right Month Arrows */}
+                                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#EFE6CA]">
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          let nextM = downloadMonth - 1;
+                                          let nextY = downloadYear;
+                                          if (nextM < 1) {
+                                            nextM = 12;
+                                            if (availableYears.includes(downloadYear - 1)) {
+                                              nextY = downloadYear - 1;
+                                            }
+                                          }
+                                          setHoveredDownloadWeekIdx(null);
+                                          handleDownloadPeriodChange(nextY, nextM);
+                                        }}
+                                        className="p-1.5 rounded-lg hover:bg-[#FAF5E4] text-zinc-700 hover:text-zinc-950 transition-colors cursor-pointer shrink-0"
+                                        aria-label="Previous month"
+                                        title="Previous month"
+                                      >
+                                        <ChevronLeft className="w-4 h-4" />
+                                      </button>
+
+                                      <div className="font-display font-bold text-xs text-zinc-950 text-center min-w-0">
+                                        {MONTH_NAMES[downloadMonth - 1]} {downloadYear}
+                                      </div>
+
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          let nextM = downloadMonth + 1;
+                                          let nextY = downloadYear;
+                                          if (nextM > 12) {
+                                            nextM = 1;
+                                            if (availableYears.includes(downloadYear + 1)) {
+                                              nextY = downloadYear + 1;
+                                            }
+                                          }
+                                          setHoveredDownloadWeekIdx(null);
+                                          handleDownloadPeriodChange(nextY, nextM);
+                                        }}
+                                        className="p-1.5 rounded-lg hover:bg-[#FAF5E4] text-zinc-700 hover:text-zinc-950 transition-colors cursor-pointer shrink-0"
+                                        aria-label="Next month"
+                                        title="Next month"
+                                      >
+                                        <ChevronRight className="w-4 h-4" />
+                                      </button>
+                                    </div>
+
+                                    {/* Sun–Sat Weekday Headers */}
+                                    <div className="grid grid-cols-7 gap-1 text-center">
+                                      {POPOVER_WEEKDAYS.map((dayLbl, idx) => {
+                                        const isWknd = idx === 0 || idx === 6;
+                                        return (
+                                          <div
+                                            key={`dl-pop-hdr-${dayLbl}`}
+                                            className={`text-[10px] font-bold uppercase tracking-wider py-0.5 ${
+                                              isWknd ? 'text-zinc-300' : 'text-zinc-500'
+                                            }`}
+                                          >
+                                            {dayLbl}
+                                          </div>
+                                        );
+                                      })}
+                                    </div>
+
+                                    {/* Calendar Date Grid (No Dots · Soft Light-Gold = Logs · Border Outline = Today · Solid Dark-Gold = Selected Day or Mon–Fri Week) */}
+                                    <div className="grid grid-cols-7 gap-1">
+                                      {Array.from({ length: firstDow }).map((_, idx) => (
+                                        <div key={`dl-pop-empty-${idx}`} className="h-7" />
+                                      ))}
+
+                                      {Array.from(
+                                        { length: totalDaysInDlMonth },
+                                        (_, i) => i + 1
+                                      ).map((dayNum) => {
+                                        const dateObj = new Date(
+                                          downloadYear,
+                                          downloadMonth - 1,
+                                          dayNum
+                                        );
+                                        const dow = dateObj.getDay();
+                                        const isWeekend = dow === 0 || dow === 6;
+                                        const dayTs = dateObj.getTime();
+                                        const isRealToday =
+                                          downloadYear === todayYear &&
+                                          downloadMonth === todayMonth &&
+                                          dayNum === todayDay;
+                                        const count = taskCountByDay.get(dayNum) || 0;
+                                        const hasLogs = !isWeekend && count > 0;
+                                        const rowWeekIdx = getWeekIdxForDay(dayNum);
+
+                                        const isSolidGoldSelected =
+                                          downloadScope === 'daily'
+                                            ? !isWeekend && downloadDay === dayNum
+                                            : !isWeekend &&
+                                              rowWeekIdx >= 0 &&
+                                              rowWeekIdx === effectiveHighlightedWeekIdx;
+
+                                        const isClickableInScope =
+                                          downloadScope === 'daily'
+                                            ? !isWeekend
+                                            : rowWeekIdx >= 0;
+
+                                        return (
+                                          <button
+                                            key={`dl-pop-day-${dayNum}`}
+                                            type="button"
+                                            disabled={!isClickableInScope}
+                                            onMouseEnter={() => {
+                                              if (downloadScope === 'weekly' && rowWeekIdx >= 0) {
+                                                setHoveredDownloadWeekIdx(rowWeekIdx);
+                                              }
+                                            }}
+                                            onClick={() => {
+                                              if (!isClickableInScope) return;
+                                              if (downloadScope === 'daily') {
+                                                setDownloadDay(dayNum);
+                                                const matchWk = downloadCalendarWeeks.findIndex(
+                                                  (w) => dayTs >= w.startTs && dayTs <= w.endTs
+                                                );
+                                                if (matchWk >= 0) {
+                                                  setDownloadWeekIdx(matchWk);
+                                                }
+                                              } else if (
+                                                downloadScope === 'weekly' &&
+                                                rowWeekIdx >= 0
+                                              ) {
+                                                setDownloadWeekIdx(rowWeekIdx);
+                                                const chosenWeek =
+                                                  downloadCalendarWeeks[rowWeekIdx];
+                                                if (chosenWeek) {
+                                                  const wkDayInMonth = downloadWeekdayDays.find(
+                                                    (d) => {
+                                                      const ts = new Date(
+                                                        downloadYear,
+                                                        downloadMonth - 1,
+                                                        d.day
+                                                      ).getTime();
+                                                      return (
+                                                        ts >= chosenWeek.startTs &&
+                                                        ts <= chosenWeek.endTs
+                                                      );
+                                                    }
+                                                  );
+                                                  if (wkDayInMonth) {
+                                                    setDownloadDay(wkDayInMonth.day);
+                                                  }
+                                                }
+                                              }
+                                              setHoveredDownloadWeekIdx(null);
+                                              setDownloadFeedback(null);
+                                              setIsDownloadCalendarOpen(false);
+                                            }}
+                                            title={
+                                              downloadScope === 'weekly' && rowWeekIdx >= 0
+                                                ? `Select ${downloadCalendarWeeks[rowWeekIdx]?.periodLabel}`
+                                                : isWeekend
+                                                ? 'Weekend — Mon–Fri office days only'
+                                                : isRealToday
+                                                ? `Today · ${MONTH_NAMES[downloadMonth - 1]} ${dayNum}, ${downloadYear}${
+                                                    hasLogs
+                                                      ? ` · ${count} task${count === 1 ? '' : 's'}`
+                                                      : ''
+                                                  }`
+                                                : hasLogs
+                                                ? `${MONTH_NAMES[downloadMonth - 1]} ${dayNum}, ${downloadYear} · ${count} task${
+                                                    count === 1 ? '' : 's'
+                                                  } logged`
+                                                : `${MONTH_NAMES[downloadMonth - 1]} ${dayNum}, ${downloadYear}`
+                                            }
+                                            className={`h-7 rounded-lg text-[11px] font-mono flex items-center justify-center transition-all ${
+                                              isWeekend
+                                                ? downloadScope === 'weekly' && rowWeekIdx >= 0
+                                                  ? 'text-zinc-300 cursor-pointer'
+                                                  : 'text-zinc-300 cursor-not-allowed'
+                                                : isSolidGoldSelected
+                                                ? 'bg-gradient-to-b from-[#C89D28] to-[#9A7310] text-white font-bold shadow-xs cursor-pointer'
+                                                : isRealToday
+                                                ? `${
+                                                    hasLogs ? 'bg-[#FFF6D6]' : 'bg-white'
+                                                  } border-2 border-[#B5891C] text-zinc-950 font-bold cursor-pointer hover:bg-[#FAF5E4]`
+                                                : hasLogs
+                                                ? 'bg-[#FFF6D6] hover:bg-[#F5E4AE] text-[#7A5908] font-semibold border border-[#E5C975]/75 cursor-pointer'
+                                                : 'text-zinc-700 hover:bg-[#FAF5E4] hover:text-zinc-950 cursor-pointer'
+                                            }`}
+                                          >
+                                            <span className="leading-none">{dayNum}</span>
+                                          </button>
+                                        );
+                                      })}
+                                    </div>
+
+                                    {/* Popover Footer */}
+                                    <div className="pt-2 border-t border-[#EFE6CA] space-y-1.5 text-[10px] text-zinc-500">
+                                      <div className="flex items-center justify-between gap-2">
+                                        {downloadScope === 'weekly' ? (
+                                          <span className="text-[10px] text-zinc-500 font-medium">
+                                            Click any day to select its Mon–Fri week
+                                          </span>
+                                        ) : (
+                                          <div className="flex flex-wrap items-center gap-2.5">
+                                            <span className="inline-flex items-center gap-1">
+                                              <span className="w-2.5 h-2.5 rounded-[4px] bg-gradient-to-b from-[#C89D28] to-[#9A7310] inline-block shrink-0" />
+                                              <span className="font-semibold text-zinc-800">
+                                                Selected
+                                              </span>
+                                            </span>
+                                            <span className="inline-flex items-center gap-1">
+                                              <span className="w-2.5 h-2.5 rounded-[4px] bg-white border-2 border-[#B5891C] inline-block shrink-0" />
+                                              <span className="font-semibold text-zinc-800">
+                                                Today
+                                              </span>
+                                            </span>
+                                            <span className="inline-flex items-center gap-1">
+                                              <span className="w-2.5 h-2.5 rounded-[4px] bg-[#FFF6D6] border border-[#E5C975] inline-block shrink-0" />
+                                              <span>With logs</span>
+                                            </span>
+                                          </div>
+                                        )}
+
+                                        <button
+                                          type="button"
+                                          onClick={() => {
+                                            const todayWeekdays = buildWeekdaysForMonth(
+                                              todayYear,
+                                              todayMonth
+                                            );
+                                            const todayWeeks = buildWorkweeksForMonth(
+                                              todayYear,
+                                              todayMonth
+                                            );
+                                            const targetWeekday =
+                                              todayWeekdays.find((d) => d.day === todayDay)?.day ??
+                                              [...todayWeekdays]
+                                                .reverse()
+                                                .find((d) => d.day <= todayDay)?.day ??
+                                              todayWeekdays[0]?.day ??
+                                              1;
+
+                                            setDownloadYear(todayYear);
+                                            setDownloadMonth(todayMonth);
+                                            setDownloadDay(targetWeekday);
+                                            const targetTs = new Date(
+                                              todayYear,
+                                              todayMonth - 1,
+                                              targetWeekday
+                                            ).getTime();
+                                            const matchWk = todayWeeks.findIndex(
+                                              (w) => targetTs >= w.startTs && targetTs <= w.endTs
+                                            );
+                                            setDownloadWeekIdx(matchWk >= 0 ? matchWk : 0);
+                                            setHoveredDownloadWeekIdx(null);
+                                            setDownloadFeedback(null);
+                                            setIsDownloadCalendarOpen(false);
+                                          }}
+                                          className="px-2.5 py-1 rounded-lg bg-[#FFFBEA] hover:bg-[#F5E4AE] text-[#8A650C] border border-[#D9C27C] font-bold text-[10px] transition-colors cursor-pointer shrink-0"
+                                        >
+                                          Today
+                                        </button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                );
+                              })()}
+                          </>
+                        );
+                      })()}
+
+                    {downloadScope === 'monthly' && (
+                      <select
+                        aria-label="Download report month"
+                        value={downloadMonth}
+                        onChange={(e) =>
+                          handleDownloadPeriodChange(downloadYear, Number(e.target.value))
+                        }
+                        className="w-full bg-white border border-zinc-300 hover:border-[#C59B22] rounded-lg px-2.5 py-1.5 font-bold text-zinc-950 text-xs cursor-pointer focus:outline-hidden focus:border-[#C59B22]"
                       >
-                        {opt.label}
-                      </button>
-                    );
-                  })}
+                        {MONTH_NAMES.map((mName, idx) => (
+                          <option key={mName} value={idx + 1} className="bg-white text-zinc-950">
+                            {mName}
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                  </div>
                 </div>
-              </div>
 
-              {/* Built-in Month & Year Selection inside Modal */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div className="flex items-center justify-between gap-2 bg-[#FAF8F2] border border-zinc-200 rounded-xl px-3 py-2">
-                  <span className="text-zinc-700 font-semibold shrink-0">Month:</span>
-                  <select
-                    value={downloadMonth}
-                    onChange={(e) =>
-                      handleDownloadPeriodChange(downloadYear, Number(e.target.value))
-                    }
-                    className="min-w-0 bg-white border border-zinc-300 rounded-lg px-2.5 py-1 text-xs font-bold text-zinc-950 cursor-pointer focus:outline-hidden focus:border-[#C59B22]"
+                {/* Summary Preview */}
+                <div className="bg-[#FAF8F2] border border-[#D4AF37]/45 rounded-xl p-3.5 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-zinc-600 font-medium">Period Included:</span>
+                    <span className="font-bold text-[#8A670E]">
+                      {scopedDownloadData.periodLabel}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between pt-2 border-t border-[#D4AF37]/25">
+                    <span className="text-zinc-600 font-medium">Total Tasks:</span>
+                    <span className="font-mono font-bold text-sm text-zinc-950 tabular-nums">
+                      {scopedDownloadData.tasks.length}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#D4AF37]/25">
+                    <span className="text-zinc-600 font-medium shrink-0">File Name:</span>
+                    <span className="font-mono font-bold text-[11px] text-zinc-900 truncate">
+                      {scopedDownloadData.exportFilename}
+                    </span>
+                  </div>
+                </div>
+
+                {downloadFeedback && (
+                  <div className="bg-emerald-50 text-emerald-800 border border-emerald-300 px-3 py-2 rounded-xl text-center font-semibold">
+                    ✓ {downloadFeedback}
+                  </div>
+                )}
+
+                {/* PDF Download Button */}
+                <div className="pt-0.5">
+                  <button
+                    type="button"
+                    onClick={handleDownloadPdf}
+                    disabled={scopedDownloadData.tasks.length === 0}
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#F7E192] via-[#D4AF37] to-[#C29720] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-xl font-bold transition-all cursor-pointer shadow-[0_2px_14px_rgba(212,175,55,0.32)] ring-1 ring-[#B58B18]/45"
                   >
-                    {MONTH_NAMES.map((mName, idx) => (
-                      <option key={mName} value={idx + 1} className="bg-white text-zinc-950">
-                        {mName}
-                      </option>
-                    ))}
-                  </select>
+                    <FileText className="w-4 h-4 text-zinc-950 stroke-[2.25]" />
+                    <span>Download PDF Report</span>
+                  </button>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 bg-[#FAF8F2] border border-zinc-200 rounded-xl px-3 py-2">
-                  <span className="text-zinc-700 font-semibold shrink-0">Year:</span>
-                  <select
-                    value={downloadYear}
-                    onChange={(e) =>
-                      handleDownloadPeriodChange(Number(e.target.value), downloadMonth)
-                    }
-                    className="min-w-0 bg-white border border-zinc-300 rounded-lg px-2.5 py-1 text-xs font-mono font-bold text-zinc-950 cursor-pointer focus:outline-hidden focus:border-[#C59B22]"
-                  >
-                    {availableYears.map((yr) => (
-                      <option key={yr} value={yr} className="bg-white text-zinc-950">
-                        {yr}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Specific Day or Week Picker (Mon-Fri only) */}
-              {downloadScope === 'daily' && (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 bg-[#FAF8F2] border border-zinc-200 rounded-xl px-3.5 py-2.5">
-                  <span className="text-zinc-700 font-semibold shrink-0">Choose Day (Mon–Fri):</span>
-                  <select
-                    value={downloadDay}
-                    onChange={(e) => {
-                      setDownloadDay(Number(e.target.value));
-                      setDownloadFeedback(null);
+                <div className="text-right pt-2 border-t border-zinc-200">
+                  <button
+                    onClick={() => {
+                      setIsDownloadCalendarOpen(false);
+                      setIsExportOpen(false);
                     }}
-                    className="w-full sm:w-auto min-w-0 bg-white border border-zinc-300 rounded-lg px-3 py-1.5 text-xs font-bold text-zinc-950 cursor-pointer focus:outline-hidden focus:border-[#C59B22]"
+                    className="px-4 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-semibold cursor-pointer transition-colors"
                   >
-                    {downloadWeekdayDays.map((item) => (
-                      <option key={item.day} value={item.day} className="bg-white text-zinc-950">
-                        {MONTH_NAMES[downloadMonth - 1]} {item.day}, {downloadYear} ({item.dayName})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-
-              {downloadScope === 'weekly' && (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 bg-[#FAF8F2] border border-zinc-200 rounded-xl px-3.5 py-2.5">
-                  <span className="text-zinc-700 font-semibold shrink-0">Choose Week (Mon–Fri):</span>
-                  <select
-                    value={Math.min(downloadWeekIdx, Math.max(0, downloadCalendarWeeks.length - 1))}
-                    onChange={(e) => {
-                      setDownloadWeekIdx(Number(e.target.value));
-                      setDownloadFeedback(null);
-                    }}
-                    className="w-full sm:w-auto min-w-0 bg-white border border-zinc-300 rounded-lg px-3 py-1.5 text-xs font-bold text-zinc-950 cursor-pointer focus:outline-hidden focus:border-[#C59B22]"
-                  >
-                    {downloadCalendarWeeks.map((wk, idx) => (
-                      <option key={wk.label} value={idx} className="bg-white text-zinc-950">
-                        {wk.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-
-              {/* Summary Preview */}
-              <div className="bg-[#FAF8F2] border border-[#D4AF37]/45 rounded-xl p-3.5 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-zinc-600 font-medium">Period Included:</span>
-                  <span className="font-bold text-[#8A670E]">{scopedDownloadData.periodLabel}</span>
-                </div>
-                <div className="flex items-center justify-between pt-2 border-t border-[#D4AF37]/25">
-                  <span className="text-zinc-600 font-medium">Total Tasks:</span>
-                  <span className="font-mono font-bold text-sm text-zinc-950 tabular-nums">
-                    {scopedDownloadData.tasks.length}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#D4AF37]/25">
-                  <span className="text-zinc-600 font-medium shrink-0">File Name:</span>
-                  <span className="font-mono font-bold text-[11px] text-zinc-900 truncate">
-                    {scopedDownloadData.exportFilename}
-                  </span>
+                    Close
+                  </button>
                 </div>
               </div>
-
-              {downloadFeedback && (
-                <div className="bg-emerald-50 text-emerald-800 border border-emerald-300 px-3 py-2 rounded-xl text-center font-semibold">
-                  ✓ {downloadFeedback}
-                </div>
-              )}
-
-              {/* PDF Download Button */}
-              <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={handleDownloadPdf}
-                  disabled={scopedDownloadData.tasks.length === 0}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#F7E192] via-[#D4AF37] to-[#C29720] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-xl font-bold transition-all cursor-pointer shadow-[0_2px_14px_rgba(212,175,55,0.32)] ring-1 ring-[#B58B18]/45"
-                >
-                  <FileText className="w-4 h-4 text-zinc-950 stroke-[2.25]" />
-                  <span>Download PDF Report</span>
-                </button>
-              </div>
-
-              <div className="text-right pt-2 border-t border-zinc-200">
-                <button
-                  onClick={() => setIsExportOpen(false)}
-                  className="px-4 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-semibold cursor-pointer transition-colors"
-                >
-                  Close
-                </button>
-              </div>
-            </div>
             </div>
           </div>
         </div>
@@ -2259,11 +2879,14 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         <div
           className="fixed inset-0 z-50 bg-zinc-950/55 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setIsManageRosterOpen(false);
+            if (e.target === e.currentTarget) {
+              setPendingRosterAction(null);
+              setIsManageRosterOpen(false);
+            }
           }}
         >
           <div className="rounded-[18px] border border-[#D8C17E] bg-[#E7E9ED] p-[3px] shadow-2xl max-w-5xl w-full text-zinc-900">
-            <div className="bg-white rounded-[14px] overflow-hidden flex flex-col max-h-[90dvh] sm:max-h-[86vh]">
+            <div className="relative bg-white rounded-[14px] overflow-hidden flex flex-col max-h-[90dvh] sm:max-h-[86vh]">
               <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#F7E297] to-[#8A640D] shrink-0" />
               <div className="px-4 sm:px-5 py-3 sm:py-3.5 bg-obsidian-luxury border-b-2 border-[#D4AF37] flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -2275,7 +2898,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   </span>
                 </div>
                 <button
-                  onClick={() => setIsManageRosterOpen(false)}
+                  onClick={() => {
+                    setPendingRosterAction(null);
+                    setIsManageRosterOpen(false);
+                  }}
                   className="text-zinc-400 hover:text-white cursor-pointer transition-colors shrink-0 ml-2"
                 >
                   <X className="w-4 h-4" />
@@ -2287,9 +2913,9 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 {/* Simple, professional note */}
                 <div className="bg-[#FAF8F2] border border-[#E5DAB8] rounded-lg px-3 py-2 text-[11px] text-zinc-600 leading-relaxed flex flex-wrap items-center justify-between gap-2">
                   <span>
-                    Click any field below to update an intern&apos;s details (including the year or number in{' '}
-                    <strong className="text-zinc-800 font-mono">APG-2026-EMP NO.</strong>). Interns marked as{' '}
-                    <strong className="text-zinc-800">Completed</strong> are hidden from the daily attendance list while all their past logs and reports remain saved.
+                    Click any field below to edit an intern&apos;s details. Once an intern is marked as{' '}
+                    <strong className="text-zinc-800">Completed</strong>, they cannot be returned to{' '}
+                    <strong className="text-zinc-800">Active</strong>, but all their past records stay saved.
                   </span>
                   <button
                     type="button"
@@ -2318,7 +2944,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       newRosterYear
                     );
                   }}
-                  className="grid grid-cols-1 sm:grid-cols-[132px_minmax(220px,1.2fr)_minmax(230px,1.3fr)_124px] items-center gap-2 bg-[#FAF8F2] border border-zinc-200/90 p-2 rounded-xl"
+                  className="grid grid-cols-1 sm:grid-cols-[132px_minmax(215px,1.2fr)_minmax(225px,1.3fr)_148px] items-center gap-2 bg-[#FAF8F2] border border-zinc-200/90 p-2 rounded-xl"
                 >
                   <div
                     className="flex items-center justify-center px-1.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-[11px] font-mono font-bold tabular-nums text-zinc-900 focus-within:border-[#C59B22]"
@@ -2384,15 +3010,19 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       [
                         {
                           key: 'Active',
-                          label: `Active Interns (${internDirectory.filter((p) => p.status === 'Active').length})`,
+                          label: `Active Interns (${
+                            internDirectory.filter(
+                              (p) => !isLegacyOrBelow90EmployeeNo(p) && p.status === 'Active'
+                            ).length
+                          })`,
                         },
                         {
                           key: 'Completed',
-                          label: `Completed Interns (${internDirectory.filter((p) => p.status === 'Completed').length})`,
-                        },
-                        {
-                          key: 'All',
-                          label: `All (${internDirectory.length})`,
+                          label: `Completed Interns (${
+                            internDirectory.filter(
+                              (p) => !isLegacyOrBelow90EmployeeNo(p) && p.status === 'Completed'
+                            ).length
+                          })`,
                         },
                       ] as const
                     ).map((tab) => {
@@ -2436,12 +3066,14 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 </div>
               </div>
 
-              {/* Sticky Column Labels Header (Desktop) — 4 Clean Columns (Emp. No., Full Name, Role / Position, Status) */}
-              <div className="hidden sm:grid sm:grid-cols-[132px_minmax(220px,1.2fr)_minmax(230px,1.3fr)_124px] items-center gap-2 px-6 py-2 bg-[#FAF8F2] border-b border-[#E5DAB8] text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0">
+              {/* Sticky Column Labels Header (Desktop) — 4 Clean Columns (Emp. No., Full Name, Role / Position, Status / Action) */}
+              <div className="hidden sm:grid sm:grid-cols-[132px_minmax(215px,1.2fr)_minmax(225px,1.3fr)_148px] items-center gap-2 px-6 py-2 bg-[#FAF8F2] border-b border-[#E5DAB8] text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0">
                 <span className="text-center">Emp. No.</span>
                 <span>Full Name</span>
                 <span>Role / Position</span>
-                <span className="text-right pr-6">Status</span>
+                <span className="text-right pr-2">
+                  {manageStatusTab === 'Active' ? 'Action' : 'Status'}
+                </span>
               </div>
 
               {/* ONE Single Scrollable Intern List Container (Zero Nested Scrollbars) */}
@@ -2450,7 +3082,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   const filteredInterns = internDirectory
                     .map((profile, idx) => ({ profile, idx }))
                     .filter(({ profile }) => {
-                      if (manageStatusTab !== 'All' && profile.status !== manageStatusTab) {
+                      if (isLegacyOrBelow90EmployeeNo(profile)) {
+                        return false;
+                      }
+                      if (profile.status !== manageStatusTab) {
                         return false;
                       }
                       if (!manageSearchQuery.trim()) return true;
@@ -2467,12 +3102,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                         profile.role.toLowerCase().includes(q)
                       );
                     })
-                    .sort((a, b) => {
-                      if (manageStatusTab === 'All' && a.profile.status !== b.profile.status) {
-                        return a.profile.status === 'Active' ? -1 : 1;
-                      }
-                      return a.profile.full_name.localeCompare(b.profile.full_name);
-                    });
+                    .sort((a, b) => a.profile.full_name.localeCompare(b.profile.full_name));
 
                   if (filteredInterns.length === 0) {
                     return (
@@ -2485,10 +3115,16 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   return filteredInterns.map(({ profile, idx }) => {
                     const isActive = profile.status === 'Active';
                     const { year: idYear } = parseInternApgId(profile);
+                    const canDeleteZeroLogCustom =
+                      isActive &&
+                      profile.source === 'custom' &&
+                      queryTasksByInternHistory(profile.employee_no, profile.display_name)
+                        .length === 0;
+
                     return (
                       <div
                         key={`intern-row-${idx}`}
-                        className={`grid grid-cols-1 sm:grid-cols-[132px_minmax(220px,1.2fr)_minmax(230px,1.3fr)_124px] items-center gap-2 px-2.5 py-1.5 rounded-xl border text-xs transition-colors ${
+                        className={`grid grid-cols-1 sm:grid-cols-[132px_minmax(215px,1.2fr)_minmax(225px,1.3fr)_148px] items-center gap-2 px-2.5 py-1.5 rounded-xl border text-xs transition-colors ${
                           isActive
                             ? 'bg-white border-zinc-200/90 hover:border-[#D8C17E] text-zinc-900 shadow-2xs'
                             : 'bg-white/85 border-zinc-200/80 text-zinc-700'
@@ -2549,40 +3185,41 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           placeholder="Role / Position"
                           className="px-2.5 py-1 text-xs font-medium text-zinc-800 bg-white border border-zinc-200/80 rounded-lg focus:text-zinc-950 focus:outline-hidden focus:border-[#B5891C]"
                         />
-                        <div className="flex items-center justify-end gap-1">
-                          <select
-                            value={profile.status}
-                            onChange={(e) =>
-                              handleUpdateInternProfileField(idx, 'status', e.target.value)
-                            }
-                            aria-label={`Status for ${profile.full_name}`}
-                            className={`flex-1 min-w-0 px-1.5 py-1 text-[11px] font-bold rounded-lg border cursor-pointer focus:outline-hidden ${
-                              isActive
-                                ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                                : 'border-zinc-300 bg-zinc-100 text-zinc-700'
-                            }`}
-                          >
-                            <option value="Active">Active</option>
-                            <option value="Completed">Completed</option>
-                          </select>
+                        <div className="flex items-center justify-end gap-1.5">
                           {isActive ? (
-                            <button
-                              type="button"
-                              onClick={() => handleArchiveIntern(profile.employee_no)}
-                              className="text-zinc-400 hover:text-amber-700 hover:bg-amber-50 rounded-lg p-1 transition-colors cursor-pointer shrink-0"
-                              title={`Move ${profile.full_name} to Completed`}
-                            >
-                              <X className="w-3.5 h-3.5" />
-                            </button>
+                            <>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setPendingRosterAction({ type: 'complete', profile })
+                                }
+                                className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rounded-lg border border-[#D9C27C] bg-[#FFFBEA] hover:bg-[#F5E4AE] text-[#8A650C] transition-colors cursor-pointer whitespace-nowrap"
+                                title={`Mark ${profile.full_name} as Completed`}
+                              >
+                                <Check className="w-3 h-3 stroke-[2.5] shrink-0" />
+                                <span>Mark Completed</span>
+                              </button>
+                              {canDeleteZeroLogCustom && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setPendingRosterAction({ type: 'delete', profile })
+                                  }
+                                  className="p-1.5 rounded-lg border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-rose-600 transition-colors cursor-pointer shrink-0"
+                                  title={`Permanently delete ${profile.full_name} (0 logged tasks)`}
+                                  aria-label={`Delete ${profile.full_name}`}
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                            </>
                           ) : (
-                            <button
-                              type="button"
-                              onClick={() => handleRestoreIntern(profile.employee_no)}
-                              className="text-[#9A7410] hover:text-zinc-950 hover:bg-[#FFFBEA] rounded-lg p-1 transition-colors cursor-pointer shrink-0"
-                              title={`Restore ${profile.full_name} to Active`}
+                            <div
+                              title="Completed status is permanently locked"
+                              className="w-full px-2.5 py-1 text-[11px] font-bold rounded-lg border border-zinc-300 bg-zinc-100 text-zinc-600 text-center select-none"
                             >
-                              <RotateCw className="w-3.5 h-3.5" />
-                            </button>
+                              Completed
+                            </div>
                           )}
                         </div>
                       </div>
@@ -2591,21 +3228,94 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 })()}
               </div>
 
+              {/* Confirmation Dialog Overlay Inside Manage Interns Modal */}
+              {pendingRosterAction && (
+                <div
+                  className="absolute inset-0 z-30 bg-zinc-950/45 backdrop-blur-[2px] flex items-center justify-center p-4"
+                  onClick={(e) => {
+                    if (e.target === e.currentTarget) setPendingRosterAction(null);
+                  }}
+                >
+                  <div className="bg-white rounded-2xl border border-[#D8C17E] shadow-2xl max-w-md w-full overflow-hidden">
+                    <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#F7E297] to-[#8A640D]" />
+                    <div className="p-4 sm:p-5 space-y-3 text-xs">
+                      <div className="font-display font-bold text-sm text-zinc-950">
+                        {pendingRosterAction.type === 'complete'
+                          ? `Are you sure you want to mark ${pendingRosterAction.profile.full_name} as Completed?`
+                          : `Delete ${pendingRosterAction.profile.full_name}?`}
+                      </div>
+                      <p className="text-zinc-600 leading-relaxed">
+                        {pendingRosterAction.type === 'complete' ? (
+                          <>
+                            Once marked as <strong className="text-zinc-900">Completed</strong>, they cannot be moved back to <strong className="text-zinc-900">Active</strong>. All of their past daily logs and records will remain saved.
+                          </>
+                        ) : (
+                          <>
+                            This newly added intern has <strong className="text-zinc-900">0 logged tasks</strong> and will be permanently removed from the directory.
+                          </>
+                        )}
+                      </p>
+                      <div className="pt-2 flex items-center justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setPendingRosterAction(null)}
+                          className="px-3.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-semibold cursor-pointer transition-colors"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const { type, profile } = pendingRosterAction;
+                            if (type === 'complete') {
+                              handleArchiveIntern(profile.employee_no || profile.display_name);
+                            } else {
+                              handleDeleteCustomIntern(
+                                profile.employee_no || profile.display_name
+                              );
+                            }
+                            setPendingRosterAction(null);
+                          }}
+                          className={`px-4 py-1.5 rounded-lg font-bold cursor-pointer transition-all shadow-xs ${
+                            pendingRosterAction.type === 'delete'
+                              ? 'bg-rose-600 hover:bg-rose-700 text-white'
+                              : 'bg-gradient-to-r from-[#F7E192] via-[#D4AF37] to-[#C29720] hover:brightness-105 text-zinc-950 ring-1 ring-[#B58B18]/45'
+                          }`}
+                        >
+                          {pendingRosterAction.type === 'complete'
+                            ? 'Mark Completed'
+                            : 'Delete Intern'}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Pinned Bottom Footer */}
               <div className="px-4 sm:px-5 py-2.5 bg-white border-t border-zinc-200 flex items-center justify-between gap-2 shrink-0 text-[11px] text-zinc-500">
                 <span>
                   Showing{' '}
                   <strong className="text-zinc-800">
                     {manageStatusTab === 'Active'
-                      ? `${internDirectory.filter((p) => p.status === 'Active').length} Active`
-                      : manageStatusTab === 'Completed'
-                      ? `${internDirectory.filter((p) => p.status === 'Completed').length} Completed`
-                      : `${internDirectory.length} Total`}
+                      ? `${
+                          internDirectory.filter(
+                            (p) => !isLegacyOrBelow90EmployeeNo(p) && p.status === 'Active'
+                          ).length
+                        } Active`
+                      : `${
+                          internDirectory.filter(
+                            (p) => !isLegacyOrBelow90EmployeeNo(p) && p.status === 'Completed'
+                          ).length
+                        } Completed`}
                   </strong>{' '}
                   interns
                 </span>
                 <button
-                  onClick={() => setIsManageRosterOpen(false)}
+                  onClick={() => {
+                    setPendingRosterAction(null);
+                    setIsManageRosterOpen(false);
+                  }}
                   className="px-5 py-1.5 rounded-lg bg-gradient-to-r from-[#F7E192] via-[#D4AF37] to-[#C29720] hover:brightness-105 text-zinc-950 font-bold text-xs cursor-pointer transition-all shadow-[0_2px_10px_rgba(212,175,55,0.28)] ring-1 ring-[#B58B18]/45"
                 >
                   Done

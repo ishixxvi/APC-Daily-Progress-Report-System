@@ -513,8 +513,23 @@ export const LEGACY_DPR_INTERNS: InternProfile[] = [
 export const DEFAULT_INTERN_DIRECTORY: InternProfile[] = [
   ...APBACKUP_ACTIVE_INTERNS,
   ...APBACKUP_COMPLETED_INTERNS,
-  ...LEGACY_DPR_INTERNS,
 ];
+
+/**
+ * Returns true if the intern profile has an employee number of 89 or below (or is a legacy entry),
+ * which should be excluded from the Manage Interns directory while keeping all historical logs intact.
+ */
+export function isLegacyOrBelow90EmployeeNo(
+  profile: Pick<InternProfile, 'employee_no' | 'source'>
+): boolean {
+  if (profile.source === 'legacy') return true;
+  const raw = (profile.employee_no || '').trim().toUpperCase();
+  if (!raw || raw.startsWith('LEGACY-')) return true;
+  const digits = raw.replace(/\D/g, '');
+  if (!digits) return false;
+  const num = parseInt(digits, 10);
+  return !Number.isNaN(num) && num <= 89;
+}
 
 /**
  * Extracts strictly the first word before the first space in a Full Name,
