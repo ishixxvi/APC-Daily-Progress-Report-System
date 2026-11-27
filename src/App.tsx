@@ -1564,52 +1564,49 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
 
   return (
     <div
-      className={`apg-dpr-root min-h-screen bg-[#FBF9F4] text-zinc-900 font-sans antialiased flex flex-col relative overflow-x-hidden ${className}`.trim()}
+      className={`apg-dpr-root min-h-screen bg-[#0B0B0C] text-zinc-100 font-sans antialiased flex flex-col relative overflow-x-hidden ${className}`.trim()}
     >
-      {/* Soft Warm Champagne Outer Edge Glow */}
+      {/* Soft Warm Gold Outer Edge Ambient Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 overflow-hidden z-0"
       >
-        <div className="absolute -top-40 -left-32 w-[620px] h-[620px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.11)_0%,rgba(243,215,122,0.04)_50%,transparent_72%)] blur-3xl" />
-        <div className="absolute top-1/3 right-[-120px] w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.10)_0%,transparent_70%)] blur-3xl" />
+        <div className="absolute -top-40 -left-32 w-[620px] h-[620px] rounded-full bg-[radial-gradient(circle,rgba(229,184,92,0.12)_0%,rgba(229,184,92,0.03)_50%,transparent_72%)] blur-3xl" />
+        <div className="absolute top-1/3 right-[-120px] w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(229,184,92,0.10)_0%,transparent_70%)] blur-3xl" />
       </div>
 
       {/* System-Style Two-Band Header: Independent Top Brand Bar + Full-Width Controls Toolbar */}
-      <header className="relative z-20 bg-white border-b border-[#E6D9B5] shadow-[0_4px_20px_rgba(180,145,45,0.07)]">
+      <header className="relative z-20 bg-[#141416] border-b border-[#2A2B30] shadow-[0_8px_28px_rgba(0,0,0,0.45)]">
         {/* Top Brushed Metallic Gold Hairline */}
-        <div className="h-[3px] w-full bg-gradient-to-r from-[#8F6B13] via-[#E5C158] to-[#8F6B13]" />
+        <div className="h-[3px] w-full bg-gradient-to-r from-[#8F6B13] via-[#E5B85C] to-[#8F6B13]" />
 
-        {/* Band 1: Standalone System Name / Title Bar (completely independent of controls below) */}
-        <div className="border-b border-[#EFE6CA] bg-white">
+        {/* Band 1: Standalone System Name / Title Bar (APG ONBOARD Geometric Tech-Display Style) */}
+        <div className="border-b border-[#232429] bg-[#111214]">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[9px] sm:rounded-[10px] overflow-hidden ring-1 ring-[#DFC67A]/70 shadow-[0_2px_10px_rgba(201,162,39,0.2)] shrink-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[9px] sm:rounded-[10px] overflow-hidden ring-1 ring-[#E5B85C]/65 shadow-[0_2px_12px_rgba(229,184,92,0.22)] shrink-0 bg-[#1A1B1E] flex items-center justify-center">
                 <img
                   src={dailyLogo}
-                  alt="Alpha Premier Group Daily Progress Report Logo"
+                  alt="APG Daily Progress Report Logo"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <h1 className="font-display text-[13px] sm:text-[17px] font-bold tracking-tight text-zinc-950 leading-tight min-w-0 flex flex-col sm:flex-row sm:items-center sm:truncate">
-                <span className="truncate">Alpha Premier Group of Companies</span>
-                <span className="hidden sm:inline text-[#C9A227] mx-1.5">·</span>
-                <span className="text-[#A67B13] font-bold tracking-wider uppercase text-[11px] sm:text-[17px] truncate">
-                  DAILY PROGRESS REPORT
-                </span>
+              <h1 className="font-tech text-[13px] sm:text-[17px] font-bold tracking-[0.08em] uppercase leading-tight min-w-0 flex items-center gap-1.5 sm:gap-2 truncate">
+                <span className="text-[#E5B85C]">APG</span>
+                <span className="text-white">DAILY PROGRESS REPORT</span>
               </h1>
             </div>
           </div>
         </div>
 
         {/* Band 2: Full-Width Controls Toolbar (Left: Year + Interactive Calendar Picker | Right: Download Report, Weekly School Report, Intern Turnover) */}
-        <div className="bg-[#FDFBF6]">
+        <div className="bg-[#141416]">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:flex-nowrap items-stretch lg:items-center justify-between gap-2.5 lg:gap-3">
             {/* Left Group: Two-Part Year Selector + Interactive Date / Calendar Picker */}
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-2.5 text-xs min-w-0">
               {/* 1. Far Left: Year Selector (YEAR: 2026) */}
-              <label className="inline-flex items-center gap-1.5 bg-white border border-[#D8C17E] hover:border-[#C9A227] focus-within:ring-2 focus-within:ring-[#C9A227]/25 rounded-full px-3 py-1.5 cursor-pointer shadow-2xs transition-colors shrink-0">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0">
+              <label className="inline-flex items-center gap-1.5 bg-[#1B1C20] border border-[#E5B85C]/40 hover:border-[#E5B85C] focus-within:ring-2 focus-within:ring-[#E5B85C]/25 rounded-full px-3 py-1.5 cursor-pointer shadow-2xs transition-colors shrink-0">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 shrink-0">
                   Year:
                 </span>
                 <select
@@ -1626,10 +1623,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       }
                     }
                   }}
-                  className="bg-transparent font-mono font-bold text-zinc-950 cursor-pointer focus:outline-hidden pr-1"
+                  className="bg-transparent font-mono font-bold text-zinc-100 cursor-pointer focus:outline-hidden pr-1"
                 >
                   {availableYears.map((yr) => (
-                    <option key={yr} value={yr} className="bg-white text-zinc-950">
+                    <option key={yr} value={yr} className="bg-[#141416] text-zinc-100">
                       {yr}
                     </option>
                   ))}
@@ -1643,24 +1640,24 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   onClick={() => setIsCalendarOpen((prev) => !prev)}
                   aria-expanded={isCalendarOpen}
                   aria-label="Open calendar date picker"
-                  className={`w-full sm:w-auto inline-flex items-center justify-between gap-2 bg-white border rounded-full px-3.5 py-1.5 cursor-pointer shadow-2xs transition-all ${
+                  className={`w-full sm:w-auto inline-flex items-center justify-between gap-2 bg-[#1B1C20] border rounded-full px-3.5 py-1.5 cursor-pointer shadow-2xs transition-all ${
                     isCalendarOpen
-                      ? 'border-[#C9A227] ring-2 ring-[#C9A227]/25'
-                      : 'border-[#D8C17E] hover:border-[#C9A227]'
+                      ? 'border-[#E5B85C] ring-2 ring-[#E5B85C]/25'
+                      : 'border-[#E5B85C]/40 hover:border-[#E5B85C]'
                   }`}
                 >
                   <span className="inline-flex items-center gap-2 min-w-0">
-                    <Calendar className="w-3.5 h-3.5 text-[#B5891C] shrink-0" />
-                    <span className="font-display font-bold text-zinc-950 truncate">
+                    <Calendar className="w-3.5 h-3.5 text-[#E5B85C] shrink-0" />
+                    <span className="font-display font-bold text-zinc-100 truncate">
                       {selectedDay === 'all' ? (
                         <>
                           {MONTH_NAMES[selectedMonth - 1]}{' '}
-                          <span className="text-[#8A650C]">— All Days</span>
+                          <span className="text-[#E5B85C]">— All Days</span>
                         </>
                       ) : (
                         <>
                           {MONTH_NAMES[selectedMonth - 1]} {selectedDay}{' '}
-                          <span className="text-[#8A650C]">
+                          <span className="text-[#E5B85C]">
                             ({calendarDays.find((c) => c.day === selectedDay)?.dayFullName || ''})
                           </span>
                         </>
@@ -1668,17 +1665,17 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                     </span>
                   </span>
                   <ChevronDown
-                    className={`w-3.5 h-3.5 text-zinc-500 shrink-0 transition-transform duration-150 ${
-                      isCalendarOpen ? 'rotate-180 text-[#8A650C]' : ''
+                    className={`w-3.5 h-3.5 text-zinc-400 shrink-0 transition-transform duration-150 ${
+                      isCalendarOpen ? 'rotate-180 text-[#E5B85C]' : ''
                     }`}
                   />
                 </button>
 
                 {/* Interactive Calendar Popover */}
                 {isCalendarOpen && (
-                  <div className="absolute left-0 top-full mt-2 z-50 w-[310px] sm:w-[332px] max-w-[calc(100vw-1.5rem)] rounded-2xl bg-white border border-[#D8C17E] shadow-[0_14px_38px_rgba(18,19,22,0.18)] p-3.5 text-xs">
+                  <div className="absolute left-0 top-full mt-2 z-50 w-[310px] sm:w-[332px] max-w-[calc(100vw-1.5rem)] rounded-2xl bg-[#141416] border border-[#E5B85C]/45 shadow-[0_18px_48px_rgba(0,0,0,0.65)] p-3.5 text-xs text-zinc-100">
                     {/* Month & Year Navigation Header */}
-                    <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#EFE6CA]">
+                    <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#2A2B30]">
                       <button
                         type="button"
                         onClick={() => {
@@ -1700,16 +1697,16 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                             }
                           }
                         }}
-                        className="p-1.5 rounded-lg hover:bg-[#FAF5E4] text-zinc-700 hover:text-zinc-950 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg hover:bg-[#232429] text-zinc-400 hover:text-zinc-100 transition-colors cursor-pointer"
                         aria-label="Previous month"
                         title="Previous month"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
 
-                      <div className="flex items-center gap-1.5 font-display font-bold text-sm text-zinc-950">
+                      <div className="flex items-center gap-1.5 font-tech font-bold text-xs uppercase tracking-wider text-zinc-100">
                         <span>{MONTH_NAMES[selectedMonth - 1]}</span>
-                        <span className="text-[#8A650C] font-mono">{selectedYear}</span>
+                        <span className="text-[#E5B85C] font-mono">{selectedYear}</span>
                       </div>
 
                       <button
@@ -1733,7 +1730,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                             }
                           }
                         }}
-                        className="p-1.5 rounded-lg hover:bg-[#FAF5E4] text-zinc-700 hover:text-zinc-950 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg hover:bg-[#232429] text-zinc-400 hover:text-zinc-100 transition-colors cursor-pointer"
                         aria-label="Next month"
                         title="Next month"
                       >
@@ -1749,7 +1746,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           <div
                             key={dayLbl}
                             className={`text-[10px] font-bold uppercase tracking-wider py-0.5 ${
-                              isWknd ? 'text-zinc-400' : 'text-zinc-500'
+                              isWknd ? 'text-zinc-600' : 'text-zinc-400'
                             }`}
                           >
                             {dayLbl}
@@ -1758,7 +1755,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       })}
                     </div>
 
-                    {/* Calendar Days Grid (1..30/31) — Solid Gold for Real-Time Today, Light Gold for Logged Tasks, Ring for Other Selected Date (No Dots) */}
+                    {/* Calendar Days Grid (1..30/31) — Solid Gold for Real-Time Today, Soft Gold Tint for Logged Tasks, Ring for Other Selected Date (No Dots) */}
                     <div className="grid grid-cols-7 gap-1">
                       {Array.from({
                         length: new Date(selectedYear, selectedMonth - 1, 1).getDay(),
@@ -1795,22 +1792,22 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                             }
                             className={`relative h-8 rounded-lg text-[11px] font-mono flex items-center justify-center transition-all cursor-pointer ${
                               isRealToday
-                                ? `bg-gradient-to-b from-[#E2C267] via-[#CCA43B] to-[#B5891C] text-zinc-950 font-bold shadow-xs ${
+                                ? `bg-gradient-to-b from-[#E5B85C] via-[#CCA43B] to-[#B5891C] text-zinc-950 font-bold shadow-xs ${
                                     isSelected
-                                      ? 'ring-2 ring-zinc-950'
-                                      : 'ring-1 ring-[#8A650C]/50 hover:brightness-105'
+                                      ? 'ring-2 ring-white'
+                                      : 'ring-1 ring-[#E5B85C]/50 hover:brightness-105'
                                   }`
                                 : isSelected
                                 ? `${
                                     hasLogs
-                                      ? 'bg-[#FFF6D6] text-zinc-950'
-                                      : 'bg-[#FAF5E4] text-zinc-950'
-                                  } font-bold ring-2 ring-[#121316] border border-[#C9A227]`
+                                      ? 'bg-[#E5B85C]/25 text-[#F5DC86]'
+                                      : 'bg-[#232429] text-white'
+                                  } font-bold ring-2 ring-[#E5B85C] border border-[#E5B85C]`
                                 : hasLogs
-                                ? 'bg-[#FFF6D6] hover:bg-[#F5E4AE] text-[#7A5908] font-semibold border border-[#E5C975]/75'
+                                ? 'bg-[#E5B85C]/15 hover:bg-[#E5B85C]/25 text-[#F5DC86] font-semibold border border-[#E5B85C]/40'
                                 : item.isWeekend
-                                ? 'text-zinc-400 hover:bg-zinc-100'
-                                : 'text-zinc-700 hover:bg-[#FAF5E4] hover:text-zinc-950'
+                                ? 'text-zinc-600 hover:bg-[#1E1F24]'
+                                : 'text-zinc-300 hover:bg-[#232429] hover:text-white'
                             }`}
                           >
                             <span className="leading-none">{item.day}</span>
@@ -1819,22 +1816,22 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       })}
                     </div>
 
-                    {/* Legend strip (Solid Gold = Today, Light Gold = Dates with logged tasks) */}
-                    <div className="mt-2.5 pt-2 border-t border-[#EFE6CA] flex flex-wrap items-center justify-between gap-2 text-[10px] text-zinc-600">
+                    {/* Legend strip (Solid Gold = Today, Soft Gold = Dates with logged tasks) */}
+                    <div className="mt-2.5 pt-2 border-t border-[#2A2B30] flex flex-wrap items-center justify-between gap-2 text-[10px] text-zinc-400">
                       <div className="flex items-center gap-3">
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-[4px] bg-gradient-to-b from-[#E2C267] to-[#B5891C] border border-[#8A650C]/45 inline-block shrink-0" />
-                          <span className="font-semibold text-zinc-800">Today</span>
+                          <span className="w-2.5 h-2.5 rounded-[4px] bg-gradient-to-b from-[#E5B85C] to-[#B5891C] border border-[#E5B85C]/50 inline-block shrink-0" />
+                          <span className="font-semibold text-zinc-200">Today</span>
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-[4px] bg-[#FFF6D6] border border-[#E5C975] inline-block shrink-0" />
+                          <span className="w-2.5 h-2.5 rounded-[4px] bg-[#E5B85C]/20 border border-[#E5B85C]/50 inline-block shrink-0" />
                           <span>Dates with logged tasks</span>
                         </span>
                       </div>
                     </div>
 
                     {/* Footer Quick-Select Actions: "All Days (Whole Month)" + "Today" */}
-                    <div className="mt-2.5 pt-2.5 border-t border-[#EFE6CA] flex items-center gap-2">
+                    <div className="mt-2.5 pt-2.5 border-t border-[#2A2B30] flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => {
@@ -1843,8 +1840,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                         }}
                         className={`flex-1 py-1.5 px-3 rounded-xl font-display font-bold text-[11px] transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                           selectedDay === 'all'
-                            ? 'bg-[#121316] text-[#F2D379] border border-[#C9A227] shadow-xs'
-                            : 'bg-[#FFFBEA] hover:bg-[#F7EBC7] text-[#8A650C] border border-[#D9C27C]'
+                            ? 'bg-[#E5B85C] text-zinc-950 border border-[#E5B85C] shadow-xs'
+                            : 'bg-[#1B1C20] hover:bg-[#25262C] text-[#E5B85C] border border-[#E5B85C]/40'
                         }`}
                       >
                         <Calendar className="w-3.5 h-3.5 shrink-0" />
@@ -1869,8 +1866,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           selectedYear === todayYear &&
                           selectedMonth === todayMonth &&
                           selectedDay === todayDay
-                            ? 'bg-gradient-to-b from-[#E2C267] to-[#B5891C] text-zinc-950 border-[#8A650C]/50 shadow-2xs'
-                            : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border-zinc-200/90'
+                            ? 'bg-gradient-to-b from-[#E5B85C] to-[#B5891C] text-zinc-950 border-[#E5B85C]/50 shadow-2xs'
+                            : 'bg-[#1B1C20] hover:bg-[#25262C] text-zinc-200 border-[#2A2B30]'
                         }`}
                         title="Jump to today's real-time date"
                       >
@@ -1887,7 +1884,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
               <button
                 type="button"
                 onClick={openDownloadModal}
-                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold bg-gradient-to-b from-[#E2C267] via-[#CCA43B] to-[#B5891C] hover:brightness-105 text-zinc-950 rounded-full transition-all duration-150 shadow-[0_3px_12px_rgba(181,137,28,0.28)] ring-1 ring-[#B5891C]/40 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold bg-gradient-to-b from-[#E5B85C] via-[#CCA43B] to-[#B5891C] hover:brightness-105 text-zinc-950 rounded-full transition-all duration-150 shadow-[0_3px_12px_rgba(229,184,92,0.25)] ring-1 ring-[#E5B85C]/40 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5 text-zinc-950 stroke-[2.25] shrink-0" />
                 <span>Download Report</span>
@@ -1896,20 +1893,20 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
               <button
                 type="button"
                 onClick={() => setIsSchoolReportOpen(true)}
-                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold bg-[#121316] hover:bg-zinc-800 text-[#F2D379] border border-[#C9A227]/75 rounded-full transition-all duration-150 shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold bg-[#1B1C20] hover:bg-[#25262C] text-[#E5B85C] border border-[#E5B85C]/45 rounded-full transition-all duration-150 shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
                 title="Open Weekly School Report pop-up per intern (Word & PDF)"
               >
-                <GraduationCap className="w-3.5 h-3.5 text-[#E5C158] shrink-0" />
+                <GraduationCap className="w-3.5 h-3.5 text-[#E5B85C] shrink-0" />
                 <span>Weekly School Report</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsTurnoverViewOpen(true)}
-                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold bg-[#121316] hover:bg-zinc-800 text-[#F2D379] border border-[#C9A227]/75 rounded-full transition-all duration-150 shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold bg-[#1B1C20] hover:bg-[#25262C] text-[#E5B85C] border border-[#E5B85C]/45 rounded-full transition-all duration-150 shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
                 title="Compile, edit, and export formal intern handover turnover documents"
               >
-                <ClipboardCheck className="w-3.5 h-3.5 text-[#E5C158] shrink-0" />
+                <ClipboardCheck className="w-3.5 h-3.5 text-[#E5B85C] shrink-0" />
                 <span>Intern Turnover</span>
               </button>
             </div>
@@ -1919,78 +1916,78 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
 
       {/* Main Container: Daily Progress Report */}
       <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3 py-4 sm:p-6 space-y-4 sm:space-y-5">
-        {/* Executive Bento Overview Row: Exact Concentric Double-Bevel Cards (1px Gold + 3px Pearl) */}
+        {/* Executive Bento Overview Row: Dark Obsidian & Warm Gold Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-12 items-stretch gap-3 sm:gap-4 text-xs">
           {/* KPI 1: Total Listings */}
-          <div className="col-span-1 lg:col-span-3 rounded-[18px] border border-[#D8C17E] bg-[#E7E9ED] p-[3px] shadow-[0_6px_22px_rgba(15,23,42,0.06)] flex">
-            <div className="flex-1 rounded-[14px] bg-white px-3.5 py-3 sm:px-5 sm:py-3.5 flex flex-col justify-between gap-2.5 min-w-0">
+          <div className="col-span-1 lg:col-span-3 rounded-[18px] border border-[#E5B85C]/35 bg-[#1B1C20] p-[3px] shadow-[0_10px_30px_rgba(0,0,0,0.45)] flex">
+            <div className="flex-1 rounded-[14px] bg-[#141416] px-3.5 py-3 sm:px-5 sm:py-3.5 flex flex-col justify-between gap-2.5 min-w-0">
               <div className="flex items-center justify-between gap-2 sm:gap-3 min-w-0">
                 <div className="space-y-0.5 min-w-0">
                   <div className="flex items-center gap-1.5 sm:gap-2">
-                    <span className="w-1.5 h-3.5 sm:h-4 rounded-full bg-gradient-to-b from-[#E5C25C] to-[#A67B13] shrink-0" />
-                    <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-zinc-950 truncate">
+                    <span className="w-1.5 h-3.5 sm:h-4 rounded-full bg-gradient-to-b from-[#E5B85C] to-[#A67B13] shrink-0" />
+                    <span className="font-tech text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-zinc-100 truncate">
                       Total Listings
                     </span>
                   </div>
-                  <span className="text-[11px] sm:text-xs text-zinc-500 block pl-3 sm:pl-3.5 truncate">
+                  <span className="text-[11px] sm:text-xs text-zinc-400 block pl-3 sm:pl-3.5 truncate">
                     {MONTH_NAMES[selectedMonth - 1]} {selectedYear}
                   </span>
                 </div>
-                <div className="min-w-[44px] h-[40px] sm:min-w-[58px] sm:h-[50px] px-2 sm:px-3 rounded-xl sm:rounded-2xl bg-[#FFFBEA] border border-[#D9C27C] flex items-center justify-center shrink-0">
-                  <span className="text-lg sm:text-2xl font-display font-bold tabular-nums text-[#8F680C]">
+                <div className="min-w-[44px] h-[40px] sm:min-w-[58px] sm:h-[50px] px-2 sm:px-3 rounded-xl sm:rounded-2xl bg-[#1B1C20] border border-[#E5B85C]/45 flex items-center justify-center shrink-0">
+                  <span className="text-lg sm:text-2xl font-display font-bold tabular-nums text-[#E5B85C]">
                     {monthStats.listings}
                   </span>
                 </div>
               </div>
-              <div className="pt-2 border-t border-zinc-200/75 flex items-center min-w-0">
+              <div className="pt-2 border-t border-[#26272C] flex items-center min-w-0">
                 <span
-                  className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-500 block pl-3 sm:pl-3.5 truncate leading-tight"
+                  className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-400 block pl-3 sm:pl-3.5 truncate leading-tight"
                   title={`Top Lister (${MONTH_NAMES[selectedMonth - 1]} ${selectedYear}): ${monthStats.topListerLabel}`}
                 >
-                  TOP LISTER: <strong className="font-bold text-[#8A650C]">{monthStats.topListerLabel}</strong>
+                  TOP LISTER: <strong className="font-bold text-[#E5B85C]">{monthStats.topListerLabel}</strong>
                 </span>
               </div>
             </div>
           </div>
 
           {/* KPI 2: Total Inquiries */}
-          <div className="col-span-1 lg:col-span-3 rounded-[18px] border border-[#D8C17E] bg-[#E7E9ED] p-[3px] shadow-[0_6px_22px_rgba(15,23,42,0.06)] flex">
-            <div className="flex-1 rounded-[14px] bg-white px-3.5 py-3 sm:px-5 sm:py-3.5 flex flex-col justify-between gap-2.5 min-w-0">
+          <div className="col-span-1 lg:col-span-3 rounded-[18px] border border-[#E5B85C]/35 bg-[#1B1C20] p-[3px] shadow-[0_10px_30px_rgba(0,0,0,0.45)] flex">
+            <div className="flex-1 rounded-[14px] bg-[#141416] px-3.5 py-3 sm:px-5 sm:py-3.5 flex flex-col justify-between gap-2.5 min-w-0">
               <div className="flex items-center justify-between gap-2 sm:gap-3 min-w-0">
                 <div className="space-y-0.5 min-w-0">
                   <div className="flex items-center gap-1.5 sm:gap-2">
-                    <span className="w-1.5 h-3.5 sm:h-4 rounded-full bg-gradient-to-b from-[#E5C25C] to-[#A67B13] shrink-0" />
-                    <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-zinc-950 truncate">
+                    <span className="w-1.5 h-3.5 sm:h-4 rounded-full bg-gradient-to-b from-[#E5B85C] to-[#A67B13] shrink-0" />
+                    <span className="font-tech text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-zinc-100 truncate">
                       Total Inquiries
                     </span>
                   </div>
-                  <span className="text-[11px] sm:text-xs text-zinc-500 block pl-3 sm:pl-3.5 truncate">
+                  <span className="text-[11px] sm:text-xs text-zinc-400 block pl-3 sm:pl-3.5 truncate">
                     {MONTH_NAMES[selectedMonth - 1]} {selectedYear}
                   </span>
                 </div>
-                <div className="min-w-[44px] h-[40px] sm:min-w-[58px] sm:h-[50px] px-2 sm:px-3 rounded-xl sm:rounded-2xl bg-[#FFFBEA] border border-[#D9C27C] flex items-center justify-center shrink-0">
-                  <span className="text-lg sm:text-2xl font-display font-bold tabular-nums text-[#8F680C]">
+                <div className="min-w-[44px] h-[40px] sm:min-w-[58px] sm:h-[50px] px-2 sm:px-3 rounded-xl sm:rounded-2xl bg-[#1B1C20] border border-[#E5B85C]/45 flex items-center justify-center shrink-0">
+                  <span className="text-lg sm:text-2xl font-display font-bold tabular-nums text-[#E5B85C]">
                     {monthStats.inquiries}
                   </span>
                 </div>
               </div>
-              <div className="pt-2 border-t border-zinc-200/75 flex items-center min-w-0">
+              <div className="pt-2 border-t border-[#26272C] flex items-center min-w-0">
                 <span
-                  className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-500 block pl-3 sm:pl-3.5 truncate leading-tight"
+                  className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-400 block pl-3 sm:pl-3.5 truncate leading-tight"
                   title={`Top Inquirer (${MONTH_NAMES[selectedMonth - 1]} ${selectedYear}): ${monthStats.topInquirerLabel}`}
                 >
-                  TOP INQUIRER: <strong className="font-bold text-[#8A650C]">{monthStats.topInquirerLabel}</strong>
+                  TOP INQUIRER: <strong className="font-bold text-[#E5B85C]">{monthStats.topInquirerLabel}</strong>
                 </span>
               </div>
             </div>
           </div>
 
           {/* Card 3: Add Intern (Present in Office) */}
-          <div className="col-span-2 lg:col-span-6 rounded-[18px] border border-[#D8C17E] bg-[#E7E9ED] p-[3px] shadow-[0_6px_22px_rgba(15,23,42,0.06)] flex">
-            <div className="flex-1 rounded-[14px] bg-white px-3.5 sm:px-5 py-3.5 flex flex-col justify-between gap-2.5 min-w-0">
+          <div className="col-span-2 lg:col-span-6 rounded-[18px] border border-[#E5B85C]/35 bg-[#1B1C20] p-[3px] shadow-[0_10px_30px_rgba(0,0,0,0.45)] flex">
+            <div className="flex-1 rounded-[14px] bg-[#141416] px-3.5 sm:px-5 py-3.5 flex flex-col justify-between gap-2.5 min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-display font-bold text-zinc-950 flex items-center gap-2 text-xs tracking-wide">
-                  <Users className="w-4 h-4 text-[#A87E15] shrink-0" />
+                <span className="font-tech font-bold text-zinc-100 uppercase flex items-center gap-2 text-[11px] tracking-wider">
+                  <Users className="w-4 h-4 text-[#E5B85C] shrink-0" />
                   <span>Add Intern (Present in Office)</span>
                 </span>
 
@@ -1998,10 +1995,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   <button
                     type="button"
                     onClick={() => setIsManageRosterOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold bg-[#FFFBEA] hover:bg-[#F7EBC7] text-[#8A650C] border border-[#D9C27C] rounded-full transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
-                    title="Manage intern directory (add new interns or remove former interns)"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold bg-[#1B1C20] hover:bg-[#25262C] text-[#E5B85C] border border-[#E5B85C]/45 rounded-full transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                    title="Manage intern directory (add new interns or archive former interns)"
                   >
-                    <UserPlus className="w-3 h-3 text-[#A87E15]" />
+                    <UserPlus className="w-3 h-3 text-[#E5B85C]" />
                     <span>Manage Interns ({internRoster.length})</span>
                   </button>
                 </div>
@@ -2033,7 +2030,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                             ? `${selectedInternsToAdd.length} intern${selectedInternsToAdd.length > 1 ? 's' : ''} selected (search or click Add)`
                             : 'Select interns or type name...'
                         }
-                        className={`w-full text-xs uppercase font-medium pl-4 py-2 rounded-full border border-zinc-200/90 bg-[#FAF9F6] focus:bg-white text-zinc-900 placeholder:normal-case placeholder:text-zinc-400 focus:outline-hidden focus:border-[#C9A227] focus:ring-2 focus:ring-[#D4AF37]/20 transition-colors disabled:bg-zinc-100/80 disabled:text-zinc-400 disabled:cursor-not-allowed ${
+                        className={`w-full text-xs uppercase font-medium pl-4 py-2 rounded-full border border-[#2A2B30] bg-[#1B1C20] focus:bg-[#1F2025] text-zinc-100 placeholder:normal-case placeholder:text-zinc-500 focus:outline-hidden focus:border-[#E5B85C] focus:ring-2 focus:ring-[#E5B85C]/20 transition-colors disabled:bg-[#18191C] disabled:text-zinc-600 disabled:cursor-not-allowed ${
                           selectedInternsToAdd.length > 0 ? 'pr-24' : 'pr-9'
                         }`}
                       />
@@ -2043,7 +2040,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           <button
                             type="button"
                             onClick={() => setSelectedInternsToAdd([])}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#121316] text-[#F5DC86] text-[10px] font-bold hover:bg-zinc-800 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E5B85C]/20 border border-[#E5B85C]/45 text-[#E5B85C] text-[10px] font-bold hover:bg-[#E5B85C]/30 transition-colors cursor-pointer"
                             title="Clear selected interns"
                           >
                             <span>{selectedInternsToAdd.length}</span>
@@ -2054,7 +2051,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           type="button"
                           disabled={selectedDay === 'all'}
                           onClick={() => setIsInternPickerOpen((prev) => !prev)}
-                          className="p-1 text-zinc-500 hover:text-[#8A650C] disabled:opacity-40 disabled:cursor-not-allowed rounded-full transition-colors cursor-pointer"
+                          className="p-1 text-zinc-400 hover:text-[#E5B85C] disabled:opacity-40 disabled:cursor-not-allowed rounded-full transition-colors cursor-pointer"
                           title={
                             selectedDay === 'all'
                               ? 'Select a specific date in the header first'
@@ -2064,7 +2061,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                         >
                           <ChevronDown
                             className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                              isInternPickerOpen ? 'rotate-180 text-[#8A650C]' : ''
+                              isInternPickerOpen ? 'rotate-180 text-[#E5B85C]' : ''
                             }`}
                           />
                         </button>
@@ -2073,10 +2070,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
 
                     {/* Multi-Select Active Interns Dropdown Checklist */}
                     {isInternPickerOpen && selectedDay !== 'all' && (
-                      <div className="absolute left-0 right-0 top-full mt-2 z-40 w-full rounded-2xl border border-[#D8C17E] bg-white shadow-[0_14px_36px_rgba(15,23,42,0.14)] overflow-hidden">
+                      <div className="absolute left-0 right-0 top-full mt-2 z-40 w-full rounded-2xl border border-[#E5B85C]/45 bg-[#141416] shadow-[0_18px_46px_rgba(0,0,0,0.68)] overflow-hidden">
                         {/* Picker Header: Steady Label on Left + Select All / Clear on Right */}
-                        <div className="px-3 py-2 bg-[#FAF8F2] border-b border-zinc-200 flex items-center justify-between gap-2 text-[11px]">
-                          <span className="font-semibold text-zinc-700 truncate">
+                        <div className="px-3 py-2 bg-[#1A1B1F] border-b border-[#2A2B30] flex items-center justify-between gap-2 text-[11px]">
+                          <span className="font-semibold text-zinc-300 truncate">
                             Active Interns ({selectableRosterInterns.length} available)
                           </span>
                           <div className="flex items-center gap-2 shrink-0">
@@ -2091,16 +2088,16 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                   selectableRosterInterns.map((n) => n.trim().toUpperCase())
                                 )
                               }
-                              className="font-bold text-[#8A650C] hover:text-zinc-950 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                              className="font-bold text-[#E5B85C] hover:text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                             >
                               Select All
                             </button>
-                            <span className="text-zinc-300">|</span>
+                            <span className="text-zinc-600">|</span>
                             <button
                               type="button"
                               disabled={selectedInternsToAdd.length === 0}
                               onClick={() => setSelectedInternsToAdd([])}
-                              className="font-semibold text-zinc-500 hover:text-zinc-900 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                              className="font-semibold text-zinc-400 hover:text-zinc-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                             >
                               Clear
                             </button>
@@ -2121,10 +2118,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                     key={clean}
                                     aria-disabled="true"
                                     title={`${clean} is already added to this day's list`}
-                                    className="flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg border border-zinc-200/70 bg-zinc-100/75 text-zinc-400 text-left text-[11px] cursor-not-allowed select-none"
+                                    className="flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#232429] bg-[#18191D] text-zinc-600 text-left text-[11px] cursor-not-allowed select-none"
                                   >
                                     <span className="flex items-center gap-1.5 min-w-0">
-                                      <span className="w-3.5 h-3.5 rounded flex items-center justify-center shrink-0 border bg-zinc-200 border-zinc-300 text-zinc-400">
+                                      <span className="w-3.5 h-3.5 rounded flex items-center justify-center shrink-0 border bg-[#232429] border-[#2E3036] text-zinc-500">
                                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                                       </span>
                                       <span className="truncate font-medium">{clean}</span>
@@ -2140,16 +2137,16 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                   onClick={() => toggleInternSelection(clean)}
                                   className={`flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg border text-left text-[11px] transition-all cursor-pointer ${
                                     isChecked
-                                      ? 'border-[#C9A227] bg-[#FFFBEA] text-zinc-950 font-bold shadow-2xs'
-                                      : 'border-zinc-200 bg-white hover:border-[#D8C17E] hover:bg-[#FAF8F2] text-zinc-800 font-medium'
+                                      ? 'border-[#E5B85C] bg-[#E5B85C]/15 text-[#F5DC86] font-bold shadow-2xs'
+                                      : 'border-[#2A2B30] bg-[#1B1C20] hover:border-[#E5B85C]/50 hover:bg-[#222329] text-zinc-200 font-medium'
                                   }`}
                                 >
                                   <span className="flex items-center gap-1.5 min-w-0">
                                     <span
                                       className={`w-3.5 h-3.5 rounded flex items-center justify-center shrink-0 border transition-colors ${
                                         isChecked
-                                          ? 'bg-[#121316] border-[#121316] text-[#F5DC86]'
-                                          : 'bg-white border-zinc-300'
+                                          ? 'bg-[#E5B85C] border-[#E5B85C] text-zinc-950'
+                                          : 'bg-[#141416] border-zinc-600'
                                       }`}
                                     >
                                       {isChecked && (
@@ -2162,13 +2159,13 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                               );
                             })
                           ) : (
-                            <div className="col-span-2 py-3 text-center text-[11px] text-zinc-500">
+                            <div className="col-span-2 py-3 text-center text-[11px] text-zinc-400">
                               No matching intern in active directory.
                               {newPersonName.trim() && (
                                 <button
                                   type="button"
                                   onClick={() => handleAddPersons([newPersonName])}
-                                  className="mt-1.5 mx-auto flex items-center gap-1 px-3 py-1 rounded-full bg-[#FFFBEA] hover:bg-[#F7EBC7] text-[#8A650C] border border-[#D9C27C] font-bold cursor-pointer"
+                                  className="mt-1.5 mx-auto flex items-center gap-1 px-3 py-1 rounded-full bg-[#E5B85C]/15 hover:bg-[#E5B85C]/25 text-[#E5B85C] border border-[#E5B85C]/45 font-bold cursor-pointer"
                                 >
                                   <Plus className="w-3 h-3" />
                                   <span>Add &ldquo;{newPersonName.trim().toUpperCase()}&rdquo;</span>
@@ -2187,7 +2184,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       selectedDay === 'all' ||
                       (selectedInternsToAdd.length === 0 && !newPersonName.trim())
                     }
-                    className="px-4 py-2 text-xs font-bold rounded-full transition-all duration-150 shrink-0 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer bg-gradient-to-b from-[#E2C267] via-[#CCA43B] to-[#B5891C] hover:brightness-105 text-zinc-950 shadow-[0_3px_12px_rgba(181,137,28,0.28)] disabled:bg-none disabled:bg-zinc-400/90 disabled:text-white disabled:shadow-none disabled:cursor-not-allowed"
+                    className="px-4 py-2 text-xs font-bold rounded-full transition-all duration-150 shrink-0 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer bg-gradient-to-b from-[#E5B85C] via-[#CCA43B] to-[#B5891C] hover:brightness-105 text-zinc-950 shadow-[0_3px_12px_rgba(229,184,92,0.25)] disabled:bg-none disabled:bg-[#232429] disabled:text-zinc-500 disabled:shadow-none disabled:cursor-not-allowed"
                   >
                     <Plus className="w-3.5 h-3.5 stroke-[2.25]" />
                     <span>
@@ -2202,14 +2199,14 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
           </div>
         </div>
 
-        {/* Unified Task Workspace: Exact Concentric Double-Bevel Sheet (1px Gold + 3px Pearl) */}
-        <section className="rounded-[18px] border border-[#D8C17E] bg-[#E7E9ED] p-[3px] shadow-[0_8px_28px_rgba(15,23,42,0.07)]">
-          <div className="rounded-[14px] bg-white overflow-hidden">
+        {/* Unified Task Workspace: Dark Obsidian & Warm Gold Sheet */}
+        <section className="rounded-[18px] border border-[#E5B85C]/35 bg-[#1B1C20] p-[3px] shadow-[0_12px_36px_rgba(0,0,0,0.5)]">
+          <div className="rounded-[14px] bg-[#141416] overflow-hidden">
             {/* Integrated Filter & Search Toolbar */}
-            <div className="px-3.5 sm:px-5 py-3 bg-white border-b-[3px] border-[#E7E9ED] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-3 text-xs">
-              <div className="flex flex-wrap items-center gap-2 text-zinc-700">
-                <span className="text-xs font-medium text-zinc-600">Viewing:</span>
-                <span className="font-display font-bold text-[#8A650C] bg-[#FFFBEA] border border-[#D9C27C] px-2.5 sm:px-3 py-1 rounded-xl text-[11px] sm:text-xs">
+            <div className="px-3.5 sm:px-5 py-3 bg-[#141416] border-b border-[#2A2B30] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-3 text-xs">
+              <div className="flex flex-wrap items-center gap-2 text-zinc-300">
+                <span className="text-xs font-medium text-zinc-400">Viewing:</span>
+                <span className="font-display font-bold text-[#E5B85C] bg-[#1B1C20] border border-[#E5B85C]/45 px-2.5 sm:px-3 py-1 rounded-xl text-[11px] sm:text-xs">
                   {MONTH_NAMES[selectedMonth - 1]}{' '}
                   {selectedDay !== 'all'
                     ? `${selectedDay}, ${selectedYear} (${
@@ -2221,19 +2218,19 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5">
                 <div className="relative sm:w-64">
-                  <Search className="w-3.5 h-3.5 text-[#B5891C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-3.5 h-3.5 text-[#E5B85C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search name or task..."
-                    className="w-full text-xs pl-9 pr-7 py-1.5 rounded-full border border-zinc-200/90 bg-white text-zinc-900 placeholder:text-zinc-400 focus:outline-hidden focus:border-[#C9A227] focus:ring-2 focus:ring-[#D4AF37]/20"
+                    className="w-full text-xs pl-9 pr-7 py-1.5 rounded-full border border-[#2A2B30] bg-[#1B1C20] text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-[#E5B85C] focus:ring-2 focus:ring-[#E5B85C]/20"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-800 cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-200 cursor-pointer"
                       title="Clear search"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -2242,7 +2239,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 </div>
 
                 {/* Pill-Shaped Obsidian & Gold Segmented Status Filter */}
-                <div className="inline-flex items-center justify-between sm:justify-start p-1 rounded-full bg-[#F7F6F3] border border-zinc-200/80 overflow-x-auto">
+                <div className="inline-flex items-center justify-between sm:justify-start p-1 rounded-full bg-[#1B1C20] border border-[#2A2B30] overflow-x-auto">
                   {(['all', 'In progress', 'Blocked', 'Completed'] as const).map((statusOpt) => {
                     const active = statusFilter === statusOpt;
                     return (
@@ -2252,8 +2249,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                         onClick={() => setStatusFilter(statusOpt)}
                         className={`flex-1 sm:flex-initial px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
                           active
-                            ? 'bg-[#121316] text-[#F2D379] font-bold shadow-xs'
-                            : 'text-zinc-700 hover:text-zinc-950 hover:bg-white'
+                            ? 'bg-[#E5B85C] text-zinc-950 font-bold shadow-xs'
+                            : 'text-zinc-400 hover:text-zinc-100 hover:bg-[#24252B]'
                         }`}
                       >
                         {statusOpt === 'all' ? 'All' : statusOpt}
@@ -2323,10 +2320,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         initialDay={selectedDay}
       />
 
-      {/* Download Report Modal (Obsidian & Gold Header + Crisp White Body · Compact Two-Column Row + Floating Calendar Popover) */}
+      {/* Download Report Modal (Dark Obsidian & Warm Gold · Compact Two-Column Row + Floating Calendar Popover) */}
       {isExportOpen && (
         <div
-          className="fixed inset-0 z-50 bg-zinc-950/55 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) {
               setIsDownloadCalendarOpen(false);
@@ -2334,16 +2331,16 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
             }
           }}
         >
-          <div className="rounded-[18px] border border-[#D8C17E] bg-[#E7E9ED] p-[3px] shadow-2xl max-w-lg w-full text-zinc-900">
-            <div className="bg-white rounded-[14px] flex flex-col">
+          <div className="rounded-[18px] border border-[#E5B85C]/45 bg-[#1B1C20] p-[3px] shadow-[0_24px_64px_rgba(0,0,0,0.75)] max-w-lg w-full text-zinc-100">
+            <div className="bg-[#141416] rounded-[14px] flex flex-col">
               <div className="rounded-t-[14px] overflow-hidden shrink-0">
-                <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#F7E297] to-[#8A640D]" />
-                <div className="px-4 sm:px-5 py-3 sm:py-3.5 bg-obsidian-luxury border-b-2 border-[#D4AF37] flex items-center justify-between">
+                <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#E5B85C] to-[#8A640D]" />
+                <div className="px-4 sm:px-5 py-3 sm:py-3.5 bg-[#0F1013] border-b border-[#E5B85C]/45 flex items-center justify-between">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#F7E192] to-[#C29720] text-zinc-950 flex items-center justify-center shrink-0">
                       <Download className="w-3.5 h-3.5 stroke-[2.25]" />
                     </div>
-                    <span className="font-display font-bold text-xs tracking-wider text-[#F5DC86] uppercase truncate">
+                    <span className="font-tech font-bold text-xs tracking-wider text-[#E5B85C] uppercase truncate">
                       Download Progress Report
                     </span>
                   </div>
@@ -2362,10 +2359,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
               <div className="p-4 sm:p-5 space-y-3.5 text-xs">
                 {/* Coverage Scope Selection */}
                 <div className="space-y-1.5">
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-700">
+                  <label className="block font-tech text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                     Select Report Coverage
                   </label>
-                  <div className="grid grid-cols-3 gap-1.5 bg-[#FAF8F2] border border-zinc-300 p-1 rounded-xl">
+                  <div className="grid grid-cols-3 gap-1.5 bg-[#1B1C20] border border-[#2A2B30] p-1 rounded-xl">
                     {(
                       [
                         { key: 'daily', label: 'Selected Day' },
@@ -2385,8 +2382,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           }}
                           className={`py-2 px-1.5 sm:px-3 rounded-lg font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${
                             active
-                              ? 'bg-[#121317] text-[#F5DC86] shadow-xs ring-1 ring-[#D4AF37]/60'
-                              : 'text-zinc-700 hover:text-zinc-950 hover:bg-white'
+                              ? 'bg-[#E5B85C] text-zinc-950 shadow-xs'
+                              : 'text-zinc-400 hover:text-zinc-100 hover:bg-[#232429]'
                           }`}
                         >
                           {opt.label}
@@ -2399,8 +2396,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 {/* Two-Column Dropdown Row Below the Tabs: YEAR (Left) + DATE / WEEK / MONTH (Right) */}
                 <div className="grid grid-cols-12 gap-2.5">
                   {/* Left Card: YEAR */}
-                  <div className="col-span-4 bg-[#FAF8F2] border border-zinc-200/90 rounded-xl px-3 py-2 flex flex-col justify-between gap-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                  <div className="col-span-4 bg-[#1B1C20] border border-[#2A2B30] rounded-xl px-3 py-2 flex flex-col justify-between gap-1">
+                    <span className="font-tech text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                       Year
                     </span>
                     <select
@@ -2409,10 +2406,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       onChange={(e) =>
                         handleDownloadPeriodChange(Number(e.target.value), downloadMonth)
                       }
-                      className="w-full bg-white border border-zinc-300 hover:border-[#C59B22] rounded-lg px-2 py-1.5 font-mono font-bold text-zinc-950 text-xs cursor-pointer focus:outline-hidden focus:border-[#C59B22]"
+                      className="w-full bg-[#141416] border border-[#2A2B30] hover:border-[#E5B85C] rounded-lg px-2 py-1.5 font-mono font-bold text-zinc-100 text-xs cursor-pointer focus:outline-hidden focus:border-[#E5B85C]"
                     >
                       {availableYears.map((yr) => (
-                        <option key={yr} value={yr} className="bg-white text-zinc-950">
+                        <option key={yr} value={yr} className="bg-[#141416] text-zinc-100">
                           {yr}
                         </option>
                       ))}
@@ -2422,9 +2419,9 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   {/* Right Card: DATE (MON–FRI) / OFFICE WEEK (MON–FRI) / MONTH */}
                   <div
                     ref={downloadCalendarRef}
-                    className="col-span-8 relative bg-[#FAF8F2] border border-zinc-200/90 rounded-xl px-3 py-2 flex flex-col justify-between gap-1"
+                    className="col-span-8 relative bg-[#1B1C20] border border-[#2A2B30] rounded-xl px-3 py-2 flex flex-col justify-between gap-1"
                   >
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                    <span className="font-tech text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                       {downloadScope === 'daily'
                         ? 'Date (Mon–Fri)'
                         : downloadScope === 'weekly'
@@ -2457,19 +2454,19 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                 setHoveredDownloadWeekIdx(null);
                                 setIsDownloadCalendarOpen((prev) => !prev);
                               }}
-                              className={`w-full flex items-center justify-between gap-2 bg-white border rounded-lg px-2.5 py-1.5 text-xs font-bold text-zinc-950 transition-all cursor-pointer ${
+                              className={`w-full flex items-center justify-between gap-2 bg-[#141416] border rounded-lg px-2.5 py-1.5 text-xs font-bold text-zinc-100 transition-all cursor-pointer ${
                                 isDownloadCalendarOpen
-                                  ? 'border-[#C59B22] ring-2 ring-[#D4AF37]/25'
-                                  : 'border-zinc-300 hover:border-[#C59B22]'
+                                  ? 'border-[#E5B85C] ring-2 ring-[#E5B85C]/25'
+                                  : 'border-[#2A2B30] hover:border-[#E5B85C]'
                               }`}
                             >
                               <span className="flex items-center gap-2 min-w-0">
-                                <Calendar className="w-3.5 h-3.5 text-[#A87E15] shrink-0" />
+                                <Calendar className="w-3.5 h-3.5 text-[#E5B85C] shrink-0" />
                                 <span className="truncate">{buttonLabel}</span>
                               </span>
                               <ChevronDown
-                                className={`w-3.5 h-3.5 text-zinc-500 shrink-0 transition-transform duration-150 ${
-                                  isDownloadCalendarOpen ? 'rotate-180 text-[#8A650C]' : ''
+                                className={`w-3.5 h-3.5 text-zinc-400 shrink-0 transition-transform duration-150 ${
+                                  isDownloadCalendarOpen ? 'rotate-180 text-[#E5B85C]' : ''
                                 }`}
                               />
                             </button>
@@ -2525,11 +2522,11 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
 
                                 return (
                                   <div
-                                    className="absolute right-0 top-full mt-2 z-50 w-[308px] sm:w-[328px] rounded-2xl border border-[#D8C17E] bg-white p-3.5 shadow-[0_18px_48px_rgba(15,23,42,0.22)] space-y-2.5 text-zinc-900"
+                                    className="absolute right-0 top-full mt-2 z-50 w-[308px] sm:w-[328px] rounded-2xl border border-[#E5B85C]/45 bg-[#141416] p-3.5 shadow-[0_18px_48px_rgba(0,0,0,0.75)] space-y-2.5 text-zinc-100"
                                     onMouseLeave={() => setHoveredDownloadWeekIdx(null)}
                                   >
                                     {/* Popover Header: Month/Year + Left/Right Month Arrows */}
-                                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#EFE6CA]">
+                                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#2A2B30]">
                                       <button
                                         type="button"
                                         onClick={() => {
@@ -2544,14 +2541,14 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                           setHoveredDownloadWeekIdx(null);
                                           handleDownloadPeriodChange(nextY, nextM);
                                         }}
-                                        className="p-1.5 rounded-lg hover:bg-[#FAF5E4] text-zinc-700 hover:text-zinc-950 transition-colors cursor-pointer shrink-0"
+                                        className="p-1.5 rounded-lg hover:bg-[#232429] text-zinc-400 hover:text-zinc-100 transition-colors cursor-pointer shrink-0"
                                         aria-label="Previous month"
                                         title="Previous month"
                                       >
                                         <ChevronLeft className="w-4 h-4" />
                                       </button>
 
-                                      <div className="font-display font-bold text-xs text-zinc-950 text-center min-w-0">
+                                      <div className="font-tech font-bold text-xs uppercase tracking-wider text-zinc-100 text-center min-w-0">
                                         {MONTH_NAMES[downloadMonth - 1]} {downloadYear}
                                       </div>
 
@@ -2569,7 +2566,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                           setHoveredDownloadWeekIdx(null);
                                           handleDownloadPeriodChange(nextY, nextM);
                                         }}
-                                        className="p-1.5 rounded-lg hover:bg-[#FAF5E4] text-zinc-700 hover:text-zinc-950 transition-colors cursor-pointer shrink-0"
+                                        className="p-1.5 rounded-lg hover:bg-[#232429] text-zinc-400 hover:text-zinc-100 transition-colors cursor-pointer shrink-0"
                                         aria-label="Next month"
                                         title="Next month"
                                       >
@@ -2585,7 +2582,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                           <div
                                             key={`dl-pop-hdr-${dayLbl}`}
                                             className={`text-[10px] font-bold uppercase tracking-wider py-0.5 ${
-                                              isWknd ? 'text-zinc-300' : 'text-zinc-500'
+                                              isWknd ? 'text-zinc-600' : 'text-zinc-400'
                                             }`}
                                           >
                                             {dayLbl}
@@ -2594,7 +2591,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                       })}
                                     </div>
 
-                                    {/* Calendar Date Grid (No Dots · Soft Light-Gold = Logs · Border Outline = Today · Solid Dark-Gold = Selected Day or Mon–Fri Week) */}
+                                    {/* Calendar Date Grid (No Dots · Soft Gold Tint = Logs · Border Outline = Today · Solid Gold = Selected Day or Mon–Fri Week) */}
                                     <div className="grid grid-cols-7 gap-1">
                                       {Array.from({ length: firstDow }).map((_, idx) => (
                                         <div key={`dl-pop-empty-${idx}`} className="h-7" />
@@ -2702,17 +2699,17 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                             className={`h-7 rounded-lg text-[11px] font-mono flex items-center justify-center transition-all ${
                                               isWeekend
                                                 ? downloadScope === 'weekly' && rowWeekIdx >= 0
-                                                  ? 'text-zinc-300 cursor-pointer'
-                                                  : 'text-zinc-300 cursor-not-allowed'
+                                                  ? 'text-zinc-600 cursor-pointer'
+                                                  : 'text-zinc-600 cursor-not-allowed'
                                                 : isSolidGoldSelected
-                                                ? 'bg-gradient-to-b from-[#C89D28] to-[#9A7310] text-white font-bold shadow-xs cursor-pointer'
+                                                ? 'bg-gradient-to-b from-[#E5B85C] to-[#B5891C] text-zinc-950 font-bold shadow-xs cursor-pointer'
                                                 : isRealToday
                                                 ? `${
-                                                    hasLogs ? 'bg-[#FFF6D6]' : 'bg-white'
-                                                  } border-2 border-[#B5891C] text-zinc-950 font-bold cursor-pointer hover:bg-[#FAF5E4]`
+                                                    hasLogs ? 'bg-[#E5B85C]/20' : 'bg-[#1B1C20]'
+                                                  } border-2 border-[#E5B85C] text-white font-bold cursor-pointer hover:bg-[#232429]`
                                                 : hasLogs
-                                                ? 'bg-[#FFF6D6] hover:bg-[#F5E4AE] text-[#7A5908] font-semibold border border-[#E5C975]/75 cursor-pointer'
-                                                : 'text-zinc-700 hover:bg-[#FAF5E4] hover:text-zinc-950 cursor-pointer'
+                                                ? 'bg-[#E5B85C]/15 hover:bg-[#E5B85C]/25 text-[#F5DC86] font-semibold border border-[#E5B85C]/40 cursor-pointer'
+                                                : 'text-zinc-300 hover:bg-[#232429] hover:text-white cursor-pointer'
                                             }`}
                                           >
                                             <span className="leading-none">{dayNum}</span>
@@ -2722,28 +2719,28 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                     </div>
 
                                     {/* Popover Footer */}
-                                    <div className="pt-2 border-t border-[#EFE6CA] space-y-1.5 text-[10px] text-zinc-500">
+                                    <div className="pt-2 border-t border-[#2A2B30] space-y-1.5 text-[10px] text-zinc-400">
                                       <div className="flex items-center justify-between gap-2">
                                         {downloadScope === 'weekly' ? (
-                                          <span className="text-[10px] text-zinc-500 font-medium">
+                                          <span className="text-[10px] text-zinc-400 font-medium">
                                             Click any day to select its Mon–Fri week
                                           </span>
                                         ) : (
                                           <div className="flex flex-wrap items-center gap-2.5">
                                             <span className="inline-flex items-center gap-1">
-                                              <span className="w-2.5 h-2.5 rounded-[4px] bg-gradient-to-b from-[#C89D28] to-[#9A7310] inline-block shrink-0" />
-                                              <span className="font-semibold text-zinc-800">
+                                              <span className="w-2.5 h-2.5 rounded-[4px] bg-gradient-to-b from-[#E5B85C] to-[#B5891C] inline-block shrink-0" />
+                                              <span className="font-semibold text-zinc-200">
                                                 Selected
                                               </span>
                                             </span>
                                             <span className="inline-flex items-center gap-1">
-                                              <span className="w-2.5 h-2.5 rounded-[4px] bg-white border-2 border-[#B5891C] inline-block shrink-0" />
-                                              <span className="font-semibold text-zinc-800">
+                                              <span className="w-2.5 h-2.5 rounded-[4px] bg-[#1B1C20] border-2 border-[#E5B85C] inline-block shrink-0" />
+                                              <span className="font-semibold text-zinc-200">
                                                 Today
                                               </span>
                                             </span>
                                             <span className="inline-flex items-center gap-1">
-                                              <span className="w-2.5 h-2.5 rounded-[4px] bg-[#FFF6D6] border border-[#E5C975] inline-block shrink-0" />
+                                              <span className="w-2.5 h-2.5 rounded-[4px] bg-[#E5B85C]/20 border border-[#E5B85C]/50 inline-block shrink-0" />
                                               <span>With logs</span>
                                             </span>
                                           </div>
@@ -2784,7 +2781,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                             setDownloadFeedback(null);
                                             setIsDownloadCalendarOpen(false);
                                           }}
-                                          className="px-2.5 py-1 rounded-lg bg-[#FFFBEA] hover:bg-[#F5E4AE] text-[#8A650C] border border-[#D9C27C] font-bold text-[10px] transition-colors cursor-pointer shrink-0"
+                                          className="px-2.5 py-1 rounded-lg bg-[#1B1C20] hover:bg-[#25262C] text-[#E5B85C] border border-[#E5B85C]/45 font-bold text-[10px] transition-colors cursor-pointer shrink-0"
                                         >
                                           Today
                                         </button>
@@ -2804,10 +2801,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                         onChange={(e) =>
                           handleDownloadPeriodChange(downloadYear, Number(e.target.value))
                         }
-                        className="w-full bg-white border border-zinc-300 hover:border-[#C59B22] rounded-lg px-2.5 py-1.5 font-bold text-zinc-950 text-xs cursor-pointer focus:outline-hidden focus:border-[#C59B22]"
+                        className="w-full bg-[#141416] border border-[#2A2B30] hover:border-[#E5B85C] rounded-lg px-2.5 py-1.5 font-bold text-zinc-100 text-xs cursor-pointer focus:outline-hidden focus:border-[#E5B85C]"
                       >
                         {MONTH_NAMES.map((mName, idx) => (
-                          <option key={mName} value={idx + 1} className="bg-white text-zinc-950">
+                          <option key={mName} value={idx + 1} className="bg-[#141416] text-zinc-100">
                             {mName}
                           </option>
                         ))}
@@ -2817,29 +2814,29 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 </div>
 
                 {/* Summary Preview */}
-                <div className="bg-[#FAF8F2] border border-[#D4AF37]/45 rounded-xl p-3.5 space-y-2">
+                <div className="bg-[#1B1C20] border border-[#E5B85C]/35 rounded-xl p-3.5 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-zinc-600 font-medium">Period Included:</span>
-                    <span className="font-bold text-[#8A670E]">
+                    <span className="text-zinc-400 font-medium">Period Included:</span>
+                    <span className="font-bold text-[#E5B85C]">
                       {scopedDownloadData.periodLabel}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-[#D4AF37]/25">
-                    <span className="text-zinc-600 font-medium">Total Tasks:</span>
-                    <span className="font-mono font-bold text-sm text-zinc-950 tabular-nums">
+                  <div className="flex items-center justify-between pt-2 border-t border-[#2A2B30]">
+                    <span className="text-zinc-400 font-medium">Total Tasks:</span>
+                    <span className="font-mono font-bold text-sm text-zinc-100 tabular-nums">
                       {scopedDownloadData.tasks.length}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#D4AF37]/25">
-                    <span className="text-zinc-600 font-medium shrink-0">File Name:</span>
-                    <span className="font-mono font-bold text-[11px] text-zinc-900 truncate">
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#2A2B30]">
+                    <span className="text-zinc-400 font-medium shrink-0">File Name:</span>
+                    <span className="font-mono font-bold text-[11px] text-zinc-200 truncate">
                       {scopedDownloadData.exportFilename}
                     </span>
                   </div>
                 </div>
 
                 {downloadFeedback && (
-                  <div className="bg-emerald-50 text-emerald-800 border border-emerald-300 px-3 py-2 rounded-xl text-center font-semibold">
+                  <div className="bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 px-3 py-2 rounded-xl text-center font-semibold">
                     ✓ {downloadFeedback}
                   </div>
                 )}
@@ -2850,20 +2847,20 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                     type="button"
                     onClick={handleDownloadPdf}
                     disabled={scopedDownloadData.tasks.length === 0}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#F7E192] via-[#D4AF37] to-[#C29720] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-xl font-bold transition-all cursor-pointer shadow-[0_2px_14px_rgba(212,175,55,0.32)] ring-1 ring-[#B58B18]/45"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#F7E192] via-[#E5B85C] to-[#C29720] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-xl font-bold transition-all cursor-pointer shadow-[0_2px_14px_rgba(229,184,92,0.3)] ring-1 ring-[#E5B85C]/45"
                   >
                     <FileText className="w-4 h-4 text-zinc-950 stroke-[2.25]" />
                     <span>Download PDF Report</span>
                   </button>
                 </div>
 
-                <div className="text-right pt-2 border-t border-zinc-200">
+                <div className="text-right pt-2 border-t border-[#2A2B30]">
                   <button
                     onClick={() => {
                       setIsDownloadCalendarOpen(false);
                       setIsExportOpen(false);
                     }}
-                    className="px-4 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-semibold cursor-pointer transition-colors"
+                    className="px-4 py-1.5 rounded-lg bg-[#1B1C20] hover:bg-[#25262C] text-zinc-200 border border-[#2A2B30] font-semibold cursor-pointer transition-colors"
                   >
                     Close
                   </button>
@@ -2874,10 +2871,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         </div>
       )}
 
-      {/* Manage Intern Roster Modal (Single-Scroll Tabbed Directory · Zero Nested Scrollbars) */}
+      {/* Manage Intern Roster Modal (Dark Obsidian & Warm Gold · Single-Scroll Tabbed Directory) */}
       {isManageRosterOpen && (
         <div
-          className="fixed inset-0 z-50 bg-zinc-950/55 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) {
               setPendingRosterAction(null);
@@ -2885,15 +2882,15 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
             }
           }}
         >
-          <div className="rounded-[18px] border border-[#D8C17E] bg-[#E7E9ED] p-[3px] shadow-2xl max-w-5xl w-full text-zinc-900">
-            <div className="relative bg-white rounded-[14px] overflow-hidden flex flex-col max-h-[90dvh] sm:max-h-[86vh]">
-              <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#F7E297] to-[#8A640D] shrink-0" />
-              <div className="px-4 sm:px-5 py-3 sm:py-3.5 bg-obsidian-luxury border-b-2 border-[#D4AF37] flex items-center justify-between shrink-0">
+          <div className="rounded-[18px] border border-[#E5B85C]/45 bg-[#1B1C20] p-[3px] shadow-[0_24px_64px_rgba(0,0,0,0.75)] max-w-5xl w-full text-zinc-100">
+            <div className="relative bg-[#141416] rounded-[14px] overflow-hidden flex flex-col max-h-[90dvh] sm:max-h-[86vh]">
+              <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#E5B85C] to-[#8A640D] shrink-0" />
+              <div className="px-4 sm:px-5 py-3 sm:py-3.5 bg-[#0F1013] border-b border-[#E5B85C]/45 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#F7E192] to-[#C29720] text-zinc-950 flex items-center justify-center shrink-0">
                     <Users className="w-3.5 h-3.5 stroke-[2.25]" />
                   </div>
-                  <span className="font-display font-bold text-xs tracking-wider text-[#F5DC86] uppercase truncate">
+                  <span className="font-tech font-bold text-xs tracking-wider text-[#E5B85C] uppercase truncate">
                     Manage Interns
                   </span>
                 </div>
@@ -2909,18 +2906,18 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
               </div>
 
               {/* Pinned Top Controls (Note, Add Intern Form, Tabs & Search) — Never scrolls away */}
-              <div className="px-4 sm:px-5 pt-3.5 pb-2.5 space-y-2.5 text-xs shrink-0 border-b border-zinc-200 bg-white">
+              <div className="px-4 sm:px-5 pt-3.5 pb-2.5 space-y-2.5 text-xs shrink-0 border-b border-[#2A2B30] bg-[#141416]">
                 {/* Simple, professional note */}
-                <div className="bg-[#FAF8F2] border border-[#E5DAB8] rounded-lg px-3 py-2 text-[11px] text-zinc-600 leading-relaxed flex flex-wrap items-center justify-between gap-2">
+                <div className="bg-[#1B1C20] border border-[#2A2B30] rounded-lg px-3 py-2 text-[11px] text-zinc-300 leading-relaxed flex flex-wrap items-center justify-between gap-2">
                   <span>
                     Click any field below to edit an intern&apos;s details. Once an intern is{' '}
-                    <strong className="text-zinc-800">Archived</strong>, they cannot be returned to{' '}
-                    <strong className="text-zinc-800">Active</strong>, but all their past records stay saved.
+                    <strong className="text-[#E5B85C]">Archived</strong>, they cannot be returned to{' '}
+                    <strong className="text-white">Active</strong>, but all their past records stay saved.
                   </span>
                   <button
                     type="button"
                     onClick={handleResetRoster}
-                    className="text-[#9A7410] hover:text-zinc-950 underline text-[11px] font-semibold cursor-pointer shrink-0"
+                    className="text-[#E5B85C] hover:text-white underline text-[11px] font-semibold cursor-pointer shrink-0"
                   >
                     Reset Default List
                   </button>
@@ -2928,7 +2925,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
 
                 {/* Feedback toast */}
                 {rosterFeedback && (
-                  <div className="bg-[#FDF8E7] text-[#7A5908] border border-[#D4AF37]/60 px-3 py-1.5 rounded-lg text-center text-xs font-medium">
+                  <div className="bg-[#E5B85C]/15 text-[#F5DC86] border border-[#E5B85C]/45 px-3 py-1.5 rounded-lg text-center text-xs font-medium">
                     {rosterFeedback}
                   </div>
                 )}
@@ -2944,13 +2941,13 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       newRosterYear
                     );
                   }}
-                  className="grid grid-cols-1 sm:grid-cols-[132px_minmax(215px,1.2fr)_minmax(225px,1.3fr)_148px] items-center gap-2 bg-[#FAF8F2] border border-zinc-200/90 p-2 rounded-xl"
+                  className="grid grid-cols-1 sm:grid-cols-[132px_minmax(215px,1.2fr)_minmax(225px,1.3fr)_148px] items-center gap-2 bg-[#1B1C20] border border-[#2A2B30] p-2 rounded-xl"
                 >
                   <div
-                    className="flex items-center justify-center px-1.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-[11px] font-mono font-bold tabular-nums text-zinc-900 focus-within:border-[#C59B22]"
+                    className="flex items-center justify-center px-1.5 py-1.5 rounded-lg border border-[#2A2B30] bg-[#141416] text-[11px] font-mono font-bold tabular-nums text-zinc-100 focus-within:border-[#E5B85C]"
                     title="Emp. No. format: APG-YEAR-EMP NO. (edit Year or Emp. No.)"
                   >
-                    <span className="text-zinc-400 select-none shrink-0">APG-</span>
+                    <span className="text-zinc-500 select-none shrink-0">APG-</span>
                     <input
                       type="text"
                       inputMode="numeric"
@@ -2960,9 +2957,9 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       placeholder="2026"
                       aria-label="New intern year"
                       title="Year (e.g. 2026)"
-                      className="w-[30px] bg-transparent text-center text-zinc-900 placeholder:text-zinc-400 focus:outline-hidden focus:underline"
+                      className="w-[30px] bg-transparent text-center text-zinc-100 placeholder:text-zinc-600 focus:outline-hidden focus:underline"
                     />
-                    <span className="text-zinc-400 select-none shrink-0">-</span>
+                    <span className="text-zinc-500 select-none shrink-0">-</span>
                     <input
                       type="text"
                       value={newRosterEmpNo}
@@ -2974,7 +2971,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       placeholder={getNextNumericEmployeeNo(internDirectory)}
                       aria-label="New intern employee number"
                       title="Emp. No. (auto-assigned if left blank)"
-                      className="w-[30px] bg-transparent text-center text-[#8A650C] placeholder:text-zinc-400 focus:outline-hidden focus:underline"
+                      className="w-[30px] bg-transparent text-center text-[#E5B85C] placeholder:text-zinc-600 focus:outline-hidden focus:underline"
                     />
                   </div>
                   <input
@@ -2983,7 +2980,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                     onChange={(e) => setNewRosterFullName(e.target.value)}
                     placeholder="Full Name (e.g. Kizziah Ishi C. De Guerto)"
                     aria-label="New intern full name"
-                    className="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-zinc-900 placeholder:text-zinc-400 focus:outline-hidden focus:border-[#C59B22]"
+                    className="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[#2A2B30] bg-[#141416] text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-[#E5B85C]"
                   />
                   <input
                     type="text"
@@ -2991,12 +2988,12 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                     onChange={(e) => setNewRosterRole(e.target.value)}
                     placeholder="Role / Position (e.g. IT / Marketing Associate)"
                     aria-label="New intern role or position"
-                    className="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-zinc-900 placeholder:text-zinc-400 focus:outline-hidden focus:border-[#C59B22]"
+                    className="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[#2A2B30] bg-[#141416] text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-[#E5B85C]"
                   />
                   <button
                     type="submit"
                     disabled={!newRosterFullName.trim()}
-                    className="justify-center px-2.5 py-1.5 text-xs font-bold text-zinc-950 bg-gradient-to-r from-[#F7E192] via-[#D4AF37] to-[#C29720] hover:brightness-105 disabled:opacity-45 rounded-lg transition-all flex items-center gap-1 whitespace-nowrap cursor-pointer shadow-[0_2px_10px_rgba(212,175,55,0.28)] ring-1 ring-[#B58B18]/45"
+                    className="justify-center px-2.5 py-1.5 text-xs font-bold text-zinc-950 bg-gradient-to-r from-[#F7E192] via-[#E5B85C] to-[#C29720] hover:brightness-105 disabled:opacity-45 rounded-lg transition-all flex items-center gap-1 whitespace-nowrap cursor-pointer shadow-[0_2px_10px_rgba(229,184,92,0.28)] ring-1 ring-[#E5B85C]/45"
                   >
                     <Plus className="w-3.5 h-3.5 text-zinc-950 stroke-[2.25] shrink-0" />
                     <span>Add Intern</span>
@@ -3005,7 +3002,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
 
                 {/* Status Filter Tabs + Search Input (Side-by-Side) */}
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-0.5">
-                  <div className="inline-flex items-center p-1 rounded-xl bg-[#F4EFE0] border border-[#E2D4AA] shrink-0">
+                  <div className="inline-flex items-center p-1 rounded-xl bg-[#1B1C20] border border-[#2A2B30] shrink-0">
                     {(
                       [
                         {
@@ -3034,8 +3031,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           onClick={() => setManageStatusTab(tab.key)}
                           className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
                             isActiveTab
-                              ? 'bg-[#121316] text-[#F2D379] shadow-xs'
-                              : 'text-zinc-700 hover:text-zinc-950'
+                              ? 'bg-[#E5B85C] text-zinc-950 shadow-xs'
+                              : 'text-zinc-400 hover:text-zinc-100'
                           }`}
                         >
                           {tab.label}
@@ -3045,19 +3042,19 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   </div>
 
                   <div className="relative flex-1 min-w-[200px]">
-                    <Search className="w-3.5 h-3.5 text-[#B5891C] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Search className="w-3.5 h-3.5 text-[#E5B85C] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
                       value={manageSearchQuery}
                       onChange={(e) => setManageSearchQuery(e.target.value)}
                       placeholder="Search by Emp. No. (e.g. APG-2026-104), full name, or role..."
-                      className="w-full text-xs pl-8 pr-8 py-1.5 rounded-xl border border-zinc-200 bg-[#FAF9F5] focus:bg-white text-zinc-900 placeholder:text-zinc-400 focus:outline-hidden focus:border-[#C9A227]"
+                      className="w-full text-xs pl-8 pr-8 py-1.5 rounded-xl border border-[#2A2B30] bg-[#1B1C20] focus:bg-[#202127] text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-[#E5B85C]"
                     />
                     {manageSearchQuery && (
                       <button
                         type="button"
                         onClick={() => setManageSearchQuery('')}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-800 cursor-pointer"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-200 cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -3067,7 +3064,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
               </div>
 
               {/* Sticky Column Labels Header (Desktop) — 4 Clean Columns (Emp. No., Full Name, Role / Position, Status / Action) */}
-              <div className="hidden sm:grid sm:grid-cols-[132px_minmax(215px,1.2fr)_minmax(225px,1.3fr)_148px] items-center gap-2 px-6 py-2 bg-[#FAF8F2] border-b border-[#E5DAB8] text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0">
+              <div className="hidden sm:grid sm:grid-cols-[132px_minmax(215px,1.2fr)_minmax(225px,1.3fr)_148px] items-center gap-2 px-6 py-2 bg-[#0F1013] border-b border-[#E5B85C]/40 font-tech text-[10px] font-bold uppercase tracking-wider text-[#E5B85C] shrink-0">
                 <span className="text-center">Emp. No.</span>
                 <span>Full Name</span>
                 <span>Role / Position</span>
@@ -3077,7 +3074,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
               </div>
 
               {/* ONE Single Scrollable Intern List Container (Zero Nested Scrollbars) */}
-              <div className="flex-1 overflow-y-auto px-4 sm:px-5 py-3 space-y-1.5 bg-[#FAF9F5]">
+              <div className="flex-1 overflow-y-auto px-4 sm:px-5 py-3 space-y-1.5 bg-[#101114]">
                 {(() => {
                   const filteredInterns = internDirectory
                     .map((profile, idx) => ({ profile, idx }))
@@ -3106,7 +3103,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
 
                   if (filteredInterns.length === 0) {
                     return (
-                      <div className="py-10 text-center text-xs text-zinc-500 bg-white rounded-xl border border-zinc-200">
+                      <div className="py-10 text-center text-xs text-zinc-400 bg-[#141416] rounded-xl border border-[#2A2B30]">
                         No interns match your current filter.
                       </div>
                     );
@@ -3126,19 +3123,19 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                         key={`intern-row-${idx}`}
                         className={`grid grid-cols-1 sm:grid-cols-[132px_minmax(215px,1.2fr)_minmax(225px,1.3fr)_148px] items-center gap-2 px-2.5 py-1.5 rounded-xl border text-xs transition-colors ${
                           isActive
-                            ? 'bg-white border-zinc-200/90 hover:border-[#D8C17E] text-zinc-900 shadow-2xs'
-                            : 'bg-white/85 border-zinc-200/80 text-zinc-700'
+                            ? 'bg-[#18191D] border-[#2A2B30] hover:border-[#E5B85C]/50 text-zinc-100 shadow-2xs'
+                            : 'bg-[#141518] border-[#232429] text-zinc-400'
                         }`}
                       >
                         <div
                           title={`Employee No.: APG-${idYear}-${profile.employee_no} (click Year or Emp. No. to edit)`}
                           className={`flex items-center justify-center px-1.5 py-1 text-[11px] font-mono font-bold tabular-nums rounded-lg border transition-colors ${
                             isActive
-                              ? 'text-[#8A650C] bg-[#FFFBEA] border-[#DFC67A] focus-within:bg-white focus-within:border-[#B5891C]'
-                              : 'text-zinc-600 bg-zinc-100 border-zinc-200 focus-within:bg-white focus-within:text-zinc-950 focus-within:border-[#C59B22]'
+                              ? 'text-[#E5B85C] bg-[#141416] border-[#E5B85C]/45 focus-within:border-[#E5B85C]'
+                              : 'text-zinc-400 bg-[#141416] border-[#2A2B30] focus-within:text-zinc-100 focus-within:border-[#E5B85C]'
                           }`}
                         >
-                          <span className="text-zinc-400 select-none shrink-0">APG-</span>
+                          <span className="text-zinc-500 select-none shrink-0">APG-</span>
                           <input
                             type="text"
                             inputMode="numeric"
@@ -3150,7 +3147,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                             placeholder="2026"
                             className="w-[30px] bg-transparent text-center focus:outline-hidden focus:underline"
                           />
-                          <span className="text-zinc-400 select-none shrink-0">-</span>
+                          <span className="text-zinc-500 select-none shrink-0">-</span>
                           <input
                             type="text"
                             value={profile.employee_no}
@@ -3172,7 +3169,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           aria-label={`Full name for ${profile.full_name}`}
                           title={`Full Name (Display Name: ${profile.display_name})`}
                           placeholder="Full Name"
-                          className="px-2.5 py-1 text-xs font-medium text-zinc-900 bg-white border border-zinc-200/80 rounded-lg focus:outline-hidden focus:border-[#B5891C]"
+                          className="px-2.5 py-1 text-xs font-medium text-zinc-100 bg-[#141416] border border-[#2A2B30] rounded-lg focus:outline-hidden focus:border-[#E5B85C]"
                         />
                         <input
                           type="text"
@@ -3183,7 +3180,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           aria-label={`Role for ${profile.full_name}`}
                           title={profile.role || 'Role / Position'}
                           placeholder="Role / Position"
-                          className="px-2.5 py-1 text-xs font-medium text-zinc-800 bg-white border border-zinc-200/80 rounded-lg focus:text-zinc-950 focus:outline-hidden focus:border-[#B5891C]"
+                          className="px-2.5 py-1 text-xs font-medium text-zinc-200 bg-[#141416] border border-[#2A2B30] rounded-lg focus:text-white focus:outline-hidden focus:border-[#E5B85C]"
                         />
                         <div className="flex items-center justify-end gap-1.5">
                           {isActive ? (
@@ -3193,7 +3190,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                 onClick={() =>
                                   setPendingRosterAction({ type: 'complete', profile })
                                 }
-                                className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rounded-lg border border-[#D9C27C] bg-[#FFFBEA] hover:bg-[#F5E4AE] text-[#8A650C] transition-colors cursor-pointer whitespace-nowrap"
+                                className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rounded-lg border border-[#E5B85C]/45 bg-[#E5B85C]/15 hover:bg-[#E5B85C]/25 text-[#E5B85C] transition-colors cursor-pointer whitespace-nowrap"
                                 title={`Archive ${profile.full_name}`}
                               >
                                 <Check className="w-3 h-3 stroke-[2.5] shrink-0" />
@@ -3205,7 +3202,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                   onClick={() =>
                                     setPendingRosterAction({ type: 'delete', profile })
                                   }
-                                  className="p-1.5 rounded-lg border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-rose-600 transition-colors cursor-pointer shrink-0"
+                                  className="p-1.5 rounded-lg border border-rose-500/40 bg-rose-950/50 hover:bg-rose-900/60 text-rose-400 transition-colors cursor-pointer shrink-0"
                                   title={`Permanently delete ${profile.full_name} (0 logged tasks)`}
                                   aria-label={`Delete ${profile.full_name}`}
                                 >
@@ -3216,7 +3213,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           ) : (
                             <div
                               title="Archived status is permanently locked"
-                              className="w-full px-2.5 py-1 text-[11px] font-bold rounded-lg border border-zinc-300 bg-zinc-100 text-zinc-600 text-center select-none"
+                              className="w-full px-2.5 py-1 text-[11px] font-bold rounded-lg border border-[#2A2B30] bg-[#1B1C20] text-zinc-400 text-center select-none"
                             >
                               Archived
                             </div>
@@ -3231,27 +3228,27 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
               {/* Confirmation Dialog Overlay Inside Manage Interns Modal */}
               {pendingRosterAction && (
                 <div
-                  className="absolute inset-0 z-30 bg-zinc-950/45 backdrop-blur-[2px] flex items-center justify-center p-4"
+                  className="absolute inset-0 z-30 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-4"
                   onClick={(e) => {
                     if (e.target === e.currentTarget) setPendingRosterAction(null);
                   }}
                 >
-                  <div className="bg-white rounded-2xl border border-[#D8C17E] shadow-2xl max-w-md w-full overflow-hidden">
-                    <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#F7E297] to-[#8A640D]" />
+                  <div className="bg-[#141416] rounded-2xl border border-[#E5B85C]/50 shadow-2xl max-w-md w-full overflow-hidden text-zinc-100">
+                    <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#E5B85C] to-[#8A640D]" />
                     <div className="p-4 sm:p-5 space-y-3 text-xs">
-                      <div className="font-display font-bold text-sm text-zinc-950">
+                      <div className="font-display font-bold text-sm text-white">
                         {pendingRosterAction.type === 'complete'
                           ? `Are you sure you want to archive ${pendingRosterAction.profile.full_name}?`
                           : `Delete ${pendingRosterAction.profile.full_name}?`}
                       </div>
-                      <p className="text-zinc-600 leading-relaxed">
+                      <p className="text-zinc-300 leading-relaxed">
                         {pendingRosterAction.type === 'complete' ? (
                           <>
-                            Once marked as <strong className="text-zinc-900">Archived</strong>, they cannot be moved back to <strong className="text-zinc-900">Active</strong>. All of their past daily logs and records will remain saved.
+                            Once marked as <strong className="text-[#E5B85C]">Archived</strong>, they cannot be moved back to <strong className="text-white">Active</strong>. All of their past daily logs and records will remain saved.
                           </>
                         ) : (
                           <>
-                            This newly added intern has <strong className="text-zinc-900">0 logged tasks</strong> and will be permanently removed from the directory.
+                            This newly added intern has <strong className="text-white">0 logged tasks</strong> and will be permanently removed from the directory.
                           </>
                         )}
                       </p>
@@ -3259,7 +3256,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                         <button
                           type="button"
                           onClick={() => setPendingRosterAction(null)}
-                          className="px-3.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-semibold cursor-pointer transition-colors"
+                          className="px-3.5 py-1.5 rounded-lg bg-[#1B1C20] hover:bg-[#25262C] text-zinc-200 border border-[#2A2B30] font-semibold cursor-pointer transition-colors"
                         >
                           Cancel
                         </button>
@@ -3279,7 +3276,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           className={`px-4 py-1.5 rounded-lg font-bold cursor-pointer transition-all shadow-xs ${
                             pendingRosterAction.type === 'delete'
                               ? 'bg-rose-600 hover:bg-rose-700 text-white'
-                              : 'bg-gradient-to-r from-[#F7E192] via-[#D4AF37] to-[#C29720] hover:brightness-105 text-zinc-950 ring-1 ring-[#B58B18]/45'
+                              : 'bg-gradient-to-r from-[#F7E192] via-[#E5B85C] to-[#C29720] hover:brightness-105 text-zinc-950 ring-1 ring-[#E5B85C]/45'
                           }`}
                         >
                           {pendingRosterAction.type === 'complete'
@@ -3293,10 +3290,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
               )}
 
               {/* Pinned Bottom Footer */}
-              <div className="px-4 sm:px-5 py-2.5 bg-white border-t border-zinc-200 flex items-center justify-between gap-2 shrink-0 text-[11px] text-zinc-500">
+              <div className="px-4 sm:px-5 py-2.5 bg-[#141416] border-t border-[#2A2B30] flex items-center justify-between gap-2 shrink-0 text-[11px] text-zinc-400">
                 <span>
                   Showing{' '}
-                  <strong className="text-zinc-800">
+                  <strong className="text-zinc-100">
                     {manageStatusTab === 'Active'
                       ? `${
                           internDirectory.filter(
@@ -3316,7 +3313,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                     setPendingRosterAction(null);
                     setIsManageRosterOpen(false);
                   }}
-                  className="px-5 py-1.5 rounded-lg bg-gradient-to-r from-[#F7E192] via-[#D4AF37] to-[#C29720] hover:brightness-105 text-zinc-950 font-bold text-xs cursor-pointer transition-all shadow-[0_2px_10px_rgba(212,175,55,0.28)] ring-1 ring-[#B58B18]/45"
+                  className="px-5 py-1.5 rounded-lg bg-gradient-to-r from-[#F7E192] via-[#E5B85C] to-[#C29720] hover:brightness-105 text-zinc-950 font-bold text-xs cursor-pointer transition-all shadow-[0_2px_10px_rgba(229,184,92,0.28)] ring-1 ring-[#E5B85C]/45"
                 >
                   Done
                 </button>

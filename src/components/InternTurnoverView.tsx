@@ -322,7 +322,7 @@ const RichJobTaskEditor: React.FC<RichJobTaskEditorProps> = ({
       {isEmpty && placeholder && (
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-0 px-1.5 py-1 text-[13px] sm:text-sm leading-relaxed text-zinc-400"
+          className="pointer-events-none select-none absolute inset-0 px-1.5 py-1 text-[13px] sm:text-sm leading-relaxed text-zinc-500"
         >
           {placeholder}
         </div>
@@ -337,10 +337,11 @@ const RichJobTaskEditor: React.FC<RichJobTaskEditorProps> = ({
           }}
           title="Bold selected text (Ctrl+B)"
           aria-label="Toggle bold text"
-          className={`absolute -top-2.5 -right-1 z-10 inline-flex items-center justify-center w-6 h-6 rounded-md border text-[11px] font-bold shadow-xs transition-colors cursor-pointer ${isBoldActive
-            ? 'bg-[#121316] text-[#F5DC86] border-[#C9A227]'
-            : 'bg-white text-zinc-700 border-zinc-300 hover:bg-[#FAF8F2] hover:border-[#C9A227]'
-            }`}
+          className={`absolute -top-2.5 -right-1 z-10 inline-flex items-center justify-center w-6 h-6 rounded-md border text-[11px] font-bold shadow-xs transition-colors cursor-pointer ${
+            isBoldActive
+              ? 'bg-[#E5B85C] text-zinc-950 border-[#E5B85C]'
+              : 'bg-[#1B1C20] text-zinc-200 border-[#2A2B30] hover:bg-[#25262C] hover:border-[#E5B85C]'
+          }`}
         >
           <Bold className="w-3 h-3 stroke-[2.5]" />
         </button>
@@ -373,7 +374,7 @@ const RichJobTaskEditor: React.FC<RichJobTaskEditorProps> = ({
         onMouseUp={refreshBoldState}
         onKeyDown={handleKeyDown}
         onPaste={handlePaste}
-        className="w-full min-h-[28px] px-1.5 py-1 -mx-1.5 rounded-md text-[13px] sm:text-sm leading-relaxed text-zinc-950 text-justify whitespace-pre-wrap break-words hover:bg-[#FAF8F2] focus:bg-[#FAF8F2] focus:outline-hidden focus:ring-1 focus:ring-[#C9A227] transition-colors"
+        className="w-full min-h-[28px] px-1.5 py-1 -mx-1.5 rounded-md text-[13px] sm:text-sm leading-relaxed text-zinc-100 text-justify whitespace-pre-wrap break-words hover:bg-[#1B1C20] focus:bg-[#1B1C20] focus:outline-hidden focus:ring-1 focus:ring-[#E5B85C] transition-colors"
       />
     </div>
   );
@@ -423,7 +424,7 @@ const CenteredAutoGrow: React.FC<CenteredAutoGrowProps> = ({
       placeholder={placeholder}
       onChange={(e) => onChange(e.target.value)}
       onInput={syncHeight}
-      className="w-full overflow-hidden resize-none bg-transparent text-center text-[13px] sm:text-sm font-medium leading-relaxed text-zinc-950 rounded-md px-2 py-1 hover:bg-[#FAF8F2] focus:bg-[#FAF8F2] focus:outline-hidden focus:ring-1 focus:ring-[#C9A227] placeholder:text-zinc-400 print:placeholder:text-transparent transition-colors"
+      className="w-full overflow-hidden resize-none bg-transparent text-center text-[13px] sm:text-sm font-medium leading-relaxed text-zinc-100 rounded-md px-2 py-1 hover:bg-[#1B1C20] focus:bg-[#1B1C20] focus:outline-hidden focus:ring-1 focus:ring-[#E5B85C] placeholder:text-zinc-500 print:placeholder:text-transparent transition-colors"
     />
   );
 };
@@ -1310,7 +1311,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-zinc-950/55 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4"
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -1318,20 +1319,20 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
       aria-modal="true"
       aria-labelledby="intern-turnover-modal-title"
     >
-      <div className="rounded-[18px] border border-[#D8C17E] bg-[#E7E9ED] p-[3px] shadow-2xl max-w-5xl w-full text-zinc-900">
-        <div className="bg-white rounded-[14px] overflow-hidden flex flex-col max-h-[94dvh] sm:max-h-[88vh]">
+      <div className="rounded-[18px] border border-[#E5B85C]/45 bg-[#1B1C20] p-[3px] shadow-[0_24px_64px_rgba(0,0,0,0.75)] max-w-5xl w-full text-zinc-100">
+        <div className="bg-[#141416] rounded-[14px] overflow-hidden flex flex-col max-h-[94dvh] sm:max-h-[88vh]">
           {/* Gold Top Hairline */}
-          <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#F7E297] to-[#8A640D] shrink-0" />
+          <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#E5B85C] to-[#8A640D] shrink-0" />
 
           {/* Modal Header Bar (Matching Weekly School Report & Download Report Modal) */}
-          <div className="px-3.5 sm:px-5 py-3 sm:py-3.5 bg-obsidian-luxury border-b-2 border-[#D4AF37] flex items-center justify-between shrink-0">
+          <div className="px-3.5 sm:px-5 py-3 sm:py-3.5 bg-[#0F1013] border-b border-[#E5B85C]/45 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#F7E192] to-[#C29720] text-zinc-950 flex items-center justify-center shrink-0">
                 <ClipboardCheck className="w-4 h-4 stroke-[2.25]" />
               </div>
               <span
                 id="intern-turnover-modal-title"
-                className="font-display font-bold text-xs tracking-wider text-[#F5DC86] uppercase truncate"
+                className="font-tech font-bold text-xs tracking-wider text-[#E5B85C] uppercase truncate"
               >
                 INTERN TURNOVER DOCUMENT
               </span>
@@ -1350,7 +1351,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
           {/* Modal Body */}
           <div className="p-3 sm:p-5 flex flex-col gap-2.5 sm:gap-3 text-xs overflow-hidden flex-1">
             {/* Sub-Header Controls Bar (Matching Weekly School Report) */}
-            <div className="relative z-20 bg-[#FAF8F2] border border-[#E5DAB8] rounded-xl p-2.5 sm:p-3 flex flex-col md:flex-row md:flex-wrap items-stretch md:items-end justify-between gap-2.5 sm:gap-3 shrink-0">
+            <div className="relative z-20 bg-[#1B1C20] border border-[#2A2B30] rounded-xl p-2.5 sm:p-3 flex flex-col md:flex-row md:flex-wrap items-stretch md:items-end justify-between gap-2.5 sm:gap-3 shrink-0">
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-end gap-2 sm:gap-2.5 flex-1 min-w-0">
                 {/* Intern Name Selector (Searchable & Browseable Active Interns Dropdown) */}
                 <div
@@ -1359,15 +1360,15 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                 >
                   <label
                     htmlFor="modal-turnover-intern"
-                    className="block text-[10px] font-bold uppercase tracking-wider text-zinc-600"
+                    className="block font-tech text-[10px] font-bold uppercase tracking-wider text-zinc-400"
                   >
                     Intern Name
                   </label>
                   <div
-                    className={`flex items-stretch rounded-lg border bg-white overflow-hidden transition-colors ${
+                    className={`flex items-stretch rounded-lg border bg-[#141416] overflow-hidden transition-colors ${
                       isInternDropdownOpen
-                        ? 'border-[#C9A227] ring-2 ring-[#C9A227]/20'
-                        : 'border-zinc-300 hover:border-[#C9A227]'
+                        ? 'border-[#E5B85C] ring-2 ring-[#E5B85C]/20'
+                        : 'border-[#2A2B30] hover:border-[#E5B85C]'
                     }`}
                   >
                     <input
@@ -1403,7 +1404,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                         }
                       }}
                       placeholder="Select intern or type name / Emp. No...."
-                      className="flex-1 min-w-0 px-3 py-1.5 bg-transparent text-xs font-bold uppercase text-zinc-950 placeholder:normal-case placeholder:font-medium placeholder:text-zinc-400 focus:outline-hidden"
+                      className="flex-1 min-w-0 px-3 py-1.5 bg-transparent text-xs font-bold uppercase text-zinc-100 placeholder:normal-case placeholder:font-medium placeholder:text-zinc-500 focus:outline-hidden"
                     />
                     <button
                       type="button"
@@ -1417,21 +1418,21 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                           return next;
                         });
                       }}
-                      className="px-2.5 flex items-center justify-center border-l border-zinc-200 bg-[#FAF9F5] hover:bg-[#FAF5E4] text-zinc-500 hover:text-[#8A650C] transition-colors cursor-pointer shrink-0"
+                      className="px-2.5 flex items-center justify-center border-l border-[#2A2B30] bg-[#18191D] hover:bg-[#232429] text-zinc-400 hover:text-[#E5B85C] transition-colors cursor-pointer shrink-0"
                       title="Browse active interns"
                       aria-label="Toggle active interns dropdown"
                     >
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                          isInternDropdownOpen ? 'rotate-180 text-[#8A650C]' : ''
+                          isInternDropdownOpen ? 'rotate-180 text-[#E5B85C]' : ''
                         }`}
                       />
                     </button>
                   </div>
 
                   {isInternDropdownOpen && (
-                    <div className="absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl border border-[#D8C17E] bg-white shadow-[0_14px_34px_rgba(15,23,42,0.16)] overflow-hidden">
-                      <div className="px-3 py-1.5 bg-[#FAF8F2] border-b border-[#EFE6CA] flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                    <div className="absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl border border-[#E5B85C]/45 bg-[#141416] shadow-[0_18px_46px_rgba(0,0,0,0.75)] overflow-hidden">
+                      <div className="px-3 py-1.5 bg-[#1A1B1F] border-b border-[#2A2B30] flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                         <span>Active Interns ({filteredActiveInterns.length})</span>
                         <span>Click or press Enter</span>
                       </div>
@@ -1462,30 +1463,31 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                                   setIsTypingInternSearch(false);
                                   setInternSearchQuery('');
                                 }}
-                                className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs transition-colors cursor-pointer ${isCurrent
-                                  ? 'bg-[#FFFBEA] border border-[#D9C27C] text-zinc-950 font-bold'
-                                  : 'hover:bg-[#FAF8F2] text-zinc-800 border border-transparent'
-                                  }`}
+                                className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs transition-colors cursor-pointer ${
+                                  isCurrent
+                                    ? 'bg-[#E5B85C]/15 border border-[#E5B85C]/50 text-[#F5DC86] font-bold'
+                                    : 'hover:bg-[#1E1F25] text-zinc-200 border border-transparent'
+                                }`}
                               >
                                 <div className="min-w-0">
                                   <div className="flex items-center gap-1.5">
-                                    <span className="font-bold uppercase text-zinc-950 truncate">
+                                    <span className="font-bold uppercase text-zinc-100 truncate">
                                       {name}
                                     </span>
                                     {isSaved && (
-                                      <span className="px-1.5 py-0.2 rounded bg-emerald-50 border border-emerald-200 text-[9px] font-bold text-emerald-700 uppercase shrink-0">
+                                      <span className="px-1.5 py-0.2 rounded bg-emerald-950/60 border border-emerald-500/40 text-[9px] font-bold text-emerald-300 uppercase shrink-0">
                                         Saved
                                       </span>
                                     )}
                                   </div>
                                   {profile?.full_name && (
-                                    <div className="text-[10px] text-zinc-500 font-normal truncate">
+                                    <div className="text-[10px] text-zinc-400 font-normal truncate">
                                       {profile.full_name}
                                     </div>
                                   )}
                                 </div>
                                 {formattedEmp && (
-                                  <span className="px-1.5 py-0.5 rounded bg-[#FAF8F2] border border-[#E5DAB8] font-mono font-bold text-[10px] text-[#8A650C] shrink-0">
+                                  <span className="px-1.5 py-0.5 rounded bg-[#1B1C20] border border-[#2A2B30] font-mono font-bold text-[10px] text-[#E5B85C] shrink-0">
                                     {formattedEmp}
                                   </span>
                                 )}
@@ -1505,22 +1507,22 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                 {/* Gold Re-compile from Logs Button (with inline confirmation if edits/draft exist) */}
                 <div className="flex items-center gap-2 shrink-0">
                   {confirmRecompile ? (
-                    <div className="w-full sm:w-auto flex flex-wrap items-center justify-between sm:justify-start gap-2 px-2.5 py-1.5 sm:py-1 rounded-lg bg-white border border-[#D9C27C]">
-                      <span className="text-[11px] text-zinc-700 font-semibold">
+                    <div className="w-full sm:w-auto flex flex-wrap items-center justify-between sm:justify-start gap-2 px-2.5 py-1.5 sm:py-1 rounded-lg bg-[#141416] border border-[#E5B85C]/45">
+                      <span className="text-[11px] text-zinc-200 font-semibold">
                         Reset edits from logs?
                       </span>
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={handleRecompileFromLogs}
-                          className="px-2.5 py-1 text-[11px] font-bold text-[#F2D379] bg-[#121316] hover:bg-zinc-800 rounded-md cursor-pointer transition-colors"
+                          className="px-2.5 py-1 text-[11px] font-bold text-zinc-950 bg-[#E5B85C] hover:brightness-105 rounded-md cursor-pointer transition-colors"
                         >
                           Confirm
                         </button>
                         <button
                           type="button"
                           onClick={() => setConfirmRecompile(false)}
-                          className="px-2 py-1 text-[11px] font-semibold text-zinc-600 hover:text-zinc-950 cursor-pointer"
+                          className="px-2 py-1 text-[11px] font-semibold text-zinc-400 hover:text-white cursor-pointer"
                         >
                           Cancel
                         </button>
@@ -1537,7 +1539,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                         }
                       }}
                       disabled={!selectedIntern}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-gradient-to-b from-[#E2C267] via-[#CCA43B] to-[#B5891C] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all shadow-xs ring-1 ring-[#B5891C]/40 whitespace-nowrap cursor-pointer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-gradient-to-b from-[#E5B85C] via-[#CCA43B] to-[#B5891C] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all shadow-xs ring-1 ring-[#E5B85C]/40 whitespace-nowrap cursor-pointer"
                       title="Re-scan all daily progress logs and rebuild major handover responsibilities"
                     >
                       <RotateCcw className="w-3.5 h-3.5 text-zinc-950 shrink-0 stroke-[2.25]" />
@@ -1549,23 +1551,23 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
 
               {/* Subtle Status Info (Date Range, Logs Scanned, Saved / Unsaved Indicator) */}
               {compiledMeta && (
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-zinc-600 tabular-nums pb-0.5">
-                  <span className="font-semibold text-zinc-800">{compiledMeta.dateRangeLabel}</span>
-                  <span className="text-zinc-300" aria-hidden="true">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-zinc-400 tabular-nums pb-0.5">
+                  <span className="font-semibold text-zinc-200">{compiledMeta.dateRangeLabel}</span>
+                  <span className="text-zinc-600" aria-hidden="true">
                     •
                   </span>
                   <span>{compiledMeta.totalLogsScanned} logs scanned</span>
-                  <span className="text-zinc-300" aria-hidden="true">
+                  <span className="text-zinc-600" aria-hidden="true">
                     •
                   </span>
                   {hasUnsavedChanges ? (
-                    <span className="font-bold text-[#8A650C]">Unsaved changes</span>
+                    <span className="font-bold text-[#E5B85C]">Unsaved changes</span>
                   ) : activeSavedDoc ? (
-                    <span className="font-semibold text-emerald-700">
+                    <span className="font-semibold text-emerald-400">
                       Saved {formatSavedTimestamp(activeSavedDoc.updatedAt)}
                     </span>
                   ) : (
-                    <span className="text-zinc-500">Auto-compiled</span>
+                    <span className="text-zinc-400">Auto-compiled</span>
                   )}
                 </div>
               )}
@@ -1573,20 +1575,20 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
 
             {/* Confirmation / Action Feedback Strip */}
             {saveFeedback && (
-              <div className="bg-emerald-50 text-emerald-800 border border-emerald-300 px-3 py-1.5 rounded-lg text-center font-semibold shrink-0">
+              <div className="bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 px-3 py-1.5 rounded-lg text-center font-semibold shrink-0">
                 ✓ {saveFeedback}
               </div>
             )}
 
             {/* Scrollable Clean 2-Column Document Body */}
-            <div className="border border-zinc-200 rounded-xl overflow-hidden flex-1 flex flex-col min-h-[180px] bg-white">
+            <div className="border border-[#2A2B30] rounded-xl overflow-hidden flex-1 flex flex-col min-h-[180px] bg-[#101114]">
               <div className="overflow-y-auto overflow-x-auto flex-1 p-3 sm:p-6">
                 {selectedIntern ? (
                   <div className="space-y-3.5">
-                    {/* Clean Formal Black-Bordered Handover Sheet */}
+                    {/* Clean Formal Obsidian & Gold Handover Sheet */}
                     <div>
                       {/* Single Top Title Block (Outside <thead> so it never repeats on Page 2+) */}
-                      <div className="border-2 border-b-0 border-zinc-950 bg-[#FBF8EE] px-3 sm:px-4 py-2.5 sm:py-3 text-center">
+                      <div className="border border-b-0 border-[#E5B85C]/40 bg-[#1B1C20] px-3 sm:px-4 py-2.5 sm:py-3 text-center rounded-t-xl">
                         <div className="space-y-0.5 max-w-xl mx-auto">
                           <input
                             type="text"
@@ -1597,7 +1599,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                             }}
                             placeholder="Intern's Full Name"
                             aria-label="Intern's Full Name"
-                            className="w-full text-center font-display text-sm sm:text-lg font-bold text-zinc-950 bg-transparent rounded-md px-2 py-0.5 hover:bg-white/70 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#C9A227]/40 transition-colors"
+                            className="w-full text-center font-display text-sm sm:text-lg font-bold text-zinc-100 bg-transparent rounded-md px-2 py-0.5 hover:bg-[#232429] focus:bg-[#141416] focus:outline-hidden focus:ring-2 focus:ring-[#E5B85C]/40 transition-colors"
                           />
                           <input
                             type="text"
@@ -1608,24 +1610,24 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                             }}
                             placeholder="Intern's Role / Position (e.g., IT / Marketing Associate)"
                             aria-label="Intern's Role or Position"
-                            className="w-full text-center text-xs sm:text-sm font-bold text-zinc-800 bg-transparent rounded-md px-2 py-0.5 hover:bg-white/70 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#C9A227]/40 transition-colors"
+                            className="w-full text-center text-xs sm:text-sm font-bold text-[#E5B85C] bg-transparent rounded-md px-2 py-0.5 hover:bg-[#232429] focus:bg-[#141416] focus:outline-hidden focus:ring-2 focus:ring-[#E5B85C]/40 transition-colors"
                           />
                         </div>
                       </div>
 
                       {/* Mobile Stacked Formal Handover Sheet (< sm) */}
-                      <div className="sm:hidden border-2 border-zinc-950 divide-y-2 divide-zinc-950 bg-white">
+                      <div className="sm:hidden border border-[#2A2B30] divide-y divide-[#2A2B30] bg-[#141416]">
                         {rows.length > 0 ? (
                           rows.map((row, rowIndex) => (
-                            <div key={`m-tr-${row.id}`} className="bg-white">
-                              <div className="px-3 py-1.5 bg-zinc-100 border-b border-zinc-950 flex items-center justify-between gap-2">
-                                <span className="text-[11px] font-bold tracking-wider uppercase text-zinc-950">
+                            <div key={`m-tr-${row.id}`} className="bg-[#141416]">
+                              <div className="px-3 py-1.5 bg-[#0F1013] border-b border-[#2A2B30] flex items-center justify-between gap-2">
+                                <span className="font-tech text-[10px] font-bold tracking-wider uppercase text-[#E5B85C]">
                                   JOB TASK #{rowIndex + 1}
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteRow(row.id)}
-                                  className="print:hidden p-1 rounded-md text-zinc-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                                  className="print:hidden p-1 rounded-md text-zinc-500 hover:text-rose-400 hover:bg-rose-950/50 transition-colors cursor-pointer"
                                   title="Delete row"
                                   aria-label={`Delete row ${rowIndex + 1}`}
                                 >
@@ -1640,8 +1642,8 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                                   ariaLabel={`Job task ${rowIndex + 1}`}
                                 />
                               </div>
-                              <div className="px-3.5 py-2 bg-[#FAF8F2] border-t border-zinc-300 flex items-center gap-2">
-                                <span className="text-[10px] font-bold tracking-wider uppercase text-zinc-700 shrink-0">
+                              <div className="px-3.5 py-2 bg-[#18191D] border-t border-[#2A2B30] flex items-center gap-2">
+                                <span className="font-tech text-[10px] font-bold tracking-wider uppercase text-zinc-400 shrink-0">
                                   TURNOVER:
                                 </span>
                                 <div className="flex-1 min-w-0">
@@ -1656,27 +1658,27 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                             </div>
                           ))
                         ) : (
-                          <div className="px-4 py-8 text-center text-xs text-zinc-500">
+                          <div className="px-4 py-8 text-center text-xs text-zinc-400">
                             No handover rows yet. Tap{' '}
-                            <span className="font-semibold text-zinc-800">+ Add Task Row</span>{' '}
+                            <span className="font-semibold text-[#E5B85C]">+ Add Task Row</span>{' '}
                             below to add a responsibility.
                           </div>
                         )}
                       </div>
 
                       {/* Desktop & Tablet Formal 2-Column Handover Table (>= sm) */}
-                      <table className="hidden sm:table w-full border-collapse border-2 border-zinc-950 table-fixed">
+                      <table className="hidden sm:table w-full border-collapse border border-[#2A2B30] table-fixed">
                         <colgroup>
                           <col className="w-1/2" />
                           <col className="w-1/2" />
                         </colgroup>
                         <thead>
-                          {/* Column Headers Row: Repeats cleanly on multi-page print */}
+                          {/* Column Headers Row */}
                           <tr>
-                            <th className="w-1/2 border border-zinc-950 bg-zinc-100 px-4 py-2 text-center text-xs sm:text-[13px] font-bold tracking-wider uppercase text-zinc-950">
+                            <th className="w-1/2 border border-[#2A2B30] bg-[#0F1013] px-4 py-2.5 text-center font-tech text-xs font-bold tracking-wider uppercase text-[#E5B85C]">
                               JOB TASKS
                             </th>
-                            <th className="w-1/2 border border-zinc-950 bg-zinc-100 px-4 py-2 text-center text-xs sm:text-[13px] font-bold tracking-wider uppercase text-zinc-950">
+                            <th className="w-1/2 border border-[#2A2B30] bg-[#0F1013] px-4 py-2.5 text-center font-tech text-xs font-bold tracking-wider uppercase text-[#E5B85C]">
                               TURNOVER
                             </th>
                           </tr>
@@ -1689,7 +1691,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                               className="group break-inside-avoid [page-break-inside:avoid]"
                             >
                               {/* Left Column (50%): Single Clean Justified Editable Box */}
-                              <td className="border border-zinc-950 px-4 py-3.5 sm:px-5 sm:py-4 align-top bg-white">
+                              <td className="border border-[#2A2B30] px-4 py-3.5 sm:px-5 sm:py-4 align-top bg-[#141416]">
                                 <RichJobTaskEditor
                                   value={row.jobTask}
                                   onChange={(val) => handleUpdateJobTask(row.id, val)}
@@ -1699,7 +1701,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                               </td>
 
                               {/* Right Column (50%): Horizontally & Vertically Centered Name + Hover Delete */}
-                              <td className="border border-zinc-950 px-5 py-3.5 sm:px-6 sm:py-4 align-middle text-center bg-white relative">
+                              <td className="border border-[#2A2B30] px-5 py-3.5 sm:px-6 sm:py-4 align-middle text-center bg-[#141416] relative">
                                 <CenteredAutoGrow
                                   value={row.turnoverTo}
                                   onChange={(val) => handleUpdateTurnoverTo(row.id, val)}
@@ -1710,7 +1712,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteRow(row.id)}
-                                  className="print:hidden absolute top-2 right-2 p-1 rounded-md text-zinc-300 hover:text-rose-600 hover:bg-rose-50 opacity-70 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer"
+                                  className="print:hidden absolute top-2 right-2 p-1 rounded-md text-zinc-500 hover:text-rose-400 hover:bg-rose-950/50 opacity-70 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer"
                                   title="Delete row"
                                   aria-label={`Delete row ${rowIndex + 1}`}
                                 >
@@ -1724,10 +1726,10 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                             <tr>
                               <td
                                 colSpan={2}
-                                className="border border-zinc-950 px-4 py-8 text-center text-xs text-zinc-500"
+                                className="border border-[#2A2B30] px-4 py-8 text-center text-xs text-zinc-400 bg-[#141416]"
                               >
                                 No handover rows yet. Click{' '}
-                                <span className="font-semibold text-zinc-800">+ Add Task Row</span>{' '}
+                                <span className="font-semibold text-[#E5B85C]">+ Add Task Row</span>{' '}
                                 below to add a responsibility.
                               </td>
                             </tr>
@@ -1741,7 +1743,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                       <button
                         type="button"
                         onClick={handleAddRow}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-[#8A650C] bg-[#FFFBEA] hover:bg-[#F7EBC7] border border-dashed border-[#C9A227] rounded-lg transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-[#E5B85C] bg-[#1B1C20] hover:bg-[#25262C] border border-dashed border-[#E5B85C]/50 rounded-lg transition-colors cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
                         <span>Add Task Row</span>
@@ -1754,8 +1756,8 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                   </div>
                 ) : (
                   <div className="py-12 text-center space-y-1.5">
-                    <p className="text-sm font-semibold text-zinc-800">No interns available</p>
-                    <p className="text-xs text-zinc-500">
+                    <p className="text-sm font-semibold text-zinc-200">No interns available</p>
+                    <p className="text-xs text-zinc-400">
                       Add interns in the Daily Progress Report to compile and manage handover
                       documents.
                     </p>
@@ -1765,9 +1767,9 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
             </div>
 
             {/* Modal Footer Bar (Matching Weekly School Report) */}
-            <div className="pt-2.5 border-t border-zinc-200 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 shrink-0">
-              <span className="text-[11px] text-zinc-500 truncate">
-                <strong className="text-zinc-800">{selectedIntern || '—'}</strong> •{' '}
+            <div className="pt-2.5 border-t border-[#2A2B30] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 shrink-0">
+              <span className="text-[11px] text-zinc-400 truncate">
+                <strong className="text-zinc-100">{selectedIntern || '—'}</strong> •{' '}
                 {compiledMeta?.dateRangeLabel || 'No logs'} • {rows.length} major task
                 {rows.length === 1 ? '' : 's'} compiled
               </span>
@@ -1777,7 +1779,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                   type="button"
                   onClick={handleSaveTurnover}
                   disabled={!selectedIntern}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold bg-[#FFFBEA] hover:bg-[#F7EBC7] disabled:opacity-45 text-[#8A650C] border border-[#D9C27C] rounded-lg transition-all cursor-pointer shadow-xs"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold bg-[#1B1C20] hover:bg-[#25262C] disabled:opacity-45 text-[#E5B85C] border border-[#E5B85C]/45 rounded-lg transition-all cursor-pointer shadow-xs"
                 >
                   {saveFeedback === 'Turnover saved' ? (
                     <Check className="w-3.5 h-3.5 stroke-[2.5] shrink-0" />
@@ -1791,9 +1793,9 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                   type="button"
                   onClick={handleDownloadDocx}
                   disabled={!selectedIntern || isExporting !== null}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold bg-[#121316] hover:bg-zinc-800 disabled:opacity-45 text-[#F2D379] border border-[#C9A227]/70 rounded-lg transition-all cursor-pointer shadow-xs"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold bg-[#1B1C20] hover:bg-[#25262C] disabled:opacity-45 text-[#E5B85C] border border-[#E5B85C]/45 rounded-lg transition-all cursor-pointer shadow-xs"
                 >
-                  <FileText className="w-3.5 h-3.5 text-[#E5C158] shrink-0" />
+                  <FileText className="w-3.5 h-3.5 text-[#E5B85C] shrink-0" />
                   <span className="truncate">
                     {isExporting === 'docx' ? 'Generating...' : 'Download Word (.docx)'}
                   </span>
@@ -1803,7 +1805,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                   type="button"
                   onClick={handleDownloadPdf}
                   disabled={!selectedIntern || isExporting !== null}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold bg-gradient-to-r from-[#F7E192] via-[#D4AF37] to-[#C29720] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all cursor-pointer shadow-xs ring-1 ring-[#B58B18]/45"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold bg-gradient-to-r from-[#F7E192] via-[#E5B85C] to-[#C29720] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all cursor-pointer shadow-xs ring-1 ring-[#E5B85C]/45"
                 >
                   <Download className="w-3.5 h-3.5 text-zinc-950 stroke-[2.25] shrink-0" />
                   <span className="truncate">{isExporting === 'pdf' ? 'Generating...' : 'Download PDF'}</span>
@@ -1812,7 +1814,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 rounded-lg bg-white hover:bg-zinc-100 text-zinc-800 border border-zinc-300 font-semibold text-xs cursor-pointer transition-colors"
+                  className="px-4 py-2 rounded-lg bg-[#1B1C20] hover:bg-[#25262C] text-zinc-200 border border-[#2A2B30] font-semibold text-xs cursor-pointer transition-colors"
                 >
                   Close
                 </button>

@@ -200,7 +200,7 @@ const WeekdayDatePicker: React.FC<WeekdayDatePickerProps> = ({
     <div ref={containerRef} className="relative w-full sm:w-[162px] shrink-0 space-y-1 min-w-0">
       <label
         htmlFor={id}
-        className="block text-[10px] font-bold uppercase tracking-wider text-zinc-600 truncate"
+        className="block font-tech text-[10px] font-bold uppercase tracking-wider text-zinc-400 truncate"
       >
         {label}
       </label>
@@ -208,39 +208,39 @@ const WeekdayDatePicker: React.FC<WeekdayDatePickerProps> = ({
         id={id}
         type="button"
         onClick={onToggle}
-        className={`w-full inline-flex items-center justify-between gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1.5 rounded-lg border bg-white text-xs font-semibold text-zinc-900 cursor-pointer transition-colors ${
+        className={`w-full inline-flex items-center justify-between gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1.5 rounded-lg border bg-[#141416] text-xs font-semibold text-zinc-100 cursor-pointer transition-colors ${
           isOpen
-            ? 'border-[#C9A227] ring-2 ring-[#C9A227]/20'
-            : 'border-zinc-300 hover:border-[#C9A227]'
+            ? 'border-[#E5B85C] ring-2 ring-[#E5B85C]/20'
+            : 'border-[#2A2B30] hover:border-[#E5B85C]'
         }`}
       >
         <span className="truncate font-mono text-[11px]">{formatPickerTriggerDate(value)}</span>
-        <Calendar className="w-3.5 h-3.5 text-[#B5891C] shrink-0" />
+        <Calendar className="w-3.5 h-3.5 text-[#E5B85C] shrink-0" />
       </button>
 
       {isOpen && (
         <div
-          className={`absolute top-full mt-1.5 z-30 w-[260px] max-w-[calc(100vw-2.5rem)] rounded-xl bg-white border border-[#D8C17E] shadow-[0_12px_32px_rgba(18,19,22,0.18)] p-3 ${
+          className={`absolute top-full mt-1.5 z-30 w-[260px] max-w-[calc(100vw-2.5rem)] rounded-xl bg-[#141416] border border-[#E5B85C]/45 shadow-[0_18px_46px_rgba(0,0,0,0.75)] p-3 text-zinc-100 ${
             align === 'right' ? 'right-0' : 'left-0'
           }`}
         >
           {/* Month Navigation */}
-          <div className="flex items-center justify-between mb-2 pb-2 border-b border-[#EFE6CA]">
+          <div className="flex items-center justify-between mb-2 pb-2 border-b border-[#2A2B30]">
             <button
               type="button"
               onClick={handlePrevMonth}
-              className="p-1 rounded-md hover:bg-[#FAF5E4] text-zinc-700 cursor-pointer transition-colors"
+              className="p-1 rounded-md hover:bg-[#232429] text-zinc-400 hover:text-zinc-100 cursor-pointer transition-colors"
               aria-label="Previous month"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="font-display font-bold text-xs text-zinc-950">
+            <span className="font-tech font-bold text-xs uppercase tracking-wider text-zinc-100">
               {MONTH_NAMES[viewMonth]} {viewYear}
             </span>
             <button
               type="button"
               onClick={handleNextMonth}
-              className="p-1 rounded-md hover:bg-[#FAF5E4] text-zinc-700 cursor-pointer transition-colors"
+              className="p-1 rounded-md hover:bg-[#232429] text-zinc-400 hover:text-zinc-100 cursor-pointer transition-colors"
               aria-label="Next month"
             >
               <ChevronRight className="w-4 h-4" />
@@ -255,7 +255,7 @@ const WeekdayDatePicker: React.FC<WeekdayDatePickerProps> = ({
                 <div
                   key={dayLbl}
                   className={`text-[10px] font-bold uppercase py-0.5 ${
-                    isWknd ? 'text-zinc-300' : 'text-zinc-500'
+                    isWknd ? 'text-zinc-600' : 'text-zinc-400'
                   }`}
                 >
                   {dayLbl}
@@ -264,7 +264,7 @@ const WeekdayDatePicker: React.FC<WeekdayDatePickerProps> = ({
             })}
           </div>
 
-          {/* Calendar Day Cells (Sat & Sun strictly disabled · Solid Gold = Real-Time Today · Light Gold = Logged Tasks · No Dots) */}
+          {/* Calendar Day Cells (Sat & Sun strictly disabled · Solid Gold = Real-Time Today · Soft Gold = Logged Tasks · No Dots) */}
           <div className="grid grid-cols-7 gap-1">
             {Array.from({ length: firstDayOfMonth }).map((_, idx) => (
               <div key={`empty-${idx}`} className="h-7" />
@@ -305,22 +305,22 @@ const WeekdayDatePicker: React.FC<WeekdayDatePickerProps> = ({
                   }
                   className={`relative h-7 rounded-md text-[11px] font-mono flex items-center justify-center transition-all ${
                     isWeekend
-                      ? 'text-zinc-300 bg-zinc-50/80 cursor-not-allowed line-through decoration-zinc-300'
+                      ? 'text-zinc-600 bg-[#18191D] cursor-not-allowed line-through decoration-zinc-600'
                       : isBeforeMin
-                      ? 'text-zinc-300 cursor-not-allowed'
+                      ? 'text-zinc-600 cursor-not-allowed'
                       : isRealToday
-                      ? `bg-gradient-to-b from-[#E2C267] to-[#B5891C] text-zinc-950 font-bold shadow-xs cursor-pointer ${
-                          isSelected ? 'ring-2 ring-zinc-950' : ''
+                      ? `bg-gradient-to-b from-[#E5B85C] to-[#B5891C] text-zinc-950 font-bold shadow-xs cursor-pointer ${
+                          isSelected ? 'ring-2 ring-white' : ''
                         }`
                       : isSelected
                       ? `${
-                          hasTasks || isInRange ? 'bg-[#FFF6D6]' : 'bg-[#FAF5E4]'
-                        } text-zinc-950 font-bold ring-2 ring-[#121316] border border-[#C9A227] cursor-pointer`
+                          hasTasks || isInRange ? 'bg-[#E5B85C]/25' : 'bg-[#232429]'
+                        } text-[#F5DC86] font-bold ring-2 ring-[#E5B85C] border border-[#E5B85C] cursor-pointer`
                       : hasTasks
-                      ? 'bg-[#FFF6D6] text-[#7A5908] font-semibold border border-[#E5C975]/75 hover:bg-[#F5E4AE] cursor-pointer'
+                      ? 'bg-[#E5B85C]/15 text-[#F5DC86] font-semibold border border-[#E5B85C]/40 hover:bg-[#E5B85C]/25 cursor-pointer'
                       : isInRange
-                      ? 'bg-[#FFF9E6] text-[#8A650C] font-medium hover:bg-[#F7E7B4] cursor-pointer'
-                      : 'text-zinc-800 hover:bg-[#FAF5E4] hover:text-[#8A650C] cursor-pointer'
+                      ? 'bg-[#E5B85C]/10 text-[#E5B85C] font-medium hover:bg-[#E5B85C]/20 cursor-pointer'
+                      : 'text-zinc-300 hover:bg-[#232429] hover:text-white cursor-pointer'
                   }`}
                 >
                   <span>{dayNum}</span>
@@ -329,9 +329,9 @@ const WeekdayDatePicker: React.FC<WeekdayDatePickerProps> = ({
             })}
           </div>
 
-          <div className="mt-2 pt-2 border-t border-[#EFE6CA] flex items-center justify-between text-[10px] text-zinc-500">
+          <div className="mt-2 pt-2 border-t border-[#2A2B30] flex items-center justify-between text-[10px] text-zinc-400">
             <span>Mon – Fri office days only</span>
-            <span className="text-zinc-400">Sat &amp; Sun disabled</span>
+            <span className="text-zinc-500">Sat &amp; Sun disabled</span>
           </div>
         </div>
       )}
@@ -1305,23 +1305,23 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-zinc-950/55 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4"
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="rounded-[18px] border border-[#D8C17E] bg-[#E7E9ED] p-[3px] shadow-2xl max-w-5xl w-full text-zinc-900">
-        <div className="bg-white rounded-[14px] overflow-hidden flex flex-col max-h-[94dvh] sm:max-h-[88vh]">
+      <div className="rounded-[18px] border border-[#E5B85C]/45 bg-[#1B1C20] p-[3px] shadow-[0_24px_64px_rgba(0,0,0,0.75)] max-w-5xl w-full text-zinc-100">
+        <div className="bg-[#141416] rounded-[14px] overflow-hidden flex flex-col max-h-[94dvh] sm:max-h-[88vh]">
           {/* Gold Top Hairline */}
-          <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#F7E297] to-[#8A640D] shrink-0" />
+          <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#E5B85C] to-[#8A640D] shrink-0" />
 
           {/* Modal Header (Matching Download Progress Report Modal) */}
-          <div className="px-3.5 sm:px-5 py-3 sm:py-3.5 bg-obsidian-luxury border-b-2 border-[#D4AF37] flex items-center justify-between shrink-0">
+          <div className="px-3.5 sm:px-5 py-3 sm:py-3.5 bg-[#0F1013] border-b border-[#E5B85C]/45 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#F7E192] to-[#C29720] text-zinc-950 flex items-center justify-center shrink-0">
                 <GraduationCap className="w-4 h-4 stroke-[2.25]" />
               </div>
-              <span className="font-display font-bold text-xs tracking-wider text-[#F5DC86] uppercase truncate">
+              <span className="font-tech font-bold text-xs tracking-wider text-[#E5B85C] uppercase truncate">
                 WEEKLY SCHOOL REPORT
               </span>
             </div>
@@ -1338,7 +1338,7 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
           {/* Modal Body */}
           <div className="p-3 sm:p-5 flex flex-col gap-2.5 sm:gap-3 text-xs overflow-hidden flex-1">
             {/* Compact Responsive Controls Row */}
-            <div className="relative z-20 bg-[#FAF8F2] border border-[#E5DAB8] rounded-xl p-2.5 sm:p-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-end gap-2 sm:gap-2.5 shrink-0">
+            <div className="relative z-20 bg-[#1B1C20] border border-[#2A2B30] rounded-xl p-2.5 sm:p-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-end gap-2 sm:gap-2.5 shrink-0">
               {/* Intern Name (Searchable & Browseable Active Interns Dropdown) */}
               <div
                 ref={internDropdownRef}
@@ -1346,15 +1346,15 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
               >
                 <label
                   htmlFor="modal-school-intern"
-                  className="block text-[10px] font-bold uppercase tracking-wider text-zinc-600"
+                  className="block font-tech text-[10px] font-bold uppercase tracking-wider text-zinc-400"
                 >
                   Intern Name
                 </label>
                 <div
-                  className={`flex items-stretch rounded-lg border bg-white overflow-hidden transition-colors ${
+                  className={`flex items-stretch rounded-lg border bg-[#141416] overflow-hidden transition-colors ${
                     isInternDropdownOpen
-                      ? 'border-[#C9A227] ring-2 ring-[#C9A227]/20'
-                      : 'border-zinc-300 hover:border-[#C9A227]'
+                      ? 'border-[#E5B85C] ring-2 ring-[#E5B85C]/20'
+                      : 'border-[#2A2B30] hover:border-[#E5B85C]'
                   }`}
                 >
                   <input
@@ -1393,7 +1393,7 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                       }
                     }}
                     placeholder="Select intern or type name / Emp. No...."
-                    className="flex-1 min-w-0 px-3 py-1.5 bg-transparent text-xs font-bold uppercase text-zinc-950 placeholder:normal-case placeholder:font-medium placeholder:text-zinc-400 focus:outline-hidden"
+                    className="flex-1 min-w-0 px-3 py-1.5 bg-transparent text-xs font-bold uppercase text-zinc-100 placeholder:normal-case placeholder:font-medium placeholder:text-zinc-500 focus:outline-hidden"
                   />
                   <button
                     type="button"
@@ -1408,21 +1408,21 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                       });
                       setOpenPicker(null);
                     }}
-                    className="px-2.5 flex items-center justify-center border-l border-zinc-200 bg-[#FAF9F5] hover:bg-[#FAF5E4] text-zinc-500 hover:text-[#8A650C] transition-colors cursor-pointer shrink-0"
+                    className="px-2.5 flex items-center justify-center border-l border-[#2A2B30] bg-[#18191D] hover:bg-[#232429] text-zinc-400 hover:text-[#E5B85C] transition-colors cursor-pointer shrink-0"
                     title="Browse active interns"
                     aria-label="Toggle active interns dropdown"
                   >
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                        isInternDropdownOpen ? 'rotate-180 text-[#8A650C]' : ''
+                        isInternDropdownOpen ? 'rotate-180 text-[#E5B85C]' : ''
                       }`}
                     />
                   </button>
                 </div>
 
                 {isInternDropdownOpen && (
-                  <div className="absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl border border-[#D8C17E] bg-white shadow-[0_14px_34px_rgba(15,23,42,0.16)] overflow-hidden">
-                    <div className="px-3 py-1.5 bg-[#FAF8F2] border-b border-[#EFE6CA] flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                  <div className="absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl border border-[#E5B85C]/45 bg-[#141416] shadow-[0_18px_46px_rgba(0,0,0,0.75)] overflow-hidden">
+                    <div className="px-3 py-1.5 bg-[#1A1B1F] border-b border-[#2A2B30] flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                       <span>Active Interns ({filteredActiveInterns.length})</span>
                       <span>Click or press Enter</span>
                     </div>
@@ -1453,22 +1453,22 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                               }}
                               className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs transition-colors cursor-pointer ${
                                 isCurrent
-                                  ? 'bg-[#FFFBEA] border border-[#D9C27C] text-zinc-950 font-bold'
-                                  : 'hover:bg-[#FAF8F2] text-zinc-800 border border-transparent'
+                                  ? 'bg-[#E5B85C]/15 border border-[#E5B85C]/50 text-[#F5DC86] font-bold'
+                                  : 'hover:bg-[#1E1F25] text-zinc-200 border border-transparent'
                               }`}
                             >
                               <div className="min-w-0">
-                                <div className="font-bold uppercase text-zinc-950 truncate">
+                                <div className="font-bold uppercase text-zinc-100 truncate">
                                   {name}
                                 </div>
                                 {profile?.full_name && (
-                                  <div className="text-[10px] text-zinc-500 font-normal truncate">
+                                  <div className="text-[10px] text-zinc-400 font-normal truncate">
                                     {profile.full_name}
                                   </div>
                                 )}
                               </div>
                               {formattedEmp && (
-                                <span className="px-1.5 py-0.5 rounded bg-[#FAF8F2] border border-[#E5DAB8] font-mono font-bold text-[10px] text-[#8A650C] shrink-0">
+                                <span className="px-1.5 py-0.5 rounded bg-[#1B1C20] border border-[#2A2B30] font-mono font-bold text-[10px] text-[#E5B85C] shrink-0">
                                   {formattedEmp}
                                 </span>
                               )}
@@ -1541,7 +1541,7 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                       type="button"
                       onClick={handleConvertAllToParagraph}
                       disabled={filledDaysCount === 0}
-                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-gradient-to-b from-[#E2C267] via-[#CCA43B] to-[#B5891C] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all shadow-xs ring-1 ring-[#B5891C]/40 whitespace-nowrap cursor-pointer"
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-gradient-to-b from-[#E5B85C] via-[#CCA43B] to-[#B5891C] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all shadow-xs ring-1 ring-[#E5B85C]/40 whitespace-nowrap cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5 text-zinc-950 shrink-0" />
                       <span className="truncate">Convert Bullets to Paragraph</span>
@@ -1549,7 +1549,7 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                     <button
                       type="button"
                       onClick={handleResetToBullets}
-                      className="p-1.5 rounded-lg bg-white hover:bg-zinc-100 text-zinc-600 border border-zinc-300 transition-colors cursor-pointer shrink-0"
+                      className="p-1.5 rounded-lg bg-[#141416] hover:bg-[#232429] text-zinc-400 hover:text-zinc-100 border border-[#2A2B30] transition-colors cursor-pointer shrink-0"
                       title="Reset back to original daily bullets"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
@@ -1560,7 +1560,7 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                     type="button"
                     onClick={handleRegenerateWeeklySummary}
                     disabled={allWeekTasks.length === 0}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-gradient-to-b from-[#E2C267] via-[#CCA43B] to-[#B5891C] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all shadow-xs ring-1 ring-[#B5891C]/40 whitespace-nowrap cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-gradient-to-b from-[#E5B85C] via-[#CCA43B] to-[#B5891C] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all shadow-xs ring-1 ring-[#E5B85C]/40 whitespace-nowrap cursor-pointer"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-zinc-950 shrink-0" />
                     <span>Regenerate Weekly Summary</span>
@@ -1570,26 +1570,26 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
             </div>
 
             {/* Formal Document Header Preview Strip (Displays Full Name, Role & Employee No.) */}
-            <div className="bg-[#FFFBEA] border border-[#D8C17E] rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div className="bg-[#1B1C20] border border-[#E5B85C]/35 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
               <div className="flex flex-wrap items-center gap-2 min-w-0">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                <span className="font-tech text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                   Full Name:
                 </span>
-                <span className="font-display font-bold text-xs sm:text-sm text-zinc-950 truncate">
+                <span className="font-display font-bold text-xs sm:text-sm text-zinc-100 truncate">
                   {selectedFullName}
                 </span>
                 {selectedProfile?.role && (
-                  <span className="text-[11px] font-semibold text-[#8A650C] bg-white border border-[#DFC67A] px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-semibold text-[#E5B85C] bg-[#141416] border border-[#E5B85C]/40 px-2 py-0.5 rounded-full">
                     {selectedProfile.role}
                   </span>
                 )}
               </div>
               {selectedFormattedEmpNo && (
-                <div className="flex items-center gap-1.5 text-[11px] text-zinc-600">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                <div className="flex items-center gap-1.5 text-[11px] text-zinc-400">
+                  <span className="font-tech text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                     Emp. No.:
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-[#121316] text-[#F5DC86] font-mono font-bold">
+                  <span className="px-2 py-0.5 rounded bg-[#141416] border border-[#E5B85C]/45 text-[#E5B85C] font-mono font-bold">
                     {selectedFormattedEmpNo}
                   </span>
                 </div>
@@ -1598,7 +1598,7 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
 
             {/* Two-Tab Mode Toggle: Daily Breakdown (Mon–Fri) vs Whole Week Summary */}
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 shrink-0">
-              <div className="grid grid-cols-2 sm:inline-flex items-center p-0.5 rounded-lg bg-[#F4EFE0] border border-[#E2D4AA]">
+              <div className="grid grid-cols-2 sm:inline-flex items-center p-0.5 rounded-lg bg-[#1B1C20] border border-[#2A2B30]">
                 <button
                   type="button"
                   onClick={() => {
@@ -1607,8 +1607,8 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                   }}
                   className={`px-2.5 sm:px-3 py-1.5 rounded-md text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap truncate ${
                     reportMode === 'daily'
-                      ? 'bg-[#121316] text-[#F2D379] shadow-xs'
-                      : 'text-zinc-700 hover:text-zinc-950'
+                      ? 'bg-[#E5B85C] text-zinc-950 shadow-xs'
+                      : 'text-zinc-400 hover:text-zinc-100'
                   }`}
                 >
                   Daily Breakdown (Mon–Fri)
@@ -1621,8 +1621,8 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                   }}
                   className={`px-2.5 sm:px-3 py-1.5 rounded-md text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap truncate ${
                     reportMode === 'weekly'
-                      ? 'bg-[#121316] text-[#F2D379] shadow-xs'
-                      : 'text-zinc-700 hover:text-zinc-950'
+                      ? 'bg-[#E5B85C] text-zinc-950 shadow-xs'
+                      : 'text-zinc-400 hover:text-zinc-100'
                   }`}
                 >
                   Whole Week Summary
@@ -1630,8 +1630,8 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
               </div>
 
               {(weeklyTotals.listings > 0 || weeklyTotals.inquiries > 0) && (
-                <div className="flex items-center gap-2 text-[11px] text-zinc-600">
-                  <span className="px-2 py-0.5 rounded-md bg-[#FFFBEA] border border-[#DFC67A] font-semibold text-[#8A650C]">
+                <div className="flex items-center gap-2 text-[11px] text-zinc-400">
+                  <span className="px-2 py-0.5 rounded-md bg-[#1B1C20] border border-[#E5B85C]/40 font-semibold text-[#E5B85C]">
                     Week Totals: {weeklyTotals.listings} Listing{weeklyTotals.listings === 1 ? '' : 's'} · {weeklyTotals.inquiries} Inquir{weeklyTotals.inquiries === 1 ? 'y' : 'ies'}
                   </span>
                 </div>
@@ -1639,26 +1639,26 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
             </div>
 
             {feedback && (
-              <div className="bg-emerald-50 text-emerald-800 border border-emerald-300 px-3 py-1.5 rounded-lg text-center font-semibold shrink-0">
+              <div className="bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 px-3 py-1.5 rounded-lg text-center font-semibold shrink-0">
                 ✓ {feedback}
               </div>
             )}
 
             {/* Preview Area: Responsive Cards (< md) + Formal Table (>= md) */}
             {reportMode === 'daily' ? (
-              <div className="border border-zinc-200 rounded-xl overflow-hidden flex-1 flex flex-col min-h-[180px]">
+              <div className="border border-[#2A2B30] rounded-xl overflow-hidden flex-1 flex flex-col min-h-[180px] bg-[#141416]">
                 {/* Mobile Stacked Daily Cards (< md) */}
-                <div className="md:hidden overflow-y-auto flex-1 divide-y divide-zinc-200 bg-white">
+                <div className="md:hidden overflow-y-auto flex-1 divide-y divide-[#26272C] bg-[#141416]">
                   {reportRows.length > 0 ? (
                     reportRows.map((row) => {
                       const textValue = getActivityText(row);
                       return (
-                        <div key={`m-sr-${row.dateKey}`} className="bg-white">
-                          <div className="px-3 py-2 bg-[#FAFAF8] border-b border-zinc-200/70 shadow-[inset_3px_0_0_#C9A227] flex items-center justify-between gap-2">
-                            <span className="font-display font-bold text-zinc-950 text-xs">
+                        <div key={`m-sr-${row.dateKey}`} className="bg-[#141416]">
+                          <div className="px-3 py-2 bg-[#18191D] border-b border-[#26272C] shadow-[inset_3px_0_0_#E5B85C] flex items-center justify-between gap-2">
+                            <span className="font-sans font-bold text-zinc-100 text-xs">
                               {row.formattedDate}
                             </span>
-                            <span className="text-[11px] font-semibold text-[#8A650C] bg-[#FFFBEA] border border-[#DFC67A] px-2 py-0.5 rounded-full">
+                            <span className="text-[11px] font-semibold text-[#E5B85C] bg-[#1B1C20] border border-[#E5B85C]/40 px-2 py-0.5 rounded-full">
                               {row.dayName}
                             </span>
                           </div>
@@ -1667,7 +1667,7 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                               value={textValue}
                               onChange={(val) => handleActivityChange(row.dateKey, val)}
                               placeholder="No tasks logged. Tap to type activities..."
-                              className="w-full min-h-[44px] text-xs leading-relaxed text-zinc-900 placeholder:text-zinc-400 bg-white focus:bg-white border border-zinc-200/80 focus:border-[#C9A227] focus:ring-2 focus:ring-[#D4AF37]/20 rounded-lg px-2.5 py-2 focus:outline-hidden transition-colors"
+                              className="w-full min-h-[44px] text-xs leading-relaxed text-zinc-100 placeholder:text-zinc-500 bg-[#1B1C20] focus:bg-[#1E1F25] border border-[#2A2B30] focus:border-[#E5B85C] focus:ring-2 focus:ring-[#E5B85C]/20 rounded-lg px-2.5 py-2 focus:outline-hidden transition-colors"
                             />
                           </div>
                         </div>
@@ -1684,7 +1684,7 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                 <div className="hidden md:block overflow-y-auto overflow-x-auto flex-1">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead className="sticky top-0 z-10">
-                      <tr className="bg-[#121316] text-[#EED078] font-display font-semibold text-[11px] uppercase tracking-wider border-b-[2px] border-[#C9A227]">
+                      <tr className="bg-[#0F1013] text-[#E5B85C] font-tech font-bold text-[10px] uppercase tracking-wider border-b-[2px] border-[#E5B85C]/65">
                         <th className="py-2.5 px-3.5 w-36 min-w-[130px] border-r border-white/10">
                           DATE
                         </th>
@@ -1704,20 +1704,20 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                           return (
                             <tr
                               key={row.dateKey}
-                              className="bg-white align-top border-b border-zinc-200/80 last:border-b-0"
+                              className="bg-[#141416] align-top border-b border-[#24252A] last:border-b-0"
                             >
-                              <td className="py-3 pl-3.5 pr-2.5 font-display font-bold text-zinc-950 shadow-[inset_3px_0_0_#C9A227] border-r border-zinc-200/70 bg-[#FAFAF8] whitespace-nowrap">
+                              <td className="py-3 pl-3.5 pr-2.5 font-sans font-bold text-zinc-100 shadow-[inset_3px_0_0_#E5B85C] border-r border-[#24252A] bg-[#18191D] whitespace-nowrap">
                                 {row.formattedDate}
                               </td>
-                              <td className="py-3 px-3 font-semibold text-zinc-700 border-r border-zinc-200/70 bg-white whitespace-nowrap">
+                              <td className="py-3 px-3 font-semibold text-zinc-300 border-r border-[#24252A] bg-[#141416] whitespace-nowrap">
                                 {row.dayName}
                               </td>
-                              <td className="py-2 px-3 bg-white">
+                              <td className="py-2 px-3 bg-[#141416]">
                                 <AutoResizeTextarea
                                   value={textValue}
                                   onChange={(val) => handleActivityChange(row.dateKey, val)}
                                   placeholder="No tasks logged. Click to type activities..."
-                                  className="w-full min-h-[38px] text-xs leading-relaxed text-zinc-900 placeholder:text-zinc-400 bg-white hover:bg-[#FAF9F6] focus:bg-white border border-transparent hover:border-zinc-200 focus:border-[#C9A227] focus:ring-2 focus:ring-[#D4AF37]/20 rounded-lg px-2.5 py-1.5 focus:outline-hidden transition-colors"
+                                  className="w-full min-h-[38px] text-xs leading-relaxed text-zinc-100 placeholder:text-zinc-500 bg-[#1B1C20] hover:bg-[#1F2026] focus:bg-[#1F2026] border border-[#2A2B30] focus:border-[#E5B85C] focus:ring-2 focus:ring-[#E5B85C]/20 rounded-lg px-2.5 py-1.5 focus:outline-hidden transition-colors"
                                 />
                               </td>
                             </tr>
@@ -1735,31 +1735,31 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                 </div>
               </div>
             ) : (
-              <div className="border border-zinc-200 rounded-xl overflow-hidden flex-1 flex flex-col min-h-[180px]">
+              <div className="border border-[#2A2B30] rounded-xl overflow-hidden flex-1 flex flex-col min-h-[180px] bg-[#141416]">
                 {/* Mobile Stacked Whole Week Summary (< md) */}
-                <div className="md:hidden overflow-y-auto flex-1 bg-white">
-                  <div className="px-3.5 py-2.5 bg-[#FAFAF8] border-b border-zinc-200/80 shadow-[inset_3px_0_0_#C9A227] space-y-0.5">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#8A650C]">
+                <div className="md:hidden overflow-y-auto flex-1 bg-[#141416]">
+                  <div className="px-3.5 py-2.5 bg-[#18191D] border-b border-[#26272C] shadow-[inset_3px_0_0_#E5B85C] space-y-0.5">
+                    <div className="font-tech text-[10px] font-bold uppercase tracking-wider text-[#E5B85C]">
                       Week Period
                     </div>
-                    <div className="font-display font-bold text-zinc-950 text-xs">
+                    <div className="font-sans font-bold text-zinc-100 text-xs">
                       {formattedPeriodRange || '—'}
                     </div>
-                    <div className="text-[11px] text-zinc-500">
+                    <div className="text-[11px] text-zinc-400">
                       {reportRows.length} office day{reportRows.length === 1 ? '' : 's'} (Mon–Fri) · {filledDaysCount} with entries
                     </div>
                   </div>
                   <div className="p-3 space-y-1.5">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-600">
+                    <div className="font-tech text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                       Weekly Accomplishment Summary
                     </div>
                     <AutoResizeTextarea
                       value={weeklySummaryText}
                       onChange={handleWeeklySummaryChange}
                       placeholder="No tasks logged in this week range. Tap to write a weekly summary paragraph..."
-                      className="w-full min-h-[90px] text-xs leading-relaxed text-zinc-900 placeholder:text-zinc-400 bg-white border border-zinc-200 focus:border-[#C9A227] focus:ring-2 focus:ring-[#D4AF37]/20 rounded-lg px-3 py-2.5 focus:outline-hidden transition-colors"
+                      className="w-full min-h-[90px] text-xs leading-relaxed text-zinc-100 placeholder:text-zinc-500 bg-[#1B1C20] border border-[#2A2B30] focus:border-[#E5B85C] focus:ring-2 focus:ring-[#E5B85C]/20 rounded-lg px-3 py-2.5 focus:outline-hidden transition-colors"
                     />
-                    <p className="text-[11px] text-zinc-500">
+                    <p className="text-[11px] text-zinc-400">
                       You can directly edit this combined weekly narrative paragraph before downloading Word (.docx) or PDF.
                     </p>
                   </div>
@@ -1769,7 +1769,7 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                 <div className="hidden md:block overflow-y-auto overflow-x-auto flex-1">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead className="sticky top-0 z-10">
-                      <tr className="bg-[#121316] text-[#EED078] font-display font-semibold text-[11px] uppercase tracking-wider border-b-[2px] border-[#C9A227]">
+                      <tr className="bg-[#0F1013] text-[#E5B85C] font-tech font-bold text-[10px] uppercase tracking-wider border-b-[2px] border-[#E5B85C]/65">
                         <th className="py-2.5 px-4 w-56 min-w-[200px] border-r border-white/10">
                           WEEK PERIOD
                         </th>
@@ -1779,23 +1779,23 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                       </tr>
                     </thead>
                     <tbody>
-                      <tr className="bg-white align-top">
-                        <td className="py-4 pl-4 pr-3 shadow-[inset_3px_0_0_#C9A227] border-r border-zinc-200/70 bg-[#FAFAF8] space-y-2">
-                          <div className="font-display font-bold text-zinc-950 leading-snug">
+                      <tr className="bg-[#141416] align-top">
+                        <td className="py-4 pl-4 pr-3 shadow-[inset_3px_0_0_#E5B85C] border-r border-[#24252A] bg-[#18191D] space-y-2">
+                          <div className="font-sans font-bold text-zinc-100 leading-snug">
                             {formattedPeriodRange || '—'}
                           </div>
-                          <div className="text-[11px] text-zinc-500">
+                          <div className="text-[11px] text-zinc-400">
                             {reportRows.length} office day{reportRows.length === 1 ? '' : 's'} (Mon–Fri) · {filledDaysCount} with entries
                           </div>
                         </td>
-                        <td className="py-3 px-4 bg-white">
+                        <td className="py-3 px-4 bg-[#141416]">
                           <AutoResizeTextarea
                             value={weeklySummaryText}
                             onChange={handleWeeklySummaryChange}
                             placeholder="No tasks logged in this week range. Click to write a weekly summary paragraph..."
-                            className="w-full min-h-[72px] text-xs leading-relaxed text-zinc-900 placeholder:text-zinc-400 bg-white hover:bg-[#FAF9F6] focus:bg-white border border-zinc-200 focus:border-[#C9A227] focus:ring-2 focus:ring-[#D4AF37]/20 rounded-lg px-3 py-2.5 focus:outline-hidden transition-colors"
+                            className="w-full min-h-[72px] text-xs leading-relaxed text-zinc-100 placeholder:text-zinc-500 bg-[#1B1C20] hover:bg-[#1F2026] focus:bg-[#1F2026] border border-[#2A2B30] focus:border-[#E5B85C] focus:ring-2 focus:ring-[#E5B85C]/20 rounded-lg px-3 py-2.5 focus:outline-hidden transition-colors"
                           />
-                          <p className="mt-1.5 text-[11px] text-zinc-500">
+                          <p className="mt-1.5 text-[11px] text-zinc-400">
                             You can directly edit this combined weekly narrative paragraph before downloading Word (.docx) or PDF.
                           </p>
                         </td>
@@ -1807,9 +1807,9 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
             )}
 
             {/* Footer Buttons: Download Word (.docx), Download PDF, Close */}
-            <div className="pt-2.5 border-t border-zinc-200 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 shrink-0">
-              <span className="text-[11px] text-zinc-500 truncate">
-                {selectedIntern || '—'} · <strong className="text-zinc-800">{formattedPeriodRange}</strong> ·{' '}
+            <div className="pt-2.5 border-t border-[#2A2B30] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 shrink-0">
+              <span className="text-[11px] text-zinc-400 truncate">
+                {selectedIntern || '—'} · <strong className="text-zinc-200">{formattedPeriodRange}</strong> ·{' '}
                 {reportMode === 'weekly'
                   ? 'Whole Week Summary'
                   : `${filledDaysCount}/${reportRows.length} days with entries`}
@@ -1820,9 +1820,9 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                   type="button"
                   onClick={handleDownloadDocx}
                   disabled={reportRows.length === 0 || isExportingDocx}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold bg-[#121316] hover:bg-zinc-800 disabled:opacity-45 text-[#F2D379] border border-[#C9A227]/70 rounded-lg transition-all cursor-pointer shadow-xs"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold bg-[#1B1C20] hover:bg-[#25262C] disabled:opacity-45 text-[#E5B85C] border border-[#E5B85C]/45 rounded-lg transition-all cursor-pointer shadow-xs"
                 >
-                  <FileText className="w-3.5 h-3.5 text-[#E5C158] shrink-0" />
+                  <FileText className="w-3.5 h-3.5 text-[#E5B85C] shrink-0" />
                   <span className="truncate">{isExportingDocx ? 'Generating...' : 'Download Word (.docx)'}</span>
                 </button>
 
@@ -1830,7 +1830,7 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                   type="button"
                   onClick={handleDownloadPdf}
                   disabled={reportRows.length === 0}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold bg-gradient-to-r from-[#F7E192] via-[#D4AF37] to-[#C29720] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all cursor-pointer shadow-xs ring-1 ring-[#B58B18]/45"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold bg-gradient-to-r from-[#F7E192] via-[#E5B85C] to-[#C29720] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all cursor-pointer shadow-xs ring-1 ring-[#E5B85C]/45"
                 >
                   <Download className="w-3.5 h-3.5 text-zinc-950 stroke-[2.25] shrink-0" />
                   <span className="truncate">Download PDF</span>
@@ -1839,7 +1839,7 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                 <button
                   type="button"
                   onClick={onClose}
-                  className="col-span-2 sm:col-span-1 px-4 py-2 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-semibold text-xs cursor-pointer transition-colors"
+                  className="col-span-2 sm:col-span-1 px-4 py-2 rounded-lg bg-[#1B1C20] hover:bg-[#25262C] text-zinc-200 border border-[#2A2B30] font-semibold text-xs cursor-pointer transition-colors"
                 >
                   Close
                 </button>
