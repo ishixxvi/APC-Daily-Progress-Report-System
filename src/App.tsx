@@ -1583,14 +1583,15 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         {/* Band 1: Standalone System Name / Title Bar (completely independent of controls below) */}
         <div className="border-b border-[#EFE6CA] bg-white">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center">
-            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[9px] sm:rounded-[10px] overflow-hidden ring-1 ring-[#DFC67A]/70 shadow-[0_2px_10px_rgba(201,162,39,0.2)] shrink-0">
-                <img
-                  src={dailyLogo}
-                  alt="Alpha Premier Group Daily Progress Report Logo"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <div className="flex items-center gap-2.5 min-w-0">
+              {/* The app's icon as the company issued it, whole and unframed, at 32 px: the size every APG system shows its icon at beside its name. */}
+              <img
+                src={dailyLogo}
+                alt="Alpha Premier Group Daily Progress Report Logo"
+                width={32}
+                height={32}
+                className="w-8 h-8 shrink-0 object-contain"
+              />
               <h1 className="font-display text-[13px] sm:text-[17px] font-bold tracking-tight text-zinc-950 leading-tight min-w-0 flex flex-col sm:flex-row sm:items-center sm:truncate">
                 <span className="truncate">Alpha Premier Group of Companies</span>
                 <span className="hidden sm:inline text-[#C9A227] mx-1.5">·</span>
