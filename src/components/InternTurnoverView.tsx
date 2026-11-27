@@ -337,11 +337,10 @@ const RichJobTaskEditor: React.FC<RichJobTaskEditorProps> = ({
           }}
           title="Bold selected text (Ctrl+B)"
           aria-label="Toggle bold text"
-          className={`absolute -top-2.5 -right-1 z-10 inline-flex items-center justify-center w-6 h-6 rounded-md border text-[11px] font-bold shadow-xs transition-colors cursor-pointer ${
-            isBoldActive
-              ? 'bg-[#121316] text-[#F5DC86] border-[#C9A227]'
-              : 'bg-white text-zinc-700 border-zinc-300 hover:bg-[#FAF8F2] hover:border-[#C9A227]'
-          }`}
+          className={`absolute -top-2.5 -right-1 z-10 inline-flex items-center justify-center w-6 h-6 rounded-md border text-[11px] font-bold shadow-xs transition-colors cursor-pointer ${isBoldActive
+            ? 'bg-[#121316] text-[#F5DC86] border-[#C9A227]'
+            : 'bg-white text-zinc-700 border-zinc-300 hover:bg-[#FAF8F2] hover:border-[#C9A227]'
+            }`}
         >
           <Bold className="w-3 h-3 stroke-[2.5]" />
         </button>
@@ -1026,15 +1025,15 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
             children:
               segments.length > 0
                 ? segments.map(
-                    (seg) =>
-                      new TextRun({
-                        text: seg.text,
-                        bold: seg.bold,
-                        size: 21,
-                        font: 'Calibri',
-                        color: '000000',
-                      })
-                  )
+                  (seg) =>
+                    new TextRun({
+                      text: seg.text,
+                      bold: seg.bold,
+                      size: 21,
+                      font: 'Calibri',
+                      color: '000000',
+                    })
+                )
                 : [new TextRun({ text: '', size: 21, font: 'Calibri' })],
           });
         });
@@ -1364,15 +1363,27 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                   >
                     Intern Name
                   </label>
-                  <div className="relative flex items-center">
+                  <div
+                    className={`flex items-stretch rounded-lg border bg-white overflow-hidden transition-colors ${
+                      isInternDropdownOpen
+                        ? 'border-[#C9A227] ring-2 ring-[#C9A227]/20'
+                        : 'border-zinc-300 hover:border-[#C9A227]'
+                    }`}
+                  >
                     <input
                       ref={internInputRef}
                       id="modal-turnover-intern"
                       type="text"
                       autoComplete="off"
                       value={isTypingInternSearch ? internSearchQuery : selectedIntern}
-                      onFocus={() => setIsInternDropdownOpen(true)}
-                      onClick={() => setIsInternDropdownOpen(true)}
+                      onFocus={(e) => {
+                        setIsInternDropdownOpen(true);
+                        e.currentTarget.select();
+                      }}
+                      onClick={(e) => {
+                        setIsInternDropdownOpen(true);
+                        e.currentTarget.select();
+                      }}
                       onChange={(e) => {
                         setIsTypingInternSearch(true);
                         setInternSearchQuery(e.target.value);
@@ -1392,53 +1403,30 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                         }
                       }}
                       placeholder="Select intern or type name / Emp. No...."
-                      className={`w-full pl-3 pr-14 py-1.5 rounded-lg border bg-white text-xs font-bold uppercase text-zinc-950 placeholder:normal-case placeholder:font-medium placeholder:text-zinc-400 focus:outline-hidden transition-colors ${
-                        isInternDropdownOpen
-                          ? 'border-[#C9A227] ring-2 ring-[#C9A227]/20'
-                          : 'border-zinc-300 hover:border-[#C9A227]'
-                      }`}
+                      className="flex-1 min-w-0 px-3 py-1.5 bg-transparent text-xs font-bold uppercase text-zinc-950 placeholder:normal-case placeholder:font-medium placeholder:text-zinc-400 focus:outline-hidden"
                     />
-                    <div className="absolute right-1.5 flex items-center gap-0.5">
-                      {(isTypingInternSearch ? internSearchQuery : selectedIntern) && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setIsTypingInternSearch(true);
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsInternDropdownOpen((prev) => {
+                          const next = !prev;
+                          if (!next) {
+                            setIsTypingInternSearch(false);
                             setInternSearchQuery('');
-                            setIsInternDropdownOpen(true);
-                            internInputRef.current?.focus();
-                          }}
-                          className="p-1 text-zinc-400 hover:text-zinc-800 rounded-md transition-colors cursor-pointer"
-                          title="Clear to search another intern"
-                          aria-label="Clear intern search"
-                        >
-                          <X className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsInternDropdownOpen((prev) => {
-                            const next = !prev;
-                            if (!next) {
-                              setIsTypingInternSearch(false);
-                              setInternSearchQuery('');
-                            }
-                            return next;
-                          });
-                        }}
-                        className="p-1 text-zinc-500 hover:text-[#8A650C] rounded-md transition-colors cursor-pointer"
-                        title="Browse active interns"
-                        aria-label="Toggle active interns dropdown"
-                      >
-                        <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                            isInternDropdownOpen ? 'rotate-180 text-[#8A650C]' : ''
-                          }`}
-                        />
-                      </button>
-                    </div>
+                          }
+                          return next;
+                        });
+                      }}
+                      className="px-2.5 flex items-center justify-center border-l border-zinc-200 bg-[#FAF9F5] hover:bg-[#FAF5E4] text-zinc-500 hover:text-[#8A650C] transition-colors cursor-pointer shrink-0"
+                      title="Browse active interns"
+                      aria-label="Toggle active interns dropdown"
+                    >
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                          isInternDropdownOpen ? 'rotate-180 text-[#8A650C]' : ''
+                        }`}
+                      />
+                    </button>
                   </div>
 
                   {isInternDropdownOpen && (
@@ -1474,11 +1462,10 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                                   setIsTypingInternSearch(false);
                                   setInternSearchQuery('');
                                 }}
-                                className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs transition-colors cursor-pointer ${
-                                  isCurrent
-                                    ? 'bg-[#FFFBEA] border border-[#D9C27C] text-zinc-950 font-bold'
-                                    : 'hover:bg-[#FAF8F2] text-zinc-800 border border-transparent'
-                                }`}
+                                className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs transition-colors cursor-pointer ${isCurrent
+                                  ? 'bg-[#FFFBEA] border border-[#D9C27C] text-zinc-950 font-bold'
+                                  : 'hover:bg-[#FAF8F2] text-zinc-800 border border-transparent'
+                                  }`}
                               >
                                 <div className="min-w-0">
                                   <div className="flex items-center gap-1.5">

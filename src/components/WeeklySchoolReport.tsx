@@ -1350,20 +1350,28 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                 >
                   Intern Name
                 </label>
-                <div className="relative flex items-center">
+                <div
+                  className={`flex items-stretch rounded-lg border bg-white overflow-hidden transition-colors ${
+                    isInternDropdownOpen
+                      ? 'border-[#C9A227] ring-2 ring-[#C9A227]/20'
+                      : 'border-zinc-300 hover:border-[#C9A227]'
+                  }`}
+                >
                   <input
                     ref={internInputRef}
                     id="modal-school-intern"
                     type="text"
                     autoComplete="off"
                     value={isTypingInternSearch ? internSearchQuery : selectedIntern}
-                    onFocus={() => {
+                    onFocus={(e) => {
                       setIsInternDropdownOpen(true);
                       setOpenPicker(null);
+                      e.currentTarget.select();
                     }}
-                    onClick={() => {
+                    onClick={(e) => {
                       setIsInternDropdownOpen(true);
                       setOpenPicker(null);
+                      e.currentTarget.select();
                     }}
                     onChange={(e) => {
                       setIsTypingInternSearch(true);
@@ -1385,55 +1393,31 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                       }
                     }}
                     placeholder="Select intern or type name / Emp. No...."
-                    className={`w-full pl-3 pr-14 py-1.5 rounded-lg border bg-white text-xs font-bold uppercase text-zinc-950 placeholder:normal-case placeholder:font-medium placeholder:text-zinc-400 focus:outline-hidden transition-colors ${
-                      isInternDropdownOpen
-                        ? 'border-[#C9A227] ring-2 ring-[#C9A227]/20'
-                        : 'border-zinc-300 hover:border-[#C9A227]'
-                    }`}
+                    className="flex-1 min-w-0 px-3 py-1.5 bg-transparent text-xs font-bold uppercase text-zinc-950 placeholder:normal-case placeholder:font-medium placeholder:text-zinc-400 focus:outline-hidden"
                   />
-                  <div className="absolute right-1.5 flex items-center gap-0.5">
-                    {(isTypingInternSearch ? internSearchQuery : selectedIntern) && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setIsTypingInternSearch(true);
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsInternDropdownOpen((prev) => {
+                        const next = !prev;
+                        if (!next) {
+                          setIsTypingInternSearch(false);
                           setInternSearchQuery('');
-                          setIsInternDropdownOpen(true);
-                          setOpenPicker(null);
-                          internInputRef.current?.focus();
-                        }}
-                        className="p-1 text-zinc-400 hover:text-zinc-800 rounded-md transition-colors cursor-pointer"
-                        title="Clear to search another intern"
-                        aria-label="Clear intern search"
-                      >
-                        <X className="w-3.5 h-3.5" />
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsInternDropdownOpen((prev) => {
-                          const next = !prev;
-                          if (!next) {
-                            setIsTypingInternSearch(false);
-                            setInternSearchQuery('');
-                          }
-                          return next;
-                        });
-                        setOpenPicker(null);
-                      }}
-                      className="p-1 text-zinc-500 hover:text-[#8A650C] rounded-md transition-colors cursor-pointer"
-                      title="Browse active interns"
-                      aria-label="Toggle active interns dropdown"
-                    >
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                          isInternDropdownOpen ? 'rotate-180 text-[#8A650C]' : ''
-                        }`}
-                      />
-                    </button>
-                  </div>
+                        }
+                        return next;
+                      });
+                      setOpenPicker(null);
+                    }}
+                    className="px-2.5 flex items-center justify-center border-l border-zinc-200 bg-[#FAF9F5] hover:bg-[#FAF5E4] text-zinc-500 hover:text-[#8A650C] transition-colors cursor-pointer shrink-0"
+                    title="Browse active interns"
+                    aria-label="Toggle active interns dropdown"
+                  >
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                        isInternDropdownOpen ? 'rotate-180 text-[#8A650C]' : ''
+                      }`}
+                    />
+                  </button>
                 </div>
 
                 {isInternDropdownOpen && (
