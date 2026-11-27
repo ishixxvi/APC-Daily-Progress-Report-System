@@ -599,13 +599,14 @@ class IndexedTaskRepository {
 
   public getAvailableYears(currentCalendarYear: number): number[] {
     this.ensureInitialized();
+    const maxBaseYear = Math.max(2025, currentCalendarYear);
     const yearSet = new Set<number>();
-    for (let y = 2025; y <= currentCalendarYear; y++) {
+    for (let y = 2025; y <= maxBaseYear; y++) {
       yearSet.add(y);
     }
     for (const mKey of this.monthIndex.keys()) {
       const yr = parseInt(mKey.slice(0, 4), 10);
-      if (!Number.isNaN(yr) && yr <= currentCalendarYear) {
+      if (!Number.isNaN(yr) && yr >= 2025) {
         yearSet.add(yr);
       }
     }

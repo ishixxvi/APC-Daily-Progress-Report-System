@@ -214,7 +214,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
   return (
     <div className="bg-[#141416] text-zinc-100">
       {/* Mobile & Portrait Tablet Card View (< lg) */}
-      <div className="lg:hidden divide-y divide-[#26272C]">
+      <div className="lg:hidden divide-y divide-[#383A44]">
         {groupedTasks.length > 0 ? (
           groupedTasks.map((group, groupIdx) => {
             const prevGroup = groupIdx > 0 ? groupedTasks[groupIdx - 1] : null;
@@ -229,16 +229,16 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
             return (
               <React.Fragment key={`mobile-${group.groupKey}`}>
                 {showDayDivider && (
-                  <div className="py-2 px-3.5 bg-[#1B1C20] text-[11px] font-tech font-bold text-[#E5B85C] border-y border-[#E5B85C]/45 shadow-[inset_4px_0_0_#E5B85C] uppercase tracking-wider">
+                  <div className="py-2 px-3.5 bg-[#1B1C20] text-[11px] font-tech font-bold text-[#E5B85C] border-y border-[#E5B85C]/65 shadow-[inset_4px_0_0_#E5B85C] uppercase tracking-wider">
                     {MONTH_NAMES[group.month - 1]} {group.day}, {group.year}
                     <span className="text-[#E5B85C] mx-1.5">·</span>
                     <span className="text-zinc-200">{weekdayLabel}</span>
                   </div>
                 )}
 
-                <div className="border-b-2 border-b-[#E5B85C]/40 shadow-[inset_4px_0_0_#E5B85C] bg-[#141416]">
+                <div className="border-b-2 border-b-[#E5B85C]/65 shadow-[inset_4px_0_0_#E5B85C] bg-[#141416]">
                   {/* Intern Card Header (Clean Standard Sans-Serif Font for Intern Name) */}
-                  <div className="px-3.5 py-2.5 bg-[#18191D] border-b border-[#26272C] flex items-center justify-between gap-2">
+                  <div className="px-3.5 py-2.5 bg-[#18191D] border-b border-[#383A44] flex items-center justify-between gap-2">
                     <input
                       type="text"
                       value={group.person}
@@ -307,7 +307,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                   </div>
 
                   {/* Intern Task Cards List */}
-                  <div className="divide-y divide-[#222328]">
+                  <div className="divide-y divide-[#343640]">
                     {group.tasks.map((t) => {
                       const isListing = isListingRow(t, group);
                       const hasDetails = Boolean(t.details && t.details.length > 0);
@@ -469,11 +469,11 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                           {/* Listings & Inquiries Steppers (only on Listing Row) */}
                           {isListing && (
                             <div className="grid grid-cols-2 gap-2 pt-0.5">
-                              <div className="bg-[#1B1C20] border border-[#2A2B30] rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">
+                              <div className="bg-[#1B1C20] border border-[#383A44] rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                                   Listings
                                 </span>
-                                <div className="inline-flex items-center border border-[#2E3038] rounded-lg bg-[#141416] overflow-hidden">
+                                <div className="inline-flex items-center border border-[#3E404C] rounded-lg bg-[#141416] overflow-hidden">
                                   <button
                                     type="button"
                                     onClick={() => handleAdjustCount(t.id, 'listingsCount', -1)}
@@ -493,7 +493,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                                         parseInt(e.target.value, 10)
                                       )
                                     }
-                                    className="w-9 text-center font-mono tabular-nums font-bold text-zinc-100 text-xs bg-[#141416] py-1 border-x border-[#2E3038] focus:outline-hidden focus:bg-[#1F2026]"
+                                    className="w-9 text-center font-mono tabular-nums font-bold text-zinc-100 text-xs bg-[#141416] py-1 border-x border-[#3E404C] focus:outline-hidden focus:bg-[#1F2026]"
                                   />
                                   <button
                                     type="button"
@@ -506,11 +506,11 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                                 </div>
                               </div>
 
-                              <div className="bg-[#1B1C20] border border-[#2A2B30] rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">
+                              <div className="bg-[#1B1C20] border border-[#383A44] rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                                   Inquiries
                                 </span>
-                                <div className="inline-flex items-center border border-[#2E3038] rounded-lg bg-[#141416] overflow-hidden">
+                                <div className="inline-flex items-center border border-[#3E404C] rounded-lg bg-[#141416] overflow-hidden">
                                   <button
                                     type="button"
                                     onClick={() => handleAdjustCount(t.id, 'inquiriesCount', -1)}
@@ -530,7 +530,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                                         parseInt(e.target.value, 10)
                                       )
                                     }
-                                    className="w-9 text-center font-mono tabular-nums font-bold text-zinc-100 text-xs bg-[#141416] py-1 border-x border-[#2E3038] focus:outline-hidden focus:bg-[#1F2026]"
+                                    className="w-9 text-center font-mono tabular-nums font-bold text-zinc-100 text-xs bg-[#141416] py-1 border-x border-[#3E404C] focus:outline-hidden focus:bg-[#1F2026]"
                                   />
                                   <button
                                     type="button"
@@ -556,7 +556,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                                 value={t.time || ''}
                                 onChange={(e) => handleUpdateTime(t.id, e.target.value)}
                                 placeholder="Set time"
-                                className={`text-[11px] font-mono tabular-nums text-zinc-100 bg-[#1B1C20] border border-[#2A2B30] focus:bg-[#202127] focus:outline-hidden focus:border-[#E5B85C] rounded-lg py-1 w-full placeholder:font-sans placeholder:text-zinc-500 ${
+                                className={`text-[11px] font-mono tabular-nums text-zinc-100 bg-[#1B1C20] border border-[#383A44] focus:bg-[#202127] focus:outline-hidden focus:border-[#E5B85C] rounded-lg py-1 w-full placeholder:font-sans placeholder:text-zinc-500 ${
                                   !t.time ? 'pl-7 pr-2' : 'px-2.5'
                                 }`}
                               />
@@ -683,23 +683,23 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
       <div className="hidden lg:block overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="bg-[#0F1013] text-[#E5B85C] font-tech font-bold text-[10px] uppercase tracking-wider border-b-[2px] border-[#E5B85C]/65">
-              <th className="py-3.5 px-3.5 w-36 min-w-[134px] text-center align-middle border-r border-white/10">
+            <tr className="bg-[#0F1013] text-[#E5B85C] font-tech font-bold text-[10px] uppercase tracking-wider border-b-[2px] border-[#E5B85C]/80">
+              <th className="py-3.5 px-3.5 w-36 min-w-[134px] text-center align-middle border-r border-[#383A44]">
                 Intern Name
               </th>
-              <th className="py-3.5 px-4 min-w-[270px] text-center align-middle border-r border-white/10">
+              <th className="py-3.5 px-4 min-w-[270px] text-center align-middle border-r border-[#383A44]">
                 Task Description
               </th>
-              <th className="py-3.5 px-3 w-44 min-w-[165px] text-center align-middle border-r border-white/10">
+              <th className="py-3.5 px-3 w-44 min-w-[165px] text-center align-middle border-r border-[#383A44]">
                 Time
               </th>
-              <th className="py-3.5 px-2 text-center align-middle w-24 border-r border-white/10">
+              <th className="py-3.5 px-2 text-center align-middle w-24 border-r border-[#383A44]">
                 Listings
               </th>
-              <th className="py-3.5 px-2 text-center align-middle w-24 border-r border-white/10">
+              <th className="py-3.5 px-2 text-center align-middle w-24 border-r border-[#383A44]">
                 Inquiries
               </th>
-              <th className="py-3.5 px-3 text-center align-middle w-32 border-r border-white/10">
+              <th className="py-3.5 px-3 text-center align-middle w-32 border-r border-[#383A44]">
                 Status
               </th>
               <th className="py-3.5 px-2 text-center align-middle w-11">
@@ -726,7 +726,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                       <tr className="bg-[#1B1C20]">
                         <td
                           colSpan={7}
-                          className="py-2 px-4 text-[11px] font-tech font-bold text-[#E5B85C] border-y border-[#E5B85C]/45 shadow-[inset_4px_0_0_#E5B85C] uppercase tracking-wider"
+                          className="py-2 px-4 text-[11px] font-tech font-bold text-[#E5B85C] border-y border-[#E5B85C]/65 shadow-[inset_4px_0_0_#E5B85C] uppercase tracking-wider"
                         >
                           {MONTH_NAMES[group.month - 1]} {group.day}, {group.year}
                           <span className="text-[#E5B85C] mx-1.5">·</span>
@@ -764,13 +764,13 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                       return (
                         <tr
                           key={t.id}
-                          className="bg-[#141416] transition-colors align-top border-b border-[#24252A]"
+                          className="bg-[#141416] transition-colors align-top border-b border-[#343640]"
                         >
                           {/* Assigned Person cell - pixel-flush inset gold vertical bar + dark obsidian surface */}
                           {taskIdx === 0 && (
                             <td
                               rowSpan={totalGroupRows}
-                              className="relative group/person py-3.5 pl-3.5 pr-2.5 font-bold text-zinc-100 shadow-[inset_4px_0_0_#E5B85C] border-r border-r-[#24252A] border-b-2 border-b-[#E5B85C]/40 bg-[#18191D] align-middle text-center select-none w-36 min-w-[134px]"
+                              className="relative group/person py-3.5 pl-3.5 pr-2.5 font-bold text-zinc-100 shadow-[inset_4px_0_0_#E5B85C] border-r border-r-[#383A44] border-b-2 border-b-[#E5B85C]/65 bg-[#18191D] align-middle text-center select-none w-36 min-w-[134px]"
                             >
                               {confirmRemoveGroupKey !== group.groupKey && (
                                 <button
@@ -847,7 +847,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                           )}
 
                           {/* Task Description & Google Docs-style Checklist (Clean Standard Sans-Serif Font) */}
-                          <td className="py-2.5 px-4 min-w-[270px] border-r border-[#24252A] group/cell font-sans">
+                          <td className="py-2.5 px-4 min-w-[270px] border-r border-[#383A44] group/cell font-sans">
                             <div className="space-y-1">
                               {/* Task Line */}
                               {editingId === t.id ? (
@@ -999,7 +999,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                           </td>
 
                           {/* Time */}
-                          <td className="py-2.5 px-3 w-44 min-w-[165px] font-mono text-zinc-300 whitespace-nowrap border-r border-[#24252A] align-middle">
+                          <td className="py-2.5 px-3 w-44 min-w-[165px] font-mono text-zinc-300 whitespace-nowrap border-r border-[#383A44] align-middle">
                             <div className="relative flex items-center">
                               {!t.time && (
                                 <Clock className="w-3 h-3 text-zinc-500 absolute left-2 pointer-events-none" />
@@ -1020,8 +1020,8 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                           {/* Listings & Inquiries: Steppers on the Listing task row; single merged BLANK cell across columns & rows below */}
                           {isListing ? (
                             <>
-                              <td className="py-2.5 px-2 text-center whitespace-nowrap w-24 border-r border-[#24252A] align-middle">
-                                <div className="inline-flex items-center border border-[#2E3038] rounded-lg bg-[#18191D] overflow-hidden">
+                              <td className="py-2.5 px-2 text-center whitespace-nowrap w-24 border-r border-[#383A44] align-middle">
+                                <div className="inline-flex items-center border border-[#3E404C] rounded-lg bg-[#18191D] overflow-hidden">
                                   <button
                                     type="button"
                                     onClick={() => handleAdjustCount(t.id, 'listingsCount', -1)}
@@ -1037,7 +1037,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                                     onChange={(e) =>
                                       handleSetCount(t.id, 'listingsCount', parseInt(e.target.value, 10))
                                     }
-                                    className="w-9 text-center font-mono tabular-nums font-bold text-zinc-100 text-xs bg-[#141416] py-0.5 border-x border-[#2E3038] focus:outline-hidden focus:bg-[#1F2026]"
+                                    className="w-9 text-center font-mono tabular-nums font-bold text-zinc-100 text-xs bg-[#141416] py-0.5 border-x border-[#3E404C] focus:outline-hidden focus:bg-[#1F2026]"
                                   />
                                   <button
                                     type="button"
@@ -1049,8 +1049,8 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                                   </button>
                                 </div>
                               </td>
-                              <td className="py-2.5 px-2 text-center whitespace-nowrap w-24 border-r border-[#24252A] align-middle">
-                                <div className="inline-flex items-center border border-[#2E3038] rounded-lg bg-[#18191D] overflow-hidden">
+                              <td className="py-2.5 px-2 text-center whitespace-nowrap w-24 border-r border-[#383A44] align-middle">
+                                <div className="inline-flex items-center border border-[#3E404C] rounded-lg bg-[#18191D] overflow-hidden">
                                   <button
                                     type="button"
                                     onClick={() => handleAdjustCount(t.id, 'inquiriesCount', -1)}
@@ -1066,7 +1066,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                                     onChange={(e) =>
                                       handleSetCount(t.id, 'inquiriesCount', parseInt(e.target.value, 10))
                                     }
-                                    className="w-9 text-center font-mono tabular-nums font-bold text-zinc-100 text-xs bg-[#141416] py-0.5 border-x border-[#2E3038] focus:outline-hidden focus:bg-[#1F2026]"
+                                    className="w-9 text-center font-mono tabular-nums font-bold text-zinc-100 text-xs bg-[#141416] py-0.5 border-x border-[#3E404C] focus:outline-hidden focus:bg-[#1F2026]"
                                   />
                                   <button
                                     type="button"
@@ -1083,14 +1083,14 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                             <td
                               colSpan={2}
                               rowSpan={blankRowSpan}
-                              className={`border-r border-[#24252A] bg-[#141416] ${
-                                blankReachesGroupBottom ? 'border-b-2 border-b-[#E5B85C]/40' : 'border-b border-b-[#24252A]'
+                              className={`border-r border-[#383A44] bg-[#141416] ${
+                                blankReachesGroupBottom ? 'border-b-2 border-b-[#E5B85C]/65' : 'border-b border-b-[#343640]'
                               }`}
                             ></td>
                           ) : null}
 
                           {/* Status */}
-                          <td className="py-2.5 px-2 text-center whitespace-nowrap w-32 border-r border-[#24252A] align-middle font-sans">
+                          <td className="py-2.5 px-2 text-center whitespace-nowrap w-32 border-r border-[#383A44] align-middle font-sans">
                             <select
                               value={t.status || 'In progress'}
                               onChange={(e) => handleUpdateStatus(t.id, e.target.value as TaskStatus)}
@@ -1127,9 +1127,9 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                     {/* Slim Add Task row */}
                     <tr
                       key={`${group.groupKey}-add-task-row`}
-                      className="bg-[#141416] transition-colors border-b-2 border-b-[#E5B85C]/40"
+                      className="bg-[#141416] transition-colors border-b-2 border-b-[#E5B85C]/65"
                     >
-                      <td className="py-2 px-4 border-r border-[#24252A] font-sans">
+                      <td className="py-2 px-4 border-r border-[#383A44] font-sans">
                         <div className="flex items-start gap-2">
                           <span className="text-[#E5B85C] font-bold leading-6">•</span>
                           <textarea
@@ -1164,7 +1164,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                               <button
                                 type="button"
                                 onClick={() => handleInsertChecklistLineInNewTask(group.groupKey)}
-                                className="px-2 py-1 text-[11px] font-medium bg-[#1B1C20] hover:bg-[#25262C] text-zinc-200 border border-[#2A2B30] rounded-lg transition-colors cursor-pointer"
+                                className="px-2 py-1 text-[11px] font-medium bg-[#1B1C20] hover:bg-[#25262C] text-zinc-200 border border-[#383A44] rounded-lg transition-colors cursor-pointer"
                                 title="Add checklist item line (☐)"
                               >
                                 + ☐
@@ -1186,12 +1186,12 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                           )}
                         </div>
                       </td>
-                      <td className="border-r border-[#24252A]"></td>
+                      <td className="border-r border-[#383A44]"></td>
                       {(group.tasks.length === 0 ||
                         isListingRow(group.tasks[group.tasks.length - 1], group)) && (
-                        <td colSpan={2} className="border-r border-[#24252A]"></td>
+                        <td colSpan={2} className="border-r border-[#383A44]"></td>
                       )}
-                      <td className="border-r border-[#24252A]"></td>
+                      <td className="border-r border-[#383A44]"></td>
                       <td></td>
                     </tr>
                   </React.Fragment>
@@ -1216,7 +1216,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
       </div>
 
       {/* Table Footer: Obsidian & Gold Executive Summary Strip */}
-      <div className="bg-[#0F1013] px-4 py-2.5 border-t-[2px] border-[#E5B85C]/65 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-300 font-mono tabular-nums gap-1">
+      <div className="bg-[#0F1013] px-4 py-2.5 border-t-[2px] border-[#E5B85C]/80 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-300 font-mono tabular-nums gap-1">
         <div>
           Total: <strong className="text-white">{visibleTasks.length}</strong> tasks ({groupedTasks.length} {groupedTasks.length === 1 ? 'intern' : 'interns'})
         </div>

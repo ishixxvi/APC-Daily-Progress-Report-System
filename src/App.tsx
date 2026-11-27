@@ -78,22 +78,8 @@ const uncheckAllDetails = (details?: string[]): string[] | undefined => {
 };
 
 export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {}) {
-  // Real-time system date ("Today") auto-detected and kept fresh
+  // Real-time system date ("Today") auto-detected and kept fresh (auto-advances default active date on new day/year)
   const [realTimeNow, setRealTimeNow] = useState<Date>(() => new Date());
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      const current = new Date();
-      setRealTimeNow((prev) =>
-        prev.getFullYear() !== current.getFullYear() ||
-        prev.getMonth() !== current.getMonth() ||
-        prev.getDate() !== current.getDate()
-          ? current
-          : prev
-      );
-    }, 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   const todayYear = realTimeNow.getFullYear();
   const todayMonth = realTimeNow.getMonth() + 1;
@@ -103,6 +89,29 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
   const [selectedYear, setSelectedYear] = useState<number>(() => new Date().getFullYear());
   const [selectedMonth, setSelectedMonth] = useState<number>(() => new Date().getMonth() + 1);
   const [selectedDay, setSelectedDay] = useState<number | 'all'>(() => new Date().getDate());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      const current = new Date();
+      setRealTimeNow((prev) => {
+        const prevY = prev.getFullYear();
+        const prevM = prev.getMonth() + 1;
+        const prevD = prev.getDate();
+        const nextY = current.getFullYear();
+        const nextM = current.getMonth() + 1;
+        const nextD = current.getDate();
+        if (prevY !== nextY || prevM !== nextM || prevD !== nextD) {
+          setSelectedYear((sy) => (sy === prevY ? nextY : sy));
+          setSelectedMonth((sm) => (sm === prevM ? nextM : sm));
+          setSelectedDay((sd) => (sd === prevD ? nextD : sd));
+          setEntryDay((ed) => (ed === prevD ? nextD : ed));
+          return current;
+        }
+        return prev;
+      });
+    }, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   // Query ONLY the tasks for the currently selected Year & Month (no full-history initial state load)
   const [tasks, setTasks] = useState<TaskRecord[]>(() => {
@@ -120,9 +129,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
   // Inline Intern Turnover main-page view toggle
   const [isTurnoverViewOpen, setIsTurnoverViewOpen] = useState<boolean>(false);
 
-  // Search & Status filters
+  // Search filter
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [statusFilter, setStatusFilter] = useState<string>('all');
 
   // Add person present in office state (supports multi-select batch add from active roster)
   const [newPersonName, setNewPersonName] = useState<string>('');
@@ -273,7 +281,9 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
   const [newRosterInput, setNewRosterInput] = useState<string>('');
   const [newRosterFullName, setNewRosterFullName] = useState<string>('');
   const [newRosterRole, setNewRosterRole] = useState<string>('');
-  const [newRosterYear, setNewRosterYear] = useState<string>('2026');
+  const [newRosterYear, setNewRosterYear] = useState<string>(() =>
+    String(new Date().getFullYear())
+  );
   const [newRosterEmpNo, setNewRosterEmpNo] = useState<string>('');
   const [manageSearchQuery, setManageSearchQuery] = useState<string>('');
   const [manageStatusTab, setManageStatusTab] = useState<'Active' | 'Completed'>('Active');
@@ -301,6 +311,28 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
   const [isDownloadCalendarOpen, setIsDownloadCalendarOpen] = useState<boolean>(false);
   const [hoveredDownloadWeekIdx, setHoveredDownloadWeekIdx] = useState<number | null>(null);
   const downloadCalendarRef = useRef<HTMLDivElement | null>(null);
+
+  // Lock main background page scrolling whenever any modal or confirmation dialog is open
+  const isAnyModalOpen =
+    isSchoolReportOpen ||
+    isTurnoverViewOpen ||
+    isExportOpen ||
+    isManageRosterOpen ||
+    pendingRosterAction !== null;
+
+  useEffect(() => {
+    if (!isAnyModalOpen) {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+      return;
+    }
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    };
+  }, [isAnyModalOpen]);
 
   useEffect(() => {
     if (!isDownloadCalendarOpen) return;
@@ -375,18 +407,26 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     return entryDay;
   }, [selectedDay, entryDay]);
 
-  // Available years sorted descending from indexed repository (no full-array scan)
-  const currentCalendarYear = new Date().getFullYear();
+  // Available years dynamically generated from 2025 up to real-time current year + any future/saved years, sorted newest to oldest
   const availableYears = useMemo(() => {
-    return getAvailableTaskYears(currentCalendarYear);
-  }, [currentCalendarYear, tasks.length]);
+    const baseYears = getAvailableTaskYears(todayYear);
+    const yearSet = new Set<number>(baseYears);
+    for (let y = 2025; y <= todayYear; y++) {
+      yearSet.add(y);
+    }
+    if (selectedYear >= 2025) yearSet.add(selectedYear);
+    if (downloadYear >= 2025) yearSet.add(downloadYear);
+    tasks.forEach((t) => {
+      if (t.year >= 2025) yearSet.add(t.year);
+    });
+    return Array.from(yearSet).sort((a, b) => b - a);
+  }, [todayYear, selectedYear, downloadYear, tasks]);
 
   // Filtered tasks in view
   const visibleTasks = useMemo(() => {
     return tasks
       .filter((t) => t.year === selectedYear && t.month === selectedMonth)
       .filter((t) => (selectedDay === 'all' ? true : t.day === selectedDay))
-      .filter((t) => (statusFilter === 'all' ? true : t.status === statusFilter))
       .filter((t) => {
         if (!searchQuery.trim()) return true;
         const q = searchQuery.toLowerCase();
@@ -401,7 +441,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         if (a.day !== b.day) return a.day - b.day;
         return a.assignedPerson.localeCompare(b.assignedPerson);
       });
-  }, [tasks, selectedYear, selectedMonth, selectedDay, statusFilter, searchQuery]);
+  }, [tasks, selectedYear, selectedMonth, selectedDay, searchQuery]);
 
   // Monthly statistics (Listings, Inquiries, Top Lister & Top Inquirer for the selected month)
   const monthStats = useMemo(() => {
@@ -756,7 +796,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     setNewRosterInput('');
     setNewRosterFullName('');
     setNewRosterRole('');
-    setNewRosterYear('2026');
+    setNewRosterYear(String(todayYear));
     setNewRosterEmpNo('');
     setTimeout(() => setRosterFeedback(null), 3500);
   };
@@ -1576,12 +1616,12 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
       </div>
 
       {/* System-Style Two-Band Header: Independent Top Brand Bar + Full-Width Controls Toolbar */}
-      <header className="relative z-20 bg-[#141416] border-b border-[#2A2B30] shadow-[0_8px_28px_rgba(0,0,0,0.45)]">
+      <header className="relative z-20 bg-[#141416] border-b border-[#383A44] shadow-[0_8px_28px_rgba(0,0,0,0.45)]">
         {/* Top Brushed Metallic Gold Hairline */}
         <div className="h-[3px] w-full bg-gradient-to-r from-[#8F6B13] via-[#E5B85C] to-[#8F6B13]" />
 
         {/* Band 1: Standalone System Name / Title Bar (APG ONBOARD Geometric Tech-Display Style) */}
-        <div className="border-b border-[#232429] bg-[#111214]">
+        <div className="border-b border-[#32343E] bg-[#111214]">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[9px] sm:rounded-[10px] overflow-hidden ring-1 ring-[#E5B85C]/65 shadow-[0_2px_12px_rgba(229,184,92,0.22)] shrink-0 bg-[#1A1B1E] flex items-center justify-center">
@@ -1682,10 +1722,12 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           let nextMonth = selectedMonth - 1;
                           let nextYear = selectedYear;
                           if (nextMonth < 1) {
-                            nextMonth = 12;
-                            if (availableYears.includes(selectedYear - 1)) {
+                            if (selectedYear > 2025) {
+                              nextMonth = 12;
                               nextYear = selectedYear - 1;
                               setSelectedYear(nextYear);
+                            } else {
+                              nextMonth = 1;
                             }
                           }
                           setSelectedMonth(nextMonth);
@@ -1716,10 +1758,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           let nextYear = selectedYear;
                           if (nextMonth > 12) {
                             nextMonth = 1;
-                            if (availableYears.includes(selectedYear + 1)) {
-                              nextYear = selectedYear + 1;
-                              setSelectedYear(nextYear);
-                            }
+                            nextYear = selectedYear + 1;
+                            setSelectedYear(nextYear);
                           }
                           setSelectedMonth(nextMonth);
                           if (selectedDay !== 'all') {
@@ -1915,33 +1955,33 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
       </header>
 
       {/* Main Container: Daily Progress Report */}
-      <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3 py-4 sm:p-6 space-y-4 sm:space-y-5">
-        {/* Executive Bento Overview Row: Dark Obsidian & Warm Gold Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-12 items-stretch gap-3 sm:gap-4 text-xs">
+      <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3 py-2.5 sm:px-6 sm:py-3.5 space-y-2.5 sm:space-y-3">
+        {/* Compact Executive Bento Overview Row: Dark Obsidian & Warm Gold Cards */}
+        <div className="grid grid-cols-2 lg:grid-cols-12 items-stretch gap-2.5 sm:gap-3 text-xs">
           {/* KPI 1: Total Listings */}
-          <div className="col-span-1 lg:col-span-3 rounded-[18px] border border-[#E5B85C]/35 bg-[#1B1C20] p-[3px] shadow-[0_10px_30px_rgba(0,0,0,0.45)] flex">
-            <div className="flex-1 rounded-[14px] bg-[#141416] px-3.5 py-3 sm:px-5 sm:py-3.5 flex flex-col justify-between gap-2.5 min-w-0">
-              <div className="flex items-center justify-between gap-2 sm:gap-3 min-w-0">
-                <div className="space-y-0.5 min-w-0">
-                  <div className="flex items-center gap-1.5 sm:gap-2">
-                    <span className="w-1.5 h-3.5 sm:h-4 rounded-full bg-gradient-to-b from-[#E5B85C] to-[#A67B13] shrink-0" />
+          <div className="col-span-1 lg:col-span-3 rounded-[14px] border border-[#E5B85C]/55 bg-[#1B1C20] p-[2px] shadow-[0_8px_24px_rgba(0,0,0,0.45)] flex">
+            <div className="flex-1 rounded-[12px] bg-[#141416] border border-[#32343E] px-3 py-2 sm:px-3.5 sm:py-2 flex flex-col justify-between gap-1.5 min-w-0">
+              <div className="flex items-center justify-between gap-2 min-w-0">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-1.5 h-3.5 rounded-full bg-gradient-to-b from-[#E5B85C] to-[#A67B13] shrink-0" />
                     <span className="font-tech text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-zinc-100 truncate">
                       Total Listings
                     </span>
                   </div>
-                  <span className="text-[11px] sm:text-xs text-zinc-400 block pl-3 sm:pl-3.5 truncate">
+                  <span className="text-[10px] sm:text-[11px] text-zinc-400 block pl-3 truncate leading-tight">
                     {MONTH_NAMES[selectedMonth - 1]} {selectedYear}
                   </span>
                 </div>
-                <div className="min-w-[44px] h-[40px] sm:min-w-[58px] sm:h-[50px] px-2 sm:px-3 rounded-xl sm:rounded-2xl bg-[#1B1C20] border border-[#E5B85C]/45 flex items-center justify-center shrink-0">
-                  <span className="text-lg sm:text-2xl font-display font-bold tabular-nums text-[#E5B85C]">
+                <div className="min-w-[38px] h-[32px] sm:min-w-[46px] sm:h-[36px] px-2 sm:px-2.5 rounded-lg sm:rounded-xl bg-[#1B1C20] border border-[#E5B85C]/60 flex items-center justify-center shrink-0">
+                  <span className="text-base sm:text-xl font-display font-bold tabular-nums text-[#E5B85C] leading-none">
                     {monthStats.listings}
                   </span>
                 </div>
               </div>
-              <div className="pt-2 border-t border-[#26272C] flex items-center min-w-0">
+              <div className="pt-1.5 border-t border-[#383A44] flex items-center min-w-0">
                 <span
-                  className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-400 block pl-3 sm:pl-3.5 truncate leading-tight"
+                  className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 block pl-3 truncate leading-none"
                   title={`Top Lister (${MONTH_NAMES[selectedMonth - 1]} ${selectedYear}): ${monthStats.topListerLabel}`}
                 >
                   TOP LISTER: <strong className="font-bold text-[#E5B85C]">{monthStats.topListerLabel}</strong>
@@ -1951,29 +1991,29 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
           </div>
 
           {/* KPI 2: Total Inquiries */}
-          <div className="col-span-1 lg:col-span-3 rounded-[18px] border border-[#E5B85C]/35 bg-[#1B1C20] p-[3px] shadow-[0_10px_30px_rgba(0,0,0,0.45)] flex">
-            <div className="flex-1 rounded-[14px] bg-[#141416] px-3.5 py-3 sm:px-5 sm:py-3.5 flex flex-col justify-between gap-2.5 min-w-0">
-              <div className="flex items-center justify-between gap-2 sm:gap-3 min-w-0">
-                <div className="space-y-0.5 min-w-0">
-                  <div className="flex items-center gap-1.5 sm:gap-2">
-                    <span className="w-1.5 h-3.5 sm:h-4 rounded-full bg-gradient-to-b from-[#E5B85C] to-[#A67B13] shrink-0" />
+          <div className="col-span-1 lg:col-span-3 rounded-[14px] border border-[#E5B85C]/55 bg-[#1B1C20] p-[2px] shadow-[0_8px_24px_rgba(0,0,0,0.45)] flex">
+            <div className="flex-1 rounded-[12px] bg-[#141416] border border-[#32343E] px-3 py-2 sm:px-3.5 sm:py-2 flex flex-col justify-between gap-1.5 min-w-0">
+              <div className="flex items-center justify-between gap-2 min-w-0">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-1.5 h-3.5 rounded-full bg-gradient-to-b from-[#E5B85C] to-[#A67B13] shrink-0" />
                     <span className="font-tech text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-zinc-100 truncate">
                       Total Inquiries
                     </span>
                   </div>
-                  <span className="text-[11px] sm:text-xs text-zinc-400 block pl-3 sm:pl-3.5 truncate">
+                  <span className="text-[10px] sm:text-[11px] text-zinc-400 block pl-3 truncate leading-tight">
                     {MONTH_NAMES[selectedMonth - 1]} {selectedYear}
                   </span>
                 </div>
-                <div className="min-w-[44px] h-[40px] sm:min-w-[58px] sm:h-[50px] px-2 sm:px-3 rounded-xl sm:rounded-2xl bg-[#1B1C20] border border-[#E5B85C]/45 flex items-center justify-center shrink-0">
-                  <span className="text-lg sm:text-2xl font-display font-bold tabular-nums text-[#E5B85C]">
+                <div className="min-w-[38px] h-[32px] sm:min-w-[46px] sm:h-[36px] px-2 sm:px-2.5 rounded-lg sm:rounded-xl bg-[#1B1C20] border border-[#E5B85C]/60 flex items-center justify-center shrink-0">
+                  <span className="text-base sm:text-xl font-display font-bold tabular-nums text-[#E5B85C] leading-none">
                     {monthStats.inquiries}
                   </span>
                 </div>
               </div>
-              <div className="pt-2 border-t border-[#26272C] flex items-center min-w-0">
+              <div className="pt-1.5 border-t border-[#383A44] flex items-center min-w-0">
                 <span
-                  className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-400 block pl-3 sm:pl-3.5 truncate leading-tight"
+                  className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 block pl-3 truncate leading-none"
                   title={`Top Inquirer (${MONTH_NAMES[selectedMonth - 1]} ${selectedYear}): ${monthStats.topInquirerLabel}`}
                 >
                   TOP INQUIRER: <strong className="font-bold text-[#E5B85C]">{monthStats.topInquirerLabel}</strong>
@@ -1983,11 +2023,11 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
           </div>
 
           {/* Card 3: Add Intern (Present in Office) */}
-          <div className="col-span-2 lg:col-span-6 rounded-[18px] border border-[#E5B85C]/35 bg-[#1B1C20] p-[3px] shadow-[0_10px_30px_rgba(0,0,0,0.45)] flex">
-            <div className="flex-1 rounded-[14px] bg-[#141416] px-3.5 sm:px-5 py-3.5 flex flex-col justify-between gap-2.5 min-w-0">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-tech font-bold text-zinc-100 uppercase flex items-center gap-2 text-[11px] tracking-wider">
-                  <Users className="w-4 h-4 text-[#E5B85C] shrink-0" />
+          <div className="col-span-2 lg:col-span-6 rounded-[14px] border border-[#E5B85C]/55 bg-[#1B1C20] p-[2px] shadow-[0_8px_24px_rgba(0,0,0,0.45)] flex">
+            <div className="flex-1 rounded-[12px] bg-[#141416] border border-[#32343E] px-3 sm:px-3.5 py-2 flex flex-col justify-between gap-1.5 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <span className="font-tech font-bold text-zinc-100 uppercase flex items-center gap-1.5 text-[10px] sm:text-[11px] tracking-wider">
+                  <Users className="w-3.5 h-3.5 text-[#E5B85C] shrink-0" />
                   <span>Add Intern (Present in Office)</span>
                 </span>
 
@@ -1995,7 +2035,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   <button
                     type="button"
                     onClick={() => setIsManageRosterOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold bg-[#1B1C20] hover:bg-[#25262C] text-[#E5B85C] border border-[#E5B85C]/45 rounded-full transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold bg-[#1B1C20] hover:bg-[#25262C] text-[#E5B85C] border border-[#E5B85C]/55 rounded-full transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                     title="Manage intern directory (add new interns or archive former interns)"
                   >
                     <UserPlus className="w-3 h-3 text-[#E5B85C]" />
@@ -2004,8 +2044,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                <form onSubmit={handleAddPersonSubmit} className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
+                <form onSubmit={handleAddPersonSubmit} className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
                   <div ref={internPickerRef} className="relative flex-1 min-w-0">
                     <div className="relative flex items-center">
                       <input
@@ -2030,8 +2070,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                             ? `${selectedInternsToAdd.length} intern${selectedInternsToAdd.length > 1 ? 's' : ''} selected (search or click Add)`
                             : 'Select interns or type name...'
                         }
-                        className={`w-full text-xs uppercase font-medium pl-4 py-2 rounded-full border border-[#2A2B30] bg-[#1B1C20] focus:bg-[#1F2025] text-zinc-100 placeholder:normal-case placeholder:text-zinc-500 focus:outline-hidden focus:border-[#E5B85C] focus:ring-2 focus:ring-[#E5B85C]/20 transition-colors disabled:bg-[#18191C] disabled:text-zinc-600 disabled:cursor-not-allowed ${
-                          selectedInternsToAdd.length > 0 ? 'pr-24' : 'pr-9'
+                        className={`w-full text-xs uppercase font-medium pl-3.5 py-1.5 rounded-full border border-[#3E404C] hover:border-[#E5B85C]/55 bg-[#1B1C20] focus:bg-[#1F2025] text-zinc-100 placeholder:normal-case placeholder:text-zinc-500 focus:outline-hidden focus:border-[#E5B85C] focus:ring-2 focus:ring-[#E5B85C]/20 transition-colors disabled:bg-[#18191C] disabled:text-zinc-600 disabled:cursor-not-allowed ${
+                          selectedInternsToAdd.length > 0 ? 'pr-24' : 'pr-8'
                         }`}
                       />
 
@@ -2184,7 +2224,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       selectedDay === 'all' ||
                       (selectedInternsToAdd.length === 0 && !newPersonName.trim())
                     }
-                    className="px-4 py-2 text-xs font-bold rounded-full transition-all duration-150 shrink-0 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer bg-gradient-to-b from-[#E5B85C] via-[#CCA43B] to-[#B5891C] hover:brightness-105 text-zinc-950 shadow-[0_3px_12px_rgba(229,184,92,0.25)] disabled:bg-none disabled:bg-[#232429] disabled:text-zinc-500 disabled:shadow-none disabled:cursor-not-allowed"
+                    className="px-3.5 py-1.5 text-xs font-bold rounded-full transition-all duration-150 shrink-0 flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer bg-gradient-to-b from-[#E5B85C] via-[#CCA43B] to-[#B5891C] hover:brightness-105 text-zinc-950 shadow-[0_3px_12px_rgba(229,184,92,0.25)] disabled:bg-none disabled:bg-[#232429] disabled:text-zinc-500 disabled:shadow-none disabled:cursor-not-allowed"
                   >
                     <Plus className="w-3.5 h-3.5 stroke-[2.25]" />
                     <span>
@@ -2200,13 +2240,13 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         </div>
 
         {/* Unified Task Workspace: Dark Obsidian & Warm Gold Sheet */}
-        <section className="rounded-[18px] border border-[#E5B85C]/35 bg-[#1B1C20] p-[3px] shadow-[0_12px_36px_rgba(0,0,0,0.5)]">
-          <div className="rounded-[14px] bg-[#141416] overflow-hidden">
-            {/* Integrated Filter & Search Toolbar */}
-            <div className="px-3.5 sm:px-5 py-3 bg-[#141416] border-b border-[#2A2B30] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-3 text-xs">
+        <section className="rounded-[18px] border border-[#E5B85C]/55 bg-[#1B1C20] p-[3px] shadow-[0_12px_36px_rgba(0,0,0,0.5)]">
+          <div className="rounded-[14px] bg-[#141416] border border-[#32343E] overflow-hidden">
+            {/* Compact Integrated Viewing & Search Toolbar */}
+            <div className="px-3.5 sm:px-4 py-2 bg-[#141416] border-b border-[#383A44] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 text-xs">
               <div className="flex flex-wrap items-center gap-2 text-zinc-300">
                 <span className="text-xs font-medium text-zinc-400">Viewing:</span>
-                <span className="font-display font-bold text-[#E5B85C] bg-[#1B1C20] border border-[#E5B85C]/45 px-2.5 sm:px-3 py-1 rounded-xl text-[11px] sm:text-xs">
+                <span className="font-display font-bold text-[#E5B85C] bg-[#1B1C20] border border-[#E5B85C]/55 px-2.5 py-0.5 rounded-lg text-[11px] sm:text-xs">
                   {MONTH_NAMES[selectedMonth - 1]}{' '}
                   {selectedDay !== 'all'
                     ? `${selectedDay}, ${selectedYear} (${
@@ -2216,48 +2256,25 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 </span>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5">
-                <div className="relative sm:w-64">
-                  <Search className="w-3.5 h-3.5 text-[#E5B85C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search name or task..."
-                    className="w-full text-xs pl-9 pr-7 py-1.5 rounded-full border border-[#2A2B30] bg-[#1B1C20] text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-[#E5B85C] focus:ring-2 focus:ring-[#E5B85C]/20"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-200 cursor-pointer"
-                      title="Clear search"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
-
-                {/* Pill-Shaped Obsidian & Gold Segmented Status Filter */}
-                <div className="inline-flex items-center justify-between sm:justify-start p-1 rounded-full bg-[#1B1C20] border border-[#2A2B30] overflow-x-auto">
-                  {(['all', 'In progress', 'Blocked', 'Completed'] as const).map((statusOpt) => {
-                    const active = statusFilter === statusOpt;
-                    return (
-                      <button
-                        key={statusOpt}
-                        type="button"
-                        onClick={() => setStatusFilter(statusOpt)}
-                        className={`flex-1 sm:flex-initial px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                          active
-                            ? 'bg-[#E5B85C] text-zinc-950 font-bold shadow-xs'
-                            : 'text-zinc-400 hover:text-zinc-100 hover:bg-[#24252B]'
-                        }`}
-                      >
-                        {statusOpt === 'all' ? 'All' : statusOpt}
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="relative w-full sm:w-64 md:w-72 sm:ml-auto">
+                <Search className="w-3.5 h-3.5 text-[#E5B85C] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search name or task..."
+                  className="w-full text-xs pl-8 pr-7 py-1 rounded-full border border-[#3E404C] hover:border-[#E5B85C]/55 bg-[#1B1C20] text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-[#E5B85C] focus:ring-2 focus:ring-[#E5B85C]/20 transition-colors"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-200 cursor-pointer"
+                    title="Clear search"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
             </div>
 
@@ -2323,7 +2340,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
       {/* Download Report Modal (Dark Obsidian & Warm Gold · Compact Two-Column Row + Floating Calendar Popover) */}
       {isExportOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm overscroll-contain flex items-center justify-center p-2.5 sm:p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) {
               setIsDownloadCalendarOpen(false);
@@ -2533,9 +2550,11 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                           let nextM = downloadMonth - 1;
                                           let nextY = downloadYear;
                                           if (nextM < 1) {
-                                            nextM = 12;
-                                            if (availableYears.includes(downloadYear - 1)) {
+                                            if (downloadYear > 2025) {
+                                              nextM = 12;
                                               nextY = downloadYear - 1;
+                                            } else {
+                                              nextM = 1;
                                             }
                                           }
                                           setHoveredDownloadWeekIdx(null);
@@ -2559,9 +2578,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                           let nextY = downloadYear;
                                           if (nextM > 12) {
                                             nextM = 1;
-                                            if (availableYears.includes(downloadYear + 1)) {
-                                              nextY = downloadYear + 1;
-                                            }
+                                            nextY = downloadYear + 1;
                                           }
                                           setHoveredDownloadWeekIdx(null);
                                           handleDownloadPeriodChange(nextY, nextM);
@@ -2874,7 +2891,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
       {/* Manage Intern Roster Modal (Dark Obsidian & Warm Gold · Single-Scroll Tabbed Directory) */}
       {isManageRosterOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm overscroll-contain flex items-center justify-center p-2.5 sm:p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) {
               setPendingRosterAction(null);
@@ -2954,9 +2971,9 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       maxLength={4}
                       value={newRosterYear}
                       onChange={(e) => setNewRosterYear(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                      placeholder="2026"
+                      placeholder={String(todayYear)}
                       aria-label="New intern year"
-                      title="Year (e.g. 2026)"
+                      title={`Year (e.g. ${todayYear})`}
                       className="w-[30px] bg-transparent text-center text-zinc-100 placeholder:text-zinc-600 focus:outline-hidden focus:underline"
                     />
                     <span className="text-zinc-500 select-none shrink-0">-</span>

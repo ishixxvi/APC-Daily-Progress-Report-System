@@ -684,6 +684,17 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
     [internDirectory, selectedIntern]
   );
 
+  const selectedFormattedEmpNo = useMemo(() => {
+    const rawEmp = (
+      selectedProfile?.employee_no ||
+      (selectedIntern ? employeeNumbers[selectedIntern.trim().toUpperCase()] : '') ||
+      ''
+    ).trim();
+    if (!rawEmp) return '';
+    const { year } = parseInternApgId(selectedProfile);
+    return formatInternApgId(year, rawEmp);
+  }, [selectedProfile, selectedIntern, employeeNumbers]);
+
   const findSavedTurnoverForIntern = (
     map: Record<string, InternTurnoverDocument>,
     internKey: string
@@ -1311,7 +1322,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4"
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm overscroll-contain flex items-center justify-center p-1.5 sm:p-2.5"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -1319,20 +1330,20 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
       aria-modal="true"
       aria-labelledby="intern-turnover-modal-title"
     >
-      <div className="rounded-[18px] border border-[#E5B85C]/45 bg-[#1B1C20] p-[3px] shadow-[0_24px_64px_rgba(0,0,0,0.75)] max-w-5xl w-full text-zinc-100">
-        <div className="bg-[#141416] rounded-[14px] overflow-hidden flex flex-col max-h-[94dvh] sm:max-h-[88vh]">
+      <div className="rounded-[16px] border border-[#E5B85C]/45 bg-[#1B1C20] p-[3px] shadow-[0_24px_64px_rgba(0,0,0,0.75)] max-w-5xl w-full text-zinc-100">
+        <div className="bg-[#141416] rounded-[13px] overflow-hidden flex flex-col max-h-[96dvh] sm:max-h-[94vh]">
           {/* Gold Top Hairline */}
           <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#E5B85C] to-[#8A640D] shrink-0" />
 
-          {/* Modal Header Bar (Matching Weekly School Report & Download Report Modal) */}
-          <div className="px-3.5 sm:px-5 py-3 sm:py-3.5 bg-[#0F1013] border-b border-[#E5B85C]/45 flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#F7E192] to-[#C29720] text-zinc-950 flex items-center justify-center shrink-0">
-                <ClipboardCheck className="w-4 h-4 stroke-[2.25]" />
+          {/* Compact Modal Header Bar (Matching Weekly School Report) */}
+          <div className="px-3 sm:px-4 py-2 bg-[#0F1013] border-b border-[#E5B85C]/45 flex items-center justify-between shrink-0">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="w-6 h-6 rounded-md bg-gradient-to-br from-[#F7E192] to-[#C29720] text-zinc-950 flex items-center justify-center shrink-0">
+                <ClipboardCheck className="w-3.5 h-3.5 stroke-[2.25]" />
               </div>
               <span
                 id="intern-turnover-modal-title"
-                className="font-tech font-bold text-xs tracking-wider text-[#E5B85C] uppercase truncate"
+                className="font-tech font-bold text-[11px] sm:text-xs tracking-wider text-[#E5B85C] uppercase truncate"
               >
                 INTERN TURNOVER DOCUMENT
               </span>
@@ -1349,225 +1360,270 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
           </div>
 
           {/* Modal Body */}
-          <div className="p-3 sm:p-5 flex flex-col gap-2.5 sm:gap-3 text-xs overflow-hidden flex-1">
-            {/* Sub-Header Controls Bar (Matching Weekly School Report) */}
-            <div className="relative z-20 bg-[#1B1C20] border border-[#2A2B30] rounded-xl p-2.5 sm:p-3 flex flex-col md:flex-row md:flex-wrap items-stretch md:items-end justify-between gap-2.5 sm:gap-3 shrink-0">
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-end gap-2 sm:gap-2.5 flex-1 min-w-0">
-                {/* Intern Name Selector (Searchable & Browseable Active Interns Dropdown) */}
-                <div
-                  ref={internDropdownRef}
-                  className="relative w-full sm:flex-1 sm:min-w-[210px] sm:max-w-xs space-y-1"
-                >
-                  <label
-                    htmlFor="modal-turnover-intern"
-                    className="block font-tech text-[10px] font-bold uppercase tracking-wider text-zinc-400"
-                  >
-                    Intern Name
-                  </label>
+          <div className="px-2.5 sm:px-4 py-2 flex flex-col gap-1.5 text-xs overflow-hidden flex-1">
+            {/* Unified Compact Top Controls + Integrated Slim Single-Line Sub-Header */}
+            <div className="relative z-20 bg-[#1B1C20] border border-[#2A2B30] rounded-xl px-2.5 py-2 space-y-1.5 shrink-0">
+              <div className="flex flex-col md:flex-row md:flex-wrap items-stretch md:items-end justify-between gap-1.5 sm:gap-2">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-end gap-1.5 sm:gap-2 flex-1 min-w-0">
+                  {/* Intern Name Selector (Searchable & Browseable Active Interns Dropdown) */}
                   <div
-                    className={`flex items-stretch rounded-lg border bg-[#141416] overflow-hidden transition-colors ${
-                      isInternDropdownOpen
-                        ? 'border-[#E5B85C] ring-2 ring-[#E5B85C]/20'
-                        : 'border-[#2A2B30] hover:border-[#E5B85C]'
-                    }`}
+                    ref={internDropdownRef}
+                    className="relative w-full sm:flex-1 sm:min-w-[200px] sm:max-w-xs space-y-0.5"
                   >
-                    <input
-                      ref={internInputRef}
-                      id="modal-turnover-intern"
-                      type="text"
-                      autoComplete="off"
-                      value={isTypingInternSearch ? internSearchQuery : selectedIntern}
-                      onFocus={(e) => {
-                        setIsInternDropdownOpen(true);
-                        e.currentTarget.select();
-                      }}
-                      onClick={(e) => {
-                        setIsInternDropdownOpen(true);
-                        e.currentTarget.select();
-                      }}
-                      onChange={(e) => {
-                        setIsTypingInternSearch(true);
-                        setInternSearchQuery(e.target.value);
-                        setIsInternDropdownOpen(true);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') {
-                          e.preventDefault();
-                          if (filteredActiveInterns.length > 0) {
-                            const chosen = filteredActiveInterns[0];
-                            setSelectedIntern(chosen);
-                            setIsInternDropdownOpen(false);
-                            setIsTypingInternSearch(false);
-                            setInternSearchQuery('');
-                            internInputRef.current?.blur();
-                          }
-                        }
-                      }}
-                      placeholder="Select intern or type name / Emp. No...."
-                      className="flex-1 min-w-0 px-3 py-1.5 bg-transparent text-xs font-bold uppercase text-zinc-100 placeholder:normal-case placeholder:font-medium placeholder:text-zinc-500 focus:outline-hidden"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsInternDropdownOpen((prev) => {
-                          const next = !prev;
-                          if (!next) {
-                            setIsTypingInternSearch(false);
-                            setInternSearchQuery('');
-                          }
-                          return next;
-                        });
-                      }}
-                      className="px-2.5 flex items-center justify-center border-l border-[#2A2B30] bg-[#18191D] hover:bg-[#232429] text-zinc-400 hover:text-[#E5B85C] transition-colors cursor-pointer shrink-0"
-                      title="Browse active interns"
-                      aria-label="Toggle active interns dropdown"
+                    <label
+                      htmlFor="modal-turnover-intern"
+                      className="block font-tech text-[9px] leading-tight font-bold uppercase tracking-wider text-zinc-400"
                     >
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                          isInternDropdownOpen ? 'rotate-180 text-[#E5B85C]' : ''
-                        }`}
+                      Intern Name
+                    </label>
+                    <div
+                      className={`flex items-stretch h-7 rounded-md border bg-[#141416] overflow-hidden transition-colors ${
+                        isInternDropdownOpen
+                          ? 'border-[#E5B85C] ring-2 ring-[#E5B85C]/20'
+                          : 'border-[#2A2B30] hover:border-[#E5B85C]'
+                      }`}
+                    >
+                      <input
+                        ref={internInputRef}
+                        id="modal-turnover-intern"
+                        type="text"
+                        autoComplete="off"
+                        value={isTypingInternSearch ? internSearchQuery : selectedIntern}
+                        onFocus={(e) => {
+                          setIsInternDropdownOpen(true);
+                          e.currentTarget.select();
+                        }}
+                        onClick={(e) => {
+                          setIsInternDropdownOpen(true);
+                          e.currentTarget.select();
+                        }}
+                        onChange={(e) => {
+                          setIsTypingInternSearch(true);
+                          setInternSearchQuery(e.target.value);
+                          setIsInternDropdownOpen(true);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            if (filteredActiveInterns.length > 0) {
+                              const chosen = filteredActiveInterns[0];
+                              setSelectedIntern(chosen);
+                              setIsInternDropdownOpen(false);
+                              setIsTypingInternSearch(false);
+                              setInternSearchQuery('');
+                              internInputRef.current?.blur();
+                            }
+                          }
+                        }}
+                        placeholder="Select intern or type name / Emp. No...."
+                        className="flex-1 min-w-0 px-2.5 py-1 bg-transparent text-xs font-bold uppercase text-zinc-100 placeholder:normal-case placeholder:font-medium placeholder:text-zinc-500 focus:outline-hidden"
                       />
-                    </button>
-                  </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsInternDropdownOpen((prev) => {
+                            const next = !prev;
+                            if (!next) {
+                              setIsTypingInternSearch(false);
+                              setInternSearchQuery('');
+                            }
+                            return next;
+                          });
+                        }}
+                        className="px-2 flex items-center justify-center border-l border-[#2A2B30] bg-[#18191D] hover:bg-[#232429] text-zinc-400 hover:text-[#E5B85C] transition-colors cursor-pointer shrink-0"
+                        title="Browse active interns"
+                        aria-label="Toggle active interns dropdown"
+                      >
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                            isInternDropdownOpen ? 'rotate-180 text-[#E5B85C]' : ''
+                          }`}
+                        />
+                      </button>
+                    </div>
 
-                  {isInternDropdownOpen && (
-                    <div className="absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl border border-[#E5B85C]/45 bg-[#141416] shadow-[0_18px_46px_rgba(0,0,0,0.75)] overflow-hidden">
-                      <div className="px-3 py-1.5 bg-[#1A1B1F] border-b border-[#2A2B30] flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                        <span>Active Interns ({filteredActiveInterns.length})</span>
-                        <span>Click or press Enter</span>
-                      </div>
-                      <div className="max-h-56 overflow-y-auto p-1.5 space-y-1">
-                        {filteredActiveInterns.length > 0 ? (
-                          filteredActiveInterns.map((name) => {
-                            const profile = findInternProfile(internDirectory, name);
-                            const empNo = (
-                              profile?.employee_no ||
-                              employeeNumbers[name] ||
-                              ''
-                            ).trim();
-                            const formattedEmp = empNo
-                              ? formatInternApgId(parseInternApgId(profile).year, empNo)
-                              : '';
-                            const isSaved = Boolean(
-                              findSavedTurnoverForIntern(savedTurnovers, name)
-                            );
-                            const isCurrent = name === selectedIntern;
+                    {isInternDropdownOpen && (
+                      <div className="absolute left-0 right-0 top-full mt-1 z-40 rounded-xl border border-[#E5B85C]/45 bg-[#141416] shadow-[0_18px_46px_rgba(0,0,0,0.75)] overflow-hidden">
+                        <div className="px-3 py-1.5 bg-[#1A1B1F] border-b border-[#2A2B30] flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                          <span>Active Interns ({filteredActiveInterns.length})</span>
+                          <span>Click or press Enter</span>
+                        </div>
+                        <div className="max-h-56 overflow-y-auto p-1.5 space-y-1">
+                          {filteredActiveInterns.length > 0 ? (
+                            filteredActiveInterns.map((name) => {
+                              const profile = findInternProfile(internDirectory, name);
+                              const empNo = (
+                                profile?.employee_no ||
+                                employeeNumbers[name] ||
+                                ''
+                              ).trim();
+                              const formattedEmp = empNo
+                                ? formatInternApgId(parseInternApgId(profile).year, empNo)
+                                : '';
+                              const isSaved = Boolean(
+                                findSavedTurnoverForIntern(savedTurnovers, name)
+                              );
+                              const isCurrent = name === selectedIntern;
 
-                            return (
-                              <button
-                                key={name}
-                                type="button"
-                                onClick={() => {
-                                  setSelectedIntern(name);
-                                  setIsInternDropdownOpen(false);
-                                  setIsTypingInternSearch(false);
-                                  setInternSearchQuery('');
-                                }}
-                                className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs transition-colors cursor-pointer ${
-                                  isCurrent
-                                    ? 'bg-[#E5B85C]/15 border border-[#E5B85C]/50 text-[#F5DC86] font-bold'
-                                    : 'hover:bg-[#1E1F25] text-zinc-200 border border-transparent'
-                                }`}
-                              >
-                                <div className="min-w-0">
-                                  <div className="flex items-center gap-1.5">
-                                    <span className="font-bold uppercase text-zinc-100 truncate">
-                                      {name}
-                                    </span>
-                                    {isSaved && (
-                                      <span className="px-1.5 py-0.2 rounded bg-emerald-950/60 border border-emerald-500/40 text-[9px] font-bold text-emerald-300 uppercase shrink-0">
-                                        Saved
+                              return (
+                                <button
+                                  key={name}
+                                  type="button"
+                                  onClick={() => {
+                                    setSelectedIntern(name);
+                                    setIsInternDropdownOpen(false);
+                                    setIsTypingInternSearch(false);
+                                    setInternSearchQuery('');
+                                  }}
+                                  className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs transition-colors cursor-pointer ${
+                                    isCurrent
+                                      ? 'bg-[#E5B85C]/15 border border-[#E5B85C]/50 text-[#F5DC86] font-bold'
+                                      : 'hover:bg-[#1E1F25] text-zinc-200 border border-transparent'
+                                  }`}
+                                >
+                                  <div className="min-w-0">
+                                    <div className="flex items-center gap-1.5">
+                                      <span className="font-bold uppercase text-zinc-100 truncate">
+                                        {name}
                                       </span>
+                                      {isSaved && (
+                                        <span className="px-1.5 py-0.2 rounded bg-emerald-950/60 border border-emerald-500/40 text-[9px] font-bold text-emerald-300 uppercase shrink-0">
+                                          Saved
+                                        </span>
+                                      )}
+                                    </div>
+                                    {profile?.full_name && (
+                                      <div className="text-[10px] text-zinc-400 font-normal truncate">
+                                        {profile.full_name}
+                                      </div>
                                     )}
                                   </div>
-                                  {profile?.full_name && (
-                                    <div className="text-[10px] text-zinc-400 font-normal truncate">
-                                      {profile.full_name}
-                                    </div>
+                                  {formattedEmp && (
+                                    <span className="px-1.5 py-0.5 rounded bg-[#1B1C20] border border-[#2A2B30] font-mono font-bold text-[10px] text-[#E5B85C] shrink-0">
+                                      {formattedEmp}
+                                    </span>
                                   )}
-                                </div>
-                                {formattedEmp && (
-                                  <span className="px-1.5 py-0.5 rounded bg-[#1B1C20] border border-[#2A2B30] font-mono font-bold text-[10px] text-[#E5B85C] shrink-0">
-                                    {formattedEmp}
-                                  </span>
-                                )}
-                              </button>
-                            );
-                          })
-                        ) : (
-                          <div className="py-6 px-3 text-center text-xs text-zinc-500">
-                            No active intern matches &ldquo;{internSearchQuery}&rdquo;.
-                          </div>
-                        )}
+                                </button>
+                              );
+                            })
+                          ) : (
+                            <div className="py-6 px-3 text-center text-xs text-zinc-500">
+                              No active intern matches &ldquo;{internSearchQuery}&rdquo;.
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
+                  </div>
+
+                  {/* Gold Re-compile from Logs Button (with inline confirmation if edits/draft exist) */}
+                  <div className="flex items-center gap-2 shrink-0">
+                    {confirmRecompile ? (
+                      <div className="w-full sm:w-auto h-7 flex flex-wrap items-center justify-between sm:justify-start gap-2 px-2 py-0.5 rounded-md bg-[#141416] border border-[#E5B85C]/45">
+                        <span className="text-[11px] text-zinc-200 font-semibold">
+                          Reset edits from logs?
+                        </span>
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={handleRecompileFromLogs}
+                            className="px-2 py-0.5 text-[10px] font-bold text-zinc-950 bg-[#E5B85C] hover:brightness-105 rounded cursor-pointer transition-colors"
+                          >
+                            Confirm
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmRecompile(false)}
+                            className="px-1.5 py-0.5 text-[10px] font-semibold text-zinc-400 hover:text-white cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (activeSavedDoc || hasUnsavedChanges) {
+                            setConfirmRecompile(true);
+                          } else {
+                            handleRecompileFromLogs();
+                          }
+                        }}
+                        disabled={!selectedIntern}
+                        className="w-full sm:w-auto h-7 inline-flex items-center justify-center gap-1.5 px-2.5 py-1 text-[11px] font-bold bg-gradient-to-b from-[#E5B85C] via-[#CCA43B] to-[#B5891C] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-md transition-all shadow-xs ring-1 ring-[#E5B85C]/40 whitespace-nowrap cursor-pointer"
+                        title="Re-scan all daily progress logs and rebuild major handover responsibilities"
+                      >
+                        <RotateCcw className="w-3 h-3 text-zinc-950 shrink-0 stroke-[2.25]" />
+                        <span>Re-compile from Logs</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
 
-                {/* Gold Re-compile from Logs Button (with inline confirmation if edits/draft exist) */}
-                <div className="flex items-center gap-2 shrink-0">
-                  {confirmRecompile ? (
-                    <div className="w-full sm:w-auto flex flex-wrap items-center justify-between sm:justify-start gap-2 px-2.5 py-1.5 sm:py-1 rounded-lg bg-[#141416] border border-[#E5B85C]/45">
-                      <span className="text-[11px] text-zinc-200 font-semibold">
-                        Reset edits from logs?
+                {/* Subtle Status Info (Date Range, Logs Scanned, Saved / Unsaved Indicator) */}
+                {compiledMeta && (
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-zinc-400 tabular-nums pb-0.5">
+                    <span className="font-semibold text-zinc-200">{compiledMeta.dateRangeLabel}</span>
+                    <span className="text-zinc-600" aria-hidden="true">
+                      •
+                    </span>
+                    <span>{compiledMeta.totalLogsScanned} logs scanned</span>
+                    <span className="text-zinc-600" aria-hidden="true">
+                      •
+                    </span>
+                    {hasUnsavedChanges ? (
+                      <span className="font-bold text-[#E5B85C]">Unsaved changes</span>
+                    ) : activeSavedDoc ? (
+                      <span className="font-semibold text-emerald-400">
+                        Saved {formatSavedTimestamp(activeSavedDoc.updatedAt)}
                       </span>
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={handleRecompileFromLogs}
-                          className="px-2.5 py-1 text-[11px] font-bold text-zinc-950 bg-[#E5B85C] hover:brightness-105 rounded-md cursor-pointer transition-colors"
-                        >
-                          Confirm
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmRecompile(false)}
-                          className="px-2 py-1 text-[11px] font-semibold text-zinc-400 hover:text-white cursor-pointer"
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (activeSavedDoc || hasUnsavedChanges) {
-                          setConfirmRecompile(true);
-                        } else {
-                          handleRecompileFromLogs();
-                        }
-                      }}
-                      disabled={!selectedIntern}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-gradient-to-b from-[#E5B85C] via-[#CCA43B] to-[#B5891C] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all shadow-xs ring-1 ring-[#E5B85C]/40 whitespace-nowrap cursor-pointer"
-                      title="Re-scan all daily progress logs and rebuild major handover responsibilities"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5 text-zinc-950 shrink-0 stroke-[2.25]" />
-                      <span>Re-compile from Logs</span>
-                    </button>
-                  )}
-                </div>
+                    ) : (
+                      <span className="text-zinc-400">Auto-compiled</span>
+                    )}
+                  </div>
+                )}
               </div>
 
-              {/* Subtle Status Info (Date Range, Logs Scanned, Saved / Unsaved Indicator) */}
-              {compiledMeta && (
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-zinc-400 tabular-nums pb-0.5">
-                  <span className="font-semibold text-zinc-200">{compiledMeta.dateRangeLabel}</span>
-                  <span className="text-zinc-600" aria-hidden="true">
-                    •
-                  </span>
-                  <span>{compiledMeta.totalLogsScanned} logs scanned</span>
-                  <span className="text-zinc-600" aria-hidden="true">
-                    •
-                  </span>
-                  {hasUnsavedChanges ? (
-                    <span className="font-bold text-[#E5B85C]">Unsaved changes</span>
-                  ) : activeSavedDoc ? (
-                    <span className="font-semibold text-emerald-400">
-                      Saved {formatSavedTimestamp(activeSavedDoc.updatedAt)}
+              {/* Integrated Slim Single-Line Sub-Header: Editable Full Name, Role Badge & Employee No. */}
+              {selectedIntern && (
+                <div className="pt-1.5 border-t border-[#2A2B30]/90 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
+                    <span className="font-tech text-[9px] font-bold uppercase tracking-wider text-zinc-400 shrink-0">
+                      Full Name:
                     </span>
-                  ) : (
-                    <span className="text-zinc-400">Auto-compiled</span>
+                    <input
+                      type="text"
+                      value={fullName}
+                      onChange={(e) => {
+                        setFullName(e.target.value);
+                        markDirty();
+                      }}
+                      placeholder="Intern's Full Name"
+                      aria-label="Intern's Full Name"
+                      className="min-w-[160px] sm:min-w-[210px] font-display text-xs font-bold text-zinc-100 bg-[#141416]/70 hover:bg-[#141416] focus:bg-[#141416] border border-transparent hover:border-[#2A2B30] focus:border-[#E5B85C] rounded px-1.5 py-0.5 focus:outline-hidden transition-colors"
+                    />
+                    <input
+                      type="text"
+                      value={role}
+                      onChange={(e) => {
+                        setRole(e.target.value);
+                        markDirty();
+                      }}
+                      placeholder="Role / Position"
+                      aria-label="Intern's Role or Position"
+                      className="min-w-[140px] sm:min-w-[175px] text-[10px] font-semibold text-[#E5B85C] bg-[#141416] border border-[#E5B85C]/40 hover:border-[#E5B85C] focus:border-[#E5B85C] rounded-full px-2.5 py-0.5 focus:outline-hidden transition-colors"
+                    />
+                  </div>
+                  {selectedFormattedEmpNo && (
+                    <div className="flex items-center gap-1 shrink-0">
+                      <span className="font-tech text-[9px] font-bold uppercase tracking-wider text-zinc-400">
+                        Emp. No.:
+                      </span>
+                      <span className="px-1.5 py-0.2 rounded bg-[#141416] border border-[#E5B85C]/45 text-[#E5B85C] font-mono font-bold text-[10px]">
+                        {selectedFormattedEmpNo}
+                      </span>
+                    </div>
                   )}
                 </div>
               )}
@@ -1575,45 +1631,18 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
 
             {/* Confirmation / Action Feedback Strip */}
             {saveFeedback && (
-              <div className="bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 px-3 py-1.5 rounded-lg text-center font-semibold shrink-0">
+              <div className="bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 px-3 py-1 rounded-lg text-center font-semibold shrink-0">
                 ✓ {saveFeedback}
               </div>
             )}
 
             {/* Scrollable Clean 2-Column Document Body */}
             <div className="border border-[#2A2B30] rounded-xl overflow-hidden flex-1 flex flex-col min-h-[180px] bg-[#101114]">
-              <div className="overflow-y-auto overflow-x-auto flex-1 p-3 sm:p-6">
+              <div className="overflow-y-auto overflow-x-auto flex-1 p-2 sm:p-3.5">
                 {selectedIntern ? (
-                  <div className="space-y-3.5">
+                  <div className="space-y-2.5">
                     {/* Clean Formal Obsidian & Gold Handover Sheet */}
                     <div>
-                      {/* Single Top Title Block (Outside <thead> so it never repeats on Page 2+) */}
-                      <div className="border border-b-0 border-[#E5B85C]/40 bg-[#1B1C20] px-3 sm:px-4 py-2.5 sm:py-3 text-center rounded-t-xl">
-                        <div className="space-y-0.5 max-w-xl mx-auto">
-                          <input
-                            type="text"
-                            value={fullName}
-                            onChange={(e) => {
-                              setFullName(e.target.value);
-                              markDirty();
-                            }}
-                            placeholder="Intern's Full Name"
-                            aria-label="Intern's Full Name"
-                            className="w-full text-center font-display text-sm sm:text-lg font-bold text-zinc-100 bg-transparent rounded-md px-2 py-0.5 hover:bg-[#232429] focus:bg-[#141416] focus:outline-hidden focus:ring-2 focus:ring-[#E5B85C]/40 transition-colors"
-                          />
-                          <input
-                            type="text"
-                            value={role}
-                            onChange={(e) => {
-                              setRole(e.target.value);
-                              markDirty();
-                            }}
-                            placeholder="Intern's Role / Position (e.g., IT / Marketing Associate)"
-                            aria-label="Intern's Role or Position"
-                            className="w-full text-center text-xs sm:text-sm font-bold text-[#E5B85C] bg-transparent rounded-md px-2 py-0.5 hover:bg-[#232429] focus:bg-[#141416] focus:outline-hidden focus:ring-2 focus:ring-[#E5B85C]/40 transition-colors"
-                          />
-                        </div>
-                      </div>
 
                       {/* Mobile Stacked Formal Handover Sheet (< sm) */}
                       <div className="sm:hidden border border-[#2A2B30] divide-y divide-[#2A2B30] bg-[#141416]">
@@ -1767,19 +1796,19 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
             </div>
 
             {/* Modal Footer Bar (Matching Weekly School Report) */}
-            <div className="pt-2.5 border-t border-[#2A2B30] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 shrink-0">
+            <div className="pt-2 border-t border-[#2A2B30] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 shrink-0">
               <span className="text-[11px] text-zinc-400 truncate">
                 <strong className="text-zinc-100">{selectedIntern || '—'}</strong> •{' '}
                 {compiledMeta?.dateRangeLabel || 'No logs'} • {rows.length} major task
                 {rows.length === 1 ? '' : 's'} compiled
               </span>
 
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:ml-auto">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:ml-auto">
                 <button
                   type="button"
                   onClick={handleSaveTurnover}
                   disabled={!selectedIntern}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold bg-[#1B1C20] hover:bg-[#25262C] disabled:opacity-45 text-[#E5B85C] border border-[#E5B85C]/45 rounded-lg transition-all cursor-pointer shadow-xs"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-[11px] sm:text-xs font-bold bg-[#1B1C20] hover:bg-[#25262C] disabled:opacity-45 text-[#E5B85C] border border-[#E5B85C]/45 rounded-lg transition-all cursor-pointer shadow-xs"
                 >
                   {saveFeedback === 'Turnover saved' ? (
                     <Check className="w-3.5 h-3.5 stroke-[2.5] shrink-0" />
@@ -1793,7 +1822,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                   type="button"
                   onClick={handleDownloadDocx}
                   disabled={!selectedIntern || isExporting !== null}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold bg-[#1B1C20] hover:bg-[#25262C] disabled:opacity-45 text-[#E5B85C] border border-[#E5B85C]/45 rounded-lg transition-all cursor-pointer shadow-xs"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-[11px] sm:text-xs font-bold bg-[#1B1C20] hover:bg-[#25262C] disabled:opacity-45 text-[#E5B85C] border border-[#E5B85C]/45 rounded-lg transition-all cursor-pointer shadow-xs"
                 >
                   <FileText className="w-3.5 h-3.5 text-[#E5B85C] shrink-0" />
                   <span className="truncate">
@@ -1805,7 +1834,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                   type="button"
                   onClick={handleDownloadPdf}
                   disabled={!selectedIntern || isExporting !== null}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-bold bg-gradient-to-r from-[#F7E192] via-[#E5B85C] to-[#C29720] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all cursor-pointer shadow-xs ring-1 ring-[#E5B85C]/45"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-[11px] sm:text-xs font-bold bg-gradient-to-r from-[#F7E192] via-[#E5B85C] to-[#C29720] hover:brightness-105 disabled:opacity-45 text-zinc-950 rounded-lg transition-all cursor-pointer shadow-xs ring-1 ring-[#E5B85C]/45"
                 >
                   <Download className="w-3.5 h-3.5 text-zinc-950 stroke-[2.25] shrink-0" />
                   <span className="truncate">{isExporting === 'pdf' ? 'Generating...' : 'Download PDF'}</span>
@@ -1814,7 +1843,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 rounded-lg bg-[#1B1C20] hover:bg-[#25262C] text-zinc-200 border border-[#2A2B30] font-semibold text-xs cursor-pointer transition-colors"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#1B1C20] hover:bg-[#25262C] text-zinc-200 border border-[#2A2B30] font-semibold text-xs cursor-pointer transition-colors"
                 >
                   Close
                 </button>
