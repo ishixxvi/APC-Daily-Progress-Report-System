@@ -885,7 +885,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
       );
       if (nextStatus === 'Completed') {
         setRosterFeedback(
-          `Moved ${current.display_name} to Completed Interns. All previous records remain saved.`
+          `Moved ${current.display_name} to Archived Interns. All previous records remain saved.`
         );
         setTimeout(() => setRosterFeedback(null), 3500);
       }
@@ -897,7 +897,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     );
   };
 
-  // Soft-delete / archive intern (sets status to Completed; keeps 100% of past tasks, listings, inquiries & school reports intact)
+  // Soft-delete / archive intern (sets status to Completed/Archived; keeps 100% of past tasks, listings, inquiries & school reports intact)
   const handleArchiveIntern = (nameOrEmpNo: string) => {
     const clean = nameOrEmpNo.trim().toUpperCase();
     setInternDirectory((prev) =>
@@ -909,7 +909,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
       )
     );
     setRosterFeedback(
-      `Moved ${clean} to Completed Interns. All previous records remain saved.`
+      `Moved ${clean} to Archived Interns. All previous records remain saved.`
     );
     setTimeout(() => setRosterFeedback(null), 4000);
   };
@@ -2913,8 +2913,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 {/* Simple, professional note */}
                 <div className="bg-[#FAF8F2] border border-[#E5DAB8] rounded-lg px-3 py-2 text-[11px] text-zinc-600 leading-relaxed flex flex-wrap items-center justify-between gap-2">
                   <span>
-                    Click any field below to edit an intern&apos;s details. Once an intern is marked as{' '}
-                    <strong className="text-zinc-800">Completed</strong>, they cannot be returned to{' '}
+                    Click any field below to edit an intern&apos;s details. Once an intern is{' '}
+                    <strong className="text-zinc-800">Archived</strong>, they cannot be returned to{' '}
                     <strong className="text-zinc-800">Active</strong>, but all their past records stay saved.
                   </span>
                   <button
@@ -3018,7 +3018,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                         },
                         {
                           key: 'Completed',
-                          label: `Completed Interns (${
+                          label: `Archived Interns (${
                             internDirectory.filter(
                               (p) => !isLegacyOrBelow90EmployeeNo(p) && p.status === 'Completed'
                             ).length
@@ -3194,10 +3194,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                   setPendingRosterAction({ type: 'complete', profile })
                                 }
                                 className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rounded-lg border border-[#D9C27C] bg-[#FFFBEA] hover:bg-[#F5E4AE] text-[#8A650C] transition-colors cursor-pointer whitespace-nowrap"
-                                title={`Mark ${profile.full_name} as Completed`}
+                                title={`Archive ${profile.full_name}`}
                               >
                                 <Check className="w-3 h-3 stroke-[2.5] shrink-0" />
-                                <span>Mark Completed</span>
+                                <span>Archive</span>
                               </button>
                               {canDeleteZeroLogCustom && (
                                 <button
@@ -3215,10 +3215,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                             </>
                           ) : (
                             <div
-                              title="Completed status is permanently locked"
+                              title="Archived status is permanently locked"
                               className="w-full px-2.5 py-1 text-[11px] font-bold rounded-lg border border-zinc-300 bg-zinc-100 text-zinc-600 text-center select-none"
                             >
-                              Completed
+                              Archived
                             </div>
                           )}
                         </div>
@@ -3241,13 +3241,13 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                     <div className="p-4 sm:p-5 space-y-3 text-xs">
                       <div className="font-display font-bold text-sm text-zinc-950">
                         {pendingRosterAction.type === 'complete'
-                          ? `Are you sure you want to mark ${pendingRosterAction.profile.full_name} as Completed?`
+                          ? `Are you sure you want to archive ${pendingRosterAction.profile.full_name}?`
                           : `Delete ${pendingRosterAction.profile.full_name}?`}
                       </div>
                       <p className="text-zinc-600 leading-relaxed">
                         {pendingRosterAction.type === 'complete' ? (
                           <>
-                            Once marked as <strong className="text-zinc-900">Completed</strong>, they cannot be moved back to <strong className="text-zinc-900">Active</strong>. All of their past daily logs and records will remain saved.
+                            Once marked as <strong className="text-zinc-900">Archived</strong>, they cannot be moved back to <strong className="text-zinc-900">Active</strong>. All of their past daily logs and records will remain saved.
                           </>
                         ) : (
                           <>
@@ -3283,7 +3283,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           }`}
                         >
                           {pendingRosterAction.type === 'complete'
-                            ? 'Mark Completed'
+                            ? 'Archive'
                             : 'Delete Intern'}
                         </button>
                       </div>
@@ -3307,7 +3307,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           internDirectory.filter(
                             (p) => !isLegacyOrBelow90EmployeeNo(p) && p.status === 'Completed'
                           ).length
-                        } Completed`}
+                        } Archived`}
                   </strong>{' '}
                   interns
                 </span>
