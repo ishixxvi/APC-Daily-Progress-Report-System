@@ -1,8 +1,3 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import {
   Calendar,
@@ -57,7 +52,6 @@ import {
 } from './services/storage';
 
 export interface DailyProgressAppProps {
-  /** Optional wrapper class name when embedded inside a centralized company portal shell */
   className?: string;
 }
 
@@ -78,14 +72,12 @@ const uncheckAllDetails = (details?: string[]): string[] | undefined => {
 };
 
 export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {}) {
-  // Real-time system date ("Today") auto-detected and kept fresh (auto-advances default active date on new day/year)
   const [realTimeNow, setRealTimeNow] = useState<Date>(() => new Date());
 
   const todayYear = realTimeNow.getFullYear();
   const todayMonth = realTimeNow.getMonth() + 1;
   const todayDay = realTimeNow.getDate();
 
-  // Date navigation: defaults automatically to real-time Today (Year, Month, Day)
   const [selectedYear, setSelectedYear] = useState<number>(() => new Date().getFullYear());
   const [selectedMonth, setSelectedMonth] = useState<number>(() => new Date().getMonth() + 1);
   const [selectedDay, setSelectedDay] = useState<number | 'all'>(() => new Date().getDate());
@@ -113,7 +105,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     return () => window.clearInterval(timer);
   }, []);
 
-  // Query ONLY the tasks for the currently selected Year & Month (no full-history initial state load)
   const [tasks, setTasks] = useState<TaskRecord[]>(() => {
     const now = new Date();
     return queryTasksByMonth(now.getFullYear(), now.getMonth() + 1);
@@ -123,16 +114,12 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     setTasks(queryTasksByMonth(selectedYear, selectedMonth));
   }, [selectedYear, selectedMonth]);
 
-  // Weekly School Report pop-up modal state
   const [isSchoolReportOpen, setIsSchoolReportOpen] = useState<boolean>(false);
 
-  // Inline Intern Turnover main-page view toggle
   const [isTurnoverViewOpen, setIsTurnoverViewOpen] = useState<boolean>(false);
 
-  // Search filter
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Add person present in office state (supports multi-select batch add from active roster)
   const [newPersonName, setNewPersonName] = useState<string>('');
   const [entryDay, setEntryDay] = useState<number>(() => new Date().getDate());
   const [selectedInternsToAdd, setSelectedInternsToAdd] = useState<string[]>([]);
@@ -140,7 +127,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
   const [confirmRemovePickerName, setConfirmRemovePickerName] = useState<string | null>(null);
   const internPickerRef = useRef<HTMLDivElement | null>(null);
 
-  // Interactive Header Calendar Popover state
   const [isCalendarOpen, setIsCalendarOpen] = useState<boolean>(false);
   const calendarPopoverRef = useRef<HTMLDivElement | null>(null);
 
@@ -184,7 +170,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, [isInternPickerOpen]);
 
-  // Unified Intern Directory state (seeded from `attendance-backup-20261125-064032.apbackup`, excluding legacy <= 89)
   const [internDirectory, setInternDirectory] = useState<InternProfile[]>(() => {
     const historicalNames = Array.from(
       new Set(INITIAL_TASKS.map((t) => t.assignedPerson.trim().toUpperCase()))
@@ -200,7 +185,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     saveInternDirectory(internDirectory, 450);
   }, [internDirectory]);
 
-  // Restore original display_name if any task had an employeeNo linked
   useEffect(() => {
     const profileByEmpNo = new Map<string, InternProfile>();
     internDirectory.forEach((p) => {
@@ -240,7 +224,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     }
   }, [tasks, internDirectory]);
 
-  // Derived Active Intern Roster (display_name list for daily "Add Intern (Present in Office)" picker)
   const internRoster = useMemo(
     () =>
       internDirectory
@@ -251,7 +234,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     [internDirectory]
   );
 
-  // Derived Completed / Archived Interns (hidden from daily office picker; 100% of past records preserved)
   const pastInactiveInterns = useMemo(() => {
     const activeSet = new Set(internRoster);
     const pastSet = new Set<string>();
@@ -268,7 +250,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     return Array.from(pastSet).sort((a, b) => a.localeCompare(b));
   }, [internDirectory, internRoster, tasks]);
 
-  // Derived Employee No. lookup map (`display_name` -> `employee_no`)
   const employeeNumbers = useMemo<Record<string, string>>(() => {
     const map: Record<string, string> = {};
     internDirectory.forEach((p) => {
@@ -293,14 +274,11 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     profile: InternProfile;
   } | null>(null);
 
-  // Inline edit state
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingText, setEditingText] = useState<string>('');
 
-  // Quick add task inputs per person group
   const [newTaskInputs, setNewTaskInputs] = useState<Record<string, string>>({});
 
-  // Download report modal (Daily / Weekly / Monthly PDF with independent Year & Month selection)
   const [isExportOpen, setIsExportOpen] = useState<boolean>(false);
   const [downloadScope, setDownloadScope] = useState<'daily' | 'weekly' | 'monthly'>('daily');
   const [downloadYear, setDownloadYear] = useState<number>(() => new Date().getFullYear());
@@ -312,7 +290,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
   const [hoveredDownloadWeekIdx, setHoveredDownloadWeekIdx] = useState<number | null>(null);
   const downloadCalendarRef = useRef<HTMLDivElement | null>(null);
 
-  // Lock main background page scrolling whenever any modal or confirmation dialog is open
   const isAnyModalOpen =
     isSchoolReportOpen ||
     isTurnoverViewOpen ||
@@ -357,7 +334,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     };
   }, [isDownloadCalendarOpen]);
 
-  // Active days computation (1 to 30 or 1 to 31 based on year and month)
   const WEEKDAY_NAMES_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const WEEKDAY_NAMES_FULL = [
     'Sunday',
@@ -369,12 +345,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     'Saturday',
   ];
 
-  // Total days in the selected month (e.g. 30 for Nov, 31 for Oct, 28/29 for Feb)
   const totalDaysInSelectedMonth = useMemo(() => {
     return new Date(selectedYear, selectedMonth, 0).getDate();
   }, [selectedYear, selectedMonth]);
 
-  // Calendar days 1 to 30/31 with O(M) single-pass task count lookup for the selected month
   const calendarDays = useMemo(() => {
     const countsByDay = new Uint16Array(32);
     for (const t of tasks) {
@@ -386,7 +360,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     const list = [];
     for (let d = 1; d <= totalDaysInSelectedMonth; d++) {
       const dateObj = new Date(selectedYear, selectedMonth - 1, d);
-      const dayOfWeek = dateObj.getDay(); // 0 = Sunday, 6 = Saturday
+      const dayOfWeek = dateObj.getDay();
       const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
 
       list.push({
@@ -401,13 +375,11 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     return list;
   }, [selectedYear, selectedMonth, totalDaysInSelectedMonth, tasks]);
 
-  // Active target day for adding people (uses selectedDay if numeric, otherwise entryDay)
   const activeTargetDay = useMemo(() => {
     if (selectedDay !== 'all') return selectedDay;
     return entryDay;
   }, [selectedDay, entryDay]);
 
-  // Available years dynamically generated from 2025 up to real-time current year + any future/saved years, sorted newest to oldest
   const availableYears = useMemo(() => {
     const baseYears = getAvailableTaskYears(todayYear);
     const yearSet = new Set<number>(baseYears);
@@ -422,7 +394,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     return Array.from(yearSet).sort((a, b) => b - a);
   }, [todayYear, selectedYear, downloadYear, tasks]);
 
-  // Filtered tasks in view
   const visibleTasks = useMemo(() => {
     return tasks
       .filter((t) => t.year === selectedYear && t.month === selectedMonth)
@@ -443,7 +414,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
       });
   }, [tasks, selectedYear, selectedMonth, selectedDay, searchQuery]);
 
-  // Monthly statistics (Listings, Inquiries, Top Lister & Top Inquirer for the selected month)
   const monthStats = useMemo(() => {
     const monthTasks = tasks.filter((t) => t.year === selectedYear && t.month === selectedMonth);
     const inProgress = monthTasks.filter((t) => t.status === 'In progress').length;
@@ -504,7 +474,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     };
   }, [tasks, selectedYear, selectedMonth]);
 
-  // Group visible tasks by assigned person per day
   interface PersonTaskGroup {
     groupKey: string;
     year: number;
@@ -535,7 +504,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
 
     const groups = Array.from(groupsMap.values());
     groups.forEach((g) => {
-      // Keep the primary "Look for listing and inquiries" task at the very top
       const score = (task: TaskRecord) => {
         const lower = task.task.toLowerCase();
         if (lower.includes('look for') && (lower.includes('listing') || lower.includes('inquir'))) return 3;
@@ -549,12 +517,10 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     return groups;
   }, [visibleTasks]);
 
-  // Designated listing/inquiries row is strictly the primary top row per person so all rows below merge cleanly
   const isListingRow = useCallback((t: TaskRecord, group: PersonTaskGroup) => {
     return group.tasks[0]?.id === t.id;
   }, []);
 
-  // Interns already logged on the target day (prevents duplicates & marks them as Added in picker)
   const presentOnTargetDaySet = useMemo(() => {
     const set = new Set<string>();
     tasks.forEach((t) => {
@@ -569,7 +535,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     return set;
   }, [tasks, selectedYear, selectedMonth, activeTargetDay]);
 
-  // Reset queued selections when switching target day/month/year or switching to All Days
   useEffect(() => {
     setSelectedInternsToAdd([]);
     setConfirmRemovePickerName(null);
@@ -578,14 +543,12 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     }
   }, [selectedYear, selectedMonth, selectedDay, activeTargetDay]);
 
-  // Active roster interns not yet added for the target day
   const selectableRosterInterns = useMemo(() => {
     return internRoster.filter(
       (name) => !presentOnTargetDaySet.has(name.trim().toUpperCase())
     );
   }, [internRoster, presentOnTargetDaySet]);
 
-  // Filtered roster list inside the multi-select picker
   const filteredRosterForPicker = useMemo(() => {
     const q = newPersonName.trim().toUpperCase();
     if (!q) return internRoster;
@@ -600,7 +563,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     );
   };
 
-  // Add one or multiple people present in office today (each gets default listing/inquiries row)
   const handleAddPersons = (personNames: string[]) => {
     const formattedM = String(selectedMonth).padStart(2, '0');
     const formattedD = String(activeTargetDay).padStart(2, '0');
@@ -642,7 +604,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     setIsInternPickerOpen(false);
   };
 
-  // Add another task specifically under a person (supports multi-line: line 1 = task title, lines 2+ = checklist items)
   const handleAddTaskForPerson = useCallback(
     (personName: string, day: number, rawText: string = '') => {
       const cleanName = personName.trim().toUpperCase();
@@ -690,7 +651,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     [selectedYear, selectedMonth, internDirectory]
   );
 
-  // Update person's name across all their tasks on that day
   const handleUpdatePersonName = useCallback(
     (oldName: string, newName: string, day: number) => {
       const cleanNew = newName.toUpperCase();
@@ -725,7 +685,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     }
   };
 
-  // Add new intern to active directory (auto-extracts First Name from Full Name for newly added interns; preserves existing nicknames)
   const handleAddInternToRoster = (
     fullNameInput: string,
     empNoInput?: string,
@@ -801,7 +760,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     setTimeout(() => setRosterFeedback(null), 3500);
   };
 
-  // Inline update the 4-digit year segment in `APG-<YEAR>-<EMP_NO>`
   const handleUpdateInternApgYear = (targetIndex: number, rawYear: string) => {
     const current = internDirectory[targetIndex];
     if (!current) return;
@@ -818,7 +776,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     );
   };
 
-  // Inline update any field on an InternProfile (preserves existing nicknames for the 55 existing interns; auto-updates display_name for custom newly-added interns)
   const handleUpdateInternProfileField = (
     targetIndex: number,
     field: keyof InternProfile,
@@ -915,7 +872,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     }
 
     if (field === 'status') {
-      // Completed interns are locked and cannot be switched back to Active inline
       if (current.status === 'Completed') {
         return;
       }
@@ -937,7 +893,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     );
   };
 
-  // Soft-delete / archive intern (sets status to Completed/Archived; keeps 100% of past tasks, listings, inquiries & school reports intact)
   const handleArchiveIntern = (nameOrEmpNo: string) => {
     const clean = nameOrEmpNo.trim().toUpperCase();
     setInternDirectory((prev) =>
@@ -954,7 +909,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     setTimeout(() => setRosterFeedback(null), 4000);
   };
 
-  // Restore a Completed / archived intern back to Active status
   const handleRestoreIntern = (nameOrEmpNo: string) => {
     const clean = nameOrEmpNo.trim().toUpperCase();
     setInternDirectory((prev) =>
@@ -969,7 +923,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     setTimeout(() => setRosterFeedback(null), 3000);
   };
 
-  // Permanently delete a newly-added custom intern that has zero logged tasks
   const handleDeleteCustomIntern = (empNoOrName: string) => {
     const clean = empNoOrName.trim().toUpperCase();
     setInternDirectory((prev) =>
@@ -983,7 +936,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     setTimeout(() => setRosterFeedback(null), 3500);
   };
 
-  // Reset intern directory to defaults (never deletes or modifies past task data)
   const handleResetRoster = () => {
     setPendingRosterAction(null);
     setInternDirectory(DEFAULT_INTERN_DIRECTORY.map((p) => ({ ...p })));
@@ -991,8 +943,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     setTimeout(() => setRosterFeedback(null), 3500);
   };
 
-
-  // Update assigned person name directly (row-level debounced write)
   const handleUpdatePerson = useCallback((taskId: string, newName: string) => {
     const clean = newName.toUpperCase();
     patchTaskRow(taskId, { assignedPerson: clean }, 600);
@@ -1001,7 +951,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     );
   }, []);
 
-  // Update time directly (optimistic UI + debounced row-level write)
   const handleUpdateTime = useCallback((taskId: string, newTime: string) => {
     patchTaskRow(taskId, { time: newTime }, 600);
     setTasks((prev) =>
@@ -1009,7 +958,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     );
   }, []);
 
-  // Direct set count (optimistic UI + debounced row-level write)
   const handleSetCount = useCallback(
     (taskId: string, field: 'listingsCount' | 'inquiriesCount', val: number) => {
       const safeVal = isNaN(val) ? 0 : Math.max(0, val);
@@ -1021,7 +969,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     []
   );
 
-  // Steppers (+ / -) with atomic row-level delta increment
   const handleAdjustCount = useCallback(
     (taskId: string, field: 'listingsCount' | 'inquiriesCount', delta: number) => {
       incrementTaskCountAtomic(taskId, field, delta, 400);
@@ -1036,7 +983,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     []
   );
 
-  // Status Switcher (auto-checks all checklist items on Completed, unchecks on In progress / Blocked)
   const handleUpdateStatus = useCallback((taskId: string, status: TaskStatus) => {
     setTasks((prev) =>
       prev.map((t) => {
@@ -1059,13 +1005,11 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     );
   }, []);
 
-  // Delete Task (atomic row-level delete)
   const handleDeleteTask = useCallback((taskId: string) => {
     deleteTaskRow(taskId, 150);
     setTasks((prev) => prev.filter((t) => t.id !== taskId));
   }, []);
 
-  // Check if an intern already has logged tasks, counts, checklist items, or completed work on a given day
   const hasPersonLoggedWork = useCallback(
     (personName: string, year: number, month: number, day: number) => {
       const clean = personName.trim().toUpperCase();
@@ -1092,7 +1036,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     [tasks]
   );
 
-  // Remove an intern (and all their rows for that specific date only — never affects other dates or roster)
   const handleRemovePersonFromDay = useCallback(
     (personName: string, year: number, month: number, day: number) => {
       const clean = personName.trim().toUpperCase();
@@ -1117,7 +1060,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     []
   );
 
-  // Inline edit save (immediate row-level write on blur / Enter)
   const handleSaveInlineEdit = useCallback(
     (taskId: string) => {
       if (!editingText.trim()) {
@@ -1134,7 +1076,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     [editingText]
   );
 
-  // Add detail bullet / checklist item (supports single line or multiline split)
   const handleAddDetailBullet = useCallback((taskId: string, text: string) => {
     if (!text.trim()) return;
     const lines = text
@@ -1152,7 +1093,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     );
   }, []);
 
-  // Toggle checklist item status between [x] and normal
   const handleToggleDetailItem = useCallback((taskId: string, index: number) => {
     setTasks((prev) =>
       prev.map((t) => {
@@ -1172,7 +1112,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     );
   }, []);
 
-  // Edit checklist item text
   const handleEditDetailItem = useCallback(
     (taskId: string, index: number, newText: string) => {
       setTasks((prev) =>
@@ -1193,7 +1132,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     []
   );
 
-  // Replace checklist details array directly (used for inline Enter new line, Backspace delete, paste split)
   const handleUpdateDetails = useCallback((taskId: string, newDetails: string[]) => {
     patchTaskRow(taskId, { details: newDetails }, 450);
     setTasks((prev) =>
@@ -1201,7 +1139,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     );
   }, []);
 
-  // Remove detail bullet
   const handleRemoveDetailBullet = useCallback((taskId: string, index: number) => {
     setTasks((prev) =>
       prev.map((t) => {
@@ -1214,7 +1151,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     );
   }, []);
 
-  // Helper: build Mon-Fri weekdays for any year/month using indexed month query
   const buildWeekdaysForMonth = useCallback(
     (year: number, month: number) => {
       const monthRows =
@@ -1242,7 +1178,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     [selectedYear, selectedMonth, tasks]
   );
 
-  // Helper: build Mon-Fri workweeks starting in any year/month (crossing month-end into next month's weekdays)
   const buildWorkweeksForMonth = (year: number, month: number) => {
     const weeks: {
       label: string;
@@ -1308,14 +1243,12 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         endTs: new Date(ey, weekEnd.getMonth(), ed).getTime(),
       });
 
-      // Jump from Friday to next Monday (+3 days)
       currentStart = new Date(ey, weekEnd.getMonth(), ed + 3);
     }
 
     return weeks;
   };
 
-  // Mon-Fri weekdays and workweeks for the Download modal's own selected Year & Month
   const downloadWeekdayDays = useMemo(
     () => buildWeekdaysForMonth(downloadYear, downloadMonth),
     [downloadYear, downloadMonth, tasks]
@@ -1370,7 +1303,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     setIsExportOpen(true);
   };
 
-  // Tasks scoped for download (Mon-Fri only: Daily / Weekly across month boundaries / Monthly) sorted chronologically
   const scopedDownloadData = useMemo(() => {
     const monthName = MONTH_NAMES[downloadMonth - 1];
     const totalDaysInDownloadMonth = new Date(downloadYear, downloadMonth, 0).getDate();
@@ -1403,7 +1335,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
       .filter((t) => {
         const dObj = new Date(t.year, t.month - 1, t.day);
         const dow = dObj.getDay();
-        if (dow === 0 || dow === 6) return false; // Exclude Saturday & Sunday
+        if (dow === 0 || dow === 6) return false;
         if (downloadScope === 'weekly') {
           const taskTs = dObj.getTime();
           return taskTs >= safeWeek.startTs && taskTs <= safeWeek.endTs;
@@ -1461,7 +1393,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     const pageWidth = doc.internal.pageSize.getWidth();
     const marginX = 32;
 
-    // Document Header
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(14);
     doc.setTextColor(17, 24, 39);
@@ -1480,7 +1411,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     doc.setLineWidth(1);
     doc.line(marginX, 80, pageWidth - marginX, 80);
 
-    // Group chronologically by full date (YYYY-MM-DD) -> assignedPerson
     const dayMap = new Map<
       string,
       { year: number; month: number; day: number; personMap: Map<string, TaskRecord[]> }
@@ -1606,7 +1536,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
     <div
       className={`apg-dpr-root min-h-screen bg-[#0B0B0C] text-zinc-100 font-sans antialiased flex flex-col relative overflow-x-hidden ${className}`.trim()}
     >
-      {/* Soft Warm Gold Outer Edge Ambient Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 overflow-hidden z-0"
@@ -1615,12 +1544,9 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         <div className="absolute top-1/3 right-[-120px] w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(229,184,92,0.10)_0%,transparent_70%)] blur-3xl" />
       </div>
 
-      {/* System-Style Two-Band Header: Independent Top Brand Bar + Full-Width Controls Toolbar */}
       <header className="relative z-20 bg-[#141416] border-b border-[#383A44] shadow-[0_8px_28px_rgba(0,0,0,0.45)]">
-        {/* Top Brushed Metallic Gold Hairline */}
         <div className="h-[3px] w-full bg-gradient-to-r from-[#8F6B13] via-[#E5B85C] to-[#8F6B13]" />
 
-        {/* Band 1: Standalone System Name / Title Bar (APG ONBOARD Geometric Tech-Display Style) */}
         <div className="border-b border-[#32343E] bg-[#111214]">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -1639,12 +1565,9 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
           </div>
         </div>
 
-        {/* Band 2: Full-Width Controls Toolbar (Left: Year + Interactive Calendar Picker | Right: Download Report, Weekly School Report, Intern Turnover) */}
         <div className="bg-[#141416]">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:flex-nowrap items-stretch lg:items-center justify-between gap-2.5 lg:gap-3">
-            {/* Left Group: Two-Part Year Selector + Interactive Date / Calendar Picker */}
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-2.5 text-xs min-w-0">
-              {/* 1. Far Left: Year Selector (YEAR: 2026) */}
               <label className="inline-flex items-center gap-1.5 bg-[#1B1C20] border border-[#E5B85C]/40 hover:border-[#E5B85C] focus-within:ring-2 focus-within:ring-[#E5B85C]/25 rounded-full px-3 py-1.5 cursor-pointer shadow-2xs transition-colors shrink-0">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 shrink-0">
                   Year:
@@ -1673,7 +1596,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 </select>
               </label>
 
-              {/* 2. Next to Year: Single Interactive Date / Calendar Picker Button + Popover */}
               <div ref={calendarPopoverRef} className="relative flex-1 sm:flex-initial min-w-0">
                 <button
                   type="button"
@@ -1711,10 +1633,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   />
                 </button>
 
-                {/* Interactive Calendar Popover */}
                 {isCalendarOpen && (
                   <div className="absolute left-0 top-full mt-2 z-50 w-[310px] sm:w-[332px] max-w-[calc(100vw-1.5rem)] rounded-2xl bg-[#141416] border border-[#E5B85C]/45 shadow-[0_18px_48px_rgba(0,0,0,0.65)] p-3.5 text-xs text-zinc-100">
-                    {/* Month & Year Navigation Header */}
                     <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#2A2B30]">
                       <button
                         type="button"
@@ -1778,7 +1698,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       </button>
                     </div>
 
-                    {/* Weekday Headers (Sun–Sat) */}
                     <div className="grid grid-cols-7 gap-1 mb-1.5 text-center">
                       {WEEKDAY_NAMES_SHORT.map((dayLbl, idx) => {
                         const isWknd = idx === 0 || idx === 6;
@@ -1795,7 +1714,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       })}
                     </div>
 
-                    {/* Calendar Days Grid (1..30/31) — Solid Gold for Real-Time Today, Soft Gold Tint for Logged Tasks, Ring for Other Selected Date (No Dots) */}
                     <div className="grid grid-cols-7 gap-1">
                       {Array.from({
                         length: new Date(selectedYear, selectedMonth - 1, 1).getDay(),
@@ -1856,7 +1774,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       })}
                     </div>
 
-                    {/* Legend strip (Solid Gold = Today, Soft Gold = Dates with logged tasks) */}
                     <div className="mt-2.5 pt-2 border-t border-[#2A2B30] flex flex-wrap items-center justify-between gap-2 text-[10px] text-zinc-400">
                       <div className="flex items-center gap-3">
                         <span className="inline-flex items-center gap-1.5">
@@ -1870,7 +1787,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       </div>
                     </div>
 
-                    {/* Footer Quick-Select Actions: "All Days (Whole Month)" + "Today" */}
                     <div className="mt-2.5 pt-2.5 border-t border-[#2A2B30] flex items-center gap-2">
                       <button
                         type="button"
@@ -1919,7 +1835,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
               </div>
             </div>
 
-            {/* Right Group: Download Report, Weekly School Report, and Intern Turnover (Single Clean Row) */}
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
@@ -1954,11 +1869,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         </div>
       </header>
 
-      {/* Main Container: Daily Progress Report */}
       <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3 py-2.5 sm:px-6 sm:py-3.5 space-y-2.5 sm:space-y-3">
-        {/* Compact Executive Bento Overview Row: Dark Obsidian & Warm Gold Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-12 items-stretch gap-2.5 sm:gap-3 text-xs">
-          {/* KPI 1: Total Listings */}
           <div className="col-span-1 lg:col-span-3 rounded-[14px] border border-[#E5B85C]/55 bg-[#1B1C20] p-[2px] shadow-[0_8px_24px_rgba(0,0,0,0.45)] flex">
             <div className="flex-1 rounded-[12px] bg-[#141416] border border-[#32343E] px-3 py-2 sm:px-3.5 sm:py-2 flex flex-col justify-between gap-1.5 min-w-0">
               <div className="flex items-center justify-between gap-2 min-w-0">
@@ -1990,7 +1902,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
             </div>
           </div>
 
-          {/* KPI 2: Total Inquiries */}
           <div className="col-span-1 lg:col-span-3 rounded-[14px] border border-[#E5B85C]/55 bg-[#1B1C20] p-[2px] shadow-[0_8px_24px_rgba(0,0,0,0.45)] flex">
             <div className="flex-1 rounded-[12px] bg-[#141416] border border-[#32343E] px-3 py-2 sm:px-3.5 sm:py-2 flex flex-col justify-between gap-1.5 min-w-0">
               <div className="flex items-center justify-between gap-2 min-w-0">
@@ -2022,7 +1933,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
             </div>
           </div>
 
-          {/* Card 3: Add Intern (Present in Office) */}
           <div className="col-span-2 lg:col-span-6 rounded-[14px] border border-[#E5B85C]/55 bg-[#1B1C20] p-[2px] shadow-[0_8px_24px_rgba(0,0,0,0.45)] flex">
             <div className="flex-1 rounded-[12px] bg-[#141416] border border-[#32343E] px-3 sm:px-3.5 py-2 flex flex-col justify-between gap-1.5 min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-1.5">
@@ -2108,10 +2018,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                       </div>
                     </div>
 
-                    {/* Multi-Select Active Interns Dropdown Checklist */}
                     {isInternPickerOpen && selectedDay !== 'all' && (
                       <div className="absolute left-0 right-0 top-full mt-2 z-40 w-full rounded-2xl border border-[#E5B85C]/45 bg-[#141416] shadow-[0_18px_46px_rgba(0,0,0,0.68)] overflow-hidden">
-                        {/* Picker Header: Steady Label on Left + Select All / Clear on Right */}
                         <div className="px-3 py-2 bg-[#1A1B1F] border-b border-[#2A2B30] flex items-center justify-between gap-2 text-[11px]">
                           <span className="font-semibold text-zinc-300 truncate">
                             Active Interns ({selectableRosterInterns.length} available)
@@ -2144,7 +2052,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                           </div>
                         </div>
 
-                        {/* Checklist Grid */}
                         <div className="max-h-56 overflow-y-auto p-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                           {filteredRosterForPicker.length > 0 ? (
                             filteredRosterForPicker.map((name) => {
@@ -2239,10 +2146,8 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
           </div>
         </div>
 
-        {/* Unified Task Workspace: Dark Obsidian & Warm Gold Sheet */}
         <section className="rounded-[18px] border border-[#E5B85C]/55 bg-[#1B1C20] p-[3px] shadow-[0_12px_36px_rgba(0,0,0,0.5)]">
           <div className="rounded-[14px] bg-[#141416] border border-[#32343E] overflow-hidden">
-            {/* Compact Integrated Viewing & Search Toolbar */}
             <div className="px-3.5 sm:px-4 py-2 bg-[#141416] border-b border-[#383A44] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 text-xs">
               <div className="flex flex-wrap items-center gap-2 text-zinc-300">
                 <span className="text-xs font-medium text-zinc-400">Viewing:</span>
@@ -2278,7 +2183,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
               </div>
             </div>
 
-            {/* Task Table inside the White, Black & Gold Workspace */}
             <TaskTable
               groupedTasks={groupedTasks}
               visibleTasks={visibleTasks}
@@ -2312,7 +2216,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         </section>
       </main>
 
-      {/* Intern Turnover Document Modal (Centered Overlay Matching Weekly School Report Modal) */}
       <InternTurnoverView
         isOpen={isTurnoverViewOpen}
         onClose={() => setIsTurnoverViewOpen(false)}
@@ -2323,7 +2226,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         internDirectory={internDirectory}
       />
 
-      {/* Weekly School Report Pop-up Modal (Centered Overlay Matching Download Progress Report Modal) */}
       <WeeklySchoolReportModal
         isOpen={isSchoolReportOpen}
         onClose={() => setIsSchoolReportOpen(false)}
@@ -2337,7 +2239,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         initialDay={selectedDay}
       />
 
-      {/* Download Report Modal (Dark Obsidian & Warm Gold · Compact Two-Column Row + Floating Calendar Popover) */}
       {isExportOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm overscroll-contain flex items-center justify-center p-2.5 sm:p-4"
@@ -2374,7 +2275,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
               </div>
 
               <div className="p-4 sm:p-5 space-y-3.5 text-xs">
-                {/* Coverage Scope Selection */}
                 <div className="space-y-1.5">
                   <label className="block font-tech text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                     Select Report Coverage
@@ -2410,9 +2310,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   </div>
                 </div>
 
-                {/* Two-Column Dropdown Row Below the Tabs: YEAR (Left) + DATE / WEEK / MONTH (Right) */}
                 <div className="grid grid-cols-12 gap-2.5">
-                  {/* Left Card: YEAR */}
                   <div className="col-span-4 bg-[#1B1C20] border border-[#2A2B30] rounded-xl px-3 py-2 flex flex-col justify-between gap-1">
                     <span className="font-tech text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                       Year
@@ -2433,7 +2331,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                     </select>
                   </div>
 
-                  {/* Right Card: DATE (MON–FRI) / OFFICE WEEK (MON–FRI) / MONTH */}
                   <div
                     ref={downloadCalendarRef}
                     className="col-span-8 relative bg-[#1B1C20] border border-[#2A2B30] rounded-xl px-3 py-2 flex flex-col justify-between gap-1"
@@ -2488,7 +2385,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                               />
                             </button>
 
-                            {/* Floating Calendar Popover for Selected Day & Weekly Modes */}
                             {isDownloadCalendarOpen &&
                               (() => {
                                 const totalDaysInDlMonth = new Date(
@@ -2516,7 +2412,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                   'SA',
                                 ];
 
-                                // Helper to resolve which Mon-Fri office week a calendar cell belongs to
                                 const getWeekIdxForDay = (dayNum: number): number => {
                                   const dObj = new Date(downloadYear, downloadMonth - 1, dayNum);
                                   const dow = dObj.getDay();
@@ -2542,7 +2437,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                     className="absolute right-0 top-full mt-2 z-50 w-[308px] sm:w-[328px] rounded-2xl border border-[#E5B85C]/45 bg-[#141416] p-3.5 shadow-[0_18px_48px_rgba(0,0,0,0.75)] space-y-2.5 text-zinc-100"
                                     onMouseLeave={() => setHoveredDownloadWeekIdx(null)}
                                   >
-                                    {/* Popover Header: Month/Year + Left/Right Month Arrows */}
                                     <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#2A2B30]">
                                       <button
                                         type="button"
@@ -2591,7 +2485,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                       </button>
                                     </div>
 
-                                    {/* Sun–Sat Weekday Headers */}
                                     <div className="grid grid-cols-7 gap-1 text-center">
                                       {POPOVER_WEEKDAYS.map((dayLbl, idx) => {
                                         const isWknd = idx === 0 || idx === 6;
@@ -2608,7 +2501,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                       })}
                                     </div>
 
-                                    {/* Calendar Date Grid (No Dots · Soft Gold Tint = Logs · Border Outline = Today · Solid Gold = Selected Day or Mon–Fri Week) */}
                                     <div className="grid grid-cols-7 gap-1">
                                       {Array.from({ length: firstDow }).map((_, idx) => (
                                         <div key={`dl-pop-empty-${idx}`} className="h-7" />
@@ -2735,7 +2627,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                                       })}
                                     </div>
 
-                                    {/* Popover Footer */}
                                     <div className="pt-2 border-t border-[#2A2B30] space-y-1.5 text-[10px] text-zinc-400">
                                       <div className="flex items-center justify-between gap-2">
                                         {downloadScope === 'weekly' ? (
@@ -2830,7 +2721,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   </div>
                 </div>
 
-                {/* Summary Preview */}
                 <div className="bg-[#1B1C20] border border-[#E5B85C]/35 rounded-xl p-3.5 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-zinc-400 font-medium">Period Included:</span>
@@ -2858,7 +2748,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   </div>
                 )}
 
-                {/* PDF Download Button */}
                 <div className="pt-0.5">
                   <button
                     type="button"
@@ -2888,7 +2777,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         </div>
       )}
 
-      {/* Manage Intern Roster Modal (Dark Obsidian & Warm Gold · Single-Scroll Tabbed Directory) */}
       {isManageRosterOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm overscroll-contain flex items-center justify-center p-2.5 sm:p-4"
@@ -2922,9 +2810,7 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 </button>
               </div>
 
-              {/* Pinned Top Controls (Note, Add Intern Form, Tabs & Search) — Never scrolls away */}
               <div className="px-4 sm:px-5 pt-3.5 pb-2.5 space-y-2.5 text-xs shrink-0 border-b border-[#2A2B30] bg-[#141416]">
-                {/* Simple, professional note */}
                 <div className="bg-[#1B1C20] border border-[#2A2B30] rounded-lg px-3 py-2 text-[11px] text-zinc-300 leading-relaxed flex flex-wrap items-center justify-between gap-2">
                   <span>
                     Click any field below to edit an intern&apos;s details. Once an intern is{' '}
@@ -2940,14 +2826,12 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   </button>
                 </div>
 
-                {/* Feedback toast */}
                 {rosterFeedback && (
                   <div className="bg-[#E5B85C]/15 text-[#F5DC86] border border-[#E5B85C]/45 px-3 py-1.5 rounded-lg text-center text-xs font-medium">
                     {rosterFeedback}
                   </div>
                 )}
 
-                {/* Add New Intern Form (Compact APG-YYYY-EMP NO., Full Name, Wide Role/Position — First Name auto-extracted) */}
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -3017,7 +2901,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                   </button>
                 </form>
 
-                {/* Status Filter Tabs + Search Input (Side-by-Side) */}
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-0.5">
                   <div className="inline-flex items-center p-1 rounded-xl bg-[#1B1C20] border border-[#2A2B30] shrink-0">
                     {(
@@ -3080,7 +2963,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 </div>
               </div>
 
-              {/* Sticky Column Labels Header (Desktop) — 4 Clean Columns (Emp. No., Full Name, Role / Position, Status / Action) */}
               <div className="hidden sm:grid sm:grid-cols-[132px_minmax(215px,1.2fr)_minmax(225px,1.3fr)_148px] items-center gap-2 px-6 py-2 bg-[#0F1013] border-b border-[#E5B85C]/40 font-tech text-[10px] font-bold uppercase tracking-wider text-[#E5B85C] shrink-0">
                 <span className="text-center">Emp. No.</span>
                 <span>Full Name</span>
@@ -3090,7 +2972,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 </span>
               </div>
 
-              {/* ONE Single Scrollable Intern List Container (Zero Nested Scrollbars) */}
               <div className="flex-1 overflow-y-auto px-4 sm:px-5 py-3 space-y-1.5 bg-[#101114]">
                 {(() => {
                   const filteredInterns = internDirectory
@@ -3242,7 +3123,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 })()}
               </div>
 
-              {/* Confirmation Dialog Overlay Inside Manage Interns Modal */}
               {pendingRosterAction && (
                 <div
                   className="absolute inset-0 z-30 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-4"
@@ -3306,7 +3186,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
                 </div>
               )}
 
-              {/* Pinned Bottom Footer */}
               <div className="px-4 sm:px-5 py-2.5 bg-[#141416] border-t border-[#2A2B30] flex items-center justify-between gap-2 shrink-0 text-[11px] text-zinc-400">
                 <span>
                   Showing{' '}

@@ -16,10 +16,6 @@ function makeId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
-/**
- * Joins a list of phrases using clean, natural English conjunctions
- * (e.g., "A", "A and B", "A, B, and C") without awkward comma dumps.
- */
 function joinNaturalList(items: string[]): string {
   const unique = Array.from(new Set(items.map((i) => i.trim()).filter(Boolean)));
   if (unique.length === 0) return '';
@@ -28,18 +24,12 @@ function joinNaturalList(items: string[]): string {
   return `${unique.slice(0, -1).join(', ')}, and ${unique[unique.length - 1]}`;
 }
 
-/**
- * Strictly excludes routine daily quota logs (listings, inquiries, posting,
- * property address entries, drive/album uploads, sold-property deletions)
- * as well as trivial errands, one-off meetings, and non-handover items.
- */
 export function isRoutineOrNonTurnoverTask(task: TaskRecord): boolean {
   const raw = (task.task || '').trim();
   if (!raw || raw.length < 4) return true;
 
   const lower = raw.toLowerCase();
 
-  // 1. Strict exclusion of routine quota tasks: listings, inquiries, posting, drive/album, scheduling posts
   const routinePatterns: RegExp[] = [
     /\blook(?:ing)?\s+for\b.*(?:listing|inquir)/i,
     /\blistings?\s+and\s+inquir/i,
@@ -69,7 +59,6 @@ export function isRoutineOrNonTurnoverTask(task: TaskRecord): boolean {
 
   if (routinePatterns.some((re) => re.test(raw))) return true;
 
-  // Exclude rows whose primary purpose is clearly a listing/inquiry quota count
   if (
     (task.listingsCount > 0 || task.inquiriesCount > 0) &&
     (lower.includes('listing') || lower.includes('inquir'))
@@ -77,7 +66,6 @@ export function isRoutineOrNonTurnoverTask(task: TaskRecord): boolean {
     return true;
   }
 
-  // Exclude bare property listing addresses / rental posts pasted directly as tasks
   const propertyListingPatterns: RegExp[] = [
     /\b(?:warehouse|commercial|office\s+space|house\s+and\s+lot|apartments?|residential|condo(?:minium)?|building)\s+for\s+(?:lease|rent|sale)\b/i,
     /\bfor\s+(?:lease|rent|sale)\s+(?:in\s+)?(?:qc|quezon|makati|taguig|bgc|pasig|pasay|manila|valenzuela|caloocan|bulacan|cavite|laguna|rizal|pampanga|batangas|novaliches|sta\.?\s*mesa|mandaluyong|paranaque|parañaque|las\s+piñas|las\s+pinas)/i,
@@ -94,7 +82,6 @@ export function isRoutineOrNonTurnoverTask(task: TaskRecord): boolean {
 
   if (propertyListingPatterns.some((re) => re.test(raw))) return true;
 
-  // Exclude routine housekeeping, errands, social events, one-off meetings/seminars, and minor filler logs
   const nonHandoverPatterns: RegExp[] = [
     /\b(?:clean(?:ed|ing)?|sweep|swept|mop(?:ped|ping)?|wash(?:ed|ing)?|disinfect(?:ed|ing)?|wipe[ds]?)\b.*\b(?:office|area|workstation|kitchen|pantry|dishes|lockers?|storage|trash|garbage|table|floor|board\s*room)\b/i,
     /\b(?:threw|throw|dispos(?:e|ed|ing))\b.*\b(?:trash|garbage|waste|papers?)\b/i,
@@ -123,7 +110,6 @@ export function isRoutineOrNonTurnoverTask(task: TaskRecord): boolean {
 
   if (nonHandoverPatterns.some((re) => re.test(raw))) return true;
 
-  // Reject tasks that are strictly posting, listing, or client inquiry calls even inside longer sentences
   if (
     /\b(?:posting|posted|compil(?:e|ed|ing)\s+listings?|property\s+listing|clients?\s+inquir|customer\s+inquir|clients['’]?\s+inquir)\b/i.test(lower) &&
     !/(?:console|automated|automation|system|tracker|schedule\s+system|marketing\s+video|pubmat|caption|reel|website|blog)/i.test(lower)
@@ -134,10 +120,6 @@ export function isRoutineOrNonTurnoverTask(task: TaskRecord): boolean {
   return false;
 }
 
-/**
- * Normalizes grammar, casing, and phrasing of an individual unbucketed task
- * into a crisp, professional turnover responsibility statement.
- */
 function polishTaskSentence(raw: string): string {
   let s = raw
     .replace(/\s+/g, ' ')
@@ -235,10 +217,6 @@ interface ResponsibilityRule {
   synthesize: (matchedTasks: TaskRecord[]) => string;
 }
 
-/**
- * Extracts specific company website names mentioned in an intern's logs
- * using clean, readable titles.
- */
 function extractMentionedSites(texts: string[]): string[] {
   const joined = texts.join(' \n ');
   const catalog: [RegExp, string][] = [
@@ -263,13 +241,7 @@ function extractMentionedSites(texts: string[]): string[] {
   return found;
 }
 
-/**
- * Modular, focused responsibility rules.
- * Distinct operational domains are split into separate rules so each compiles
- * into its own clean row (1 to 2 direct, natural sentences—never comma-dumped blocks).
- */
 const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
-  // 1. Company Websites (UI/UX Design & Development)
   {
     key: 'website_ui_dev',
     roleSignal: 'IT',
@@ -304,7 +276,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
     },
   },
 
-  // 2. Alpha Premier Attendance System & ID Registration
   {
     key: 'attendance_system',
     roleSignal: 'IT',
@@ -320,7 +291,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
     },
   },
 
-  // 3. Automated Posting Console & Internal Workflow Tools
   {
     key: 'internal_automation_systems',
     roleSignal: 'IT',
@@ -342,7 +312,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
     },
   },
 
-  // 4. RFID Cards, Intern/Staff IDs & QR Codes
   {
     key: 'rfid_ids_qr',
     roleSignal: 'IT',
@@ -359,7 +328,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
     },
   },
 
-  // 5. Website Property Uploads & Google Presence
   {
     key: 'website_property_upload',
     roleSignal: 'Operations',
@@ -374,7 +342,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
     },
   },
 
-  // 6. Daily Progress Report Documentation
   {
     key: 'daily_progress_report',
     roleSignal: 'Admin/HR',
@@ -383,7 +350,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
       'Preparing, updating, and maintaining the company Daily Progress Report documentation.',
   },
 
-  // 7. DTR & Payroll Records (kept separate from Expenses & Banking)
   {
     key: 'dtr_payroll',
     roleSignal: 'Admin/HR',
@@ -402,7 +368,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
     },
   },
 
-  // 8. Expenses, Receipts & Banking Coordination (kept separate from DTR/Payroll)
   {
     key: 'expenses_banking',
     roleSignal: 'Admin/HR',
@@ -422,7 +387,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
     },
   },
 
-  // 9. HR Recruitment, Interviews & Onboarding (kept separate from 201 Files)
   {
     key: 'hr_recruitment',
     roleSignal: 'Admin/HR',
@@ -448,7 +412,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
     },
   },
 
-  // 10. Intern 201 Files & HR Documentation (kept separate from Recruitment)
   {
     key: 'hr_201_files',
     roleSignal: 'Admin/HR',
@@ -458,7 +421,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
       'Organizing and maintaining intern 201 files, class schedules, and onboarding or contract documentation.',
   },
 
-  // 11. Clients Viber Group Chats & Trackers (kept separate from Social Accounts)
   {
     key: 'viber_client_tracker',
     roleSignal: 'Operations',
@@ -468,7 +430,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
       'Creating and managing Clients Viber group chats and keeping the client tracker updated.',
   },
 
-  // 12. Company Social Accounts, Facebook Page & Gmail Monitoring
   {
     key: 'social_email_accounts',
     roleSignal: 'Operations',
@@ -487,7 +448,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
     },
   },
 
-  // 13. Marketing Video Production & Creative Content (kept separate from Graphic Design)
   {
     key: 'marketing_video_production',
     roleSignal: 'Marketing',
@@ -521,7 +481,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
     },
   },
 
-  // 14. Graphic Design, Posters & Publication Materials (kept separate from Video)
   {
     key: 'graphic_design_pubmats',
     roleSignal: 'Marketing',
@@ -531,7 +490,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
       'Designing promotional posters, publication materials, and marketing visuals for company campaigns.',
   },
 
-  // 15. IT Workstations, Printers & Network Support (kept separate from Office Signage)
   {
     key: 'it_hardware_network',
     roleSignal: 'IT',
@@ -551,7 +509,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
     },
   },
 
-  // 16. Office Signage & Equipment Installation (kept separate from IT Support)
   {
     key: 'office_signage_equipment',
     roleSignal: 'IT',
@@ -561,7 +518,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
       'Assisting with office signage, lighting installations, and physical workspace equipment setup.',
   },
 
-  // 17. Gate Passes, Work Permits & Ocular Forms
   {
     key: 'admin_permits_ocular',
     roleSignal: 'Admin/HR',
@@ -580,7 +536,6 @@ const RESPONSIBILITY_RULES: ResponsibilityRule[] = [
     },
   },
 
-  // 18. Master Property Records (MS Word)
   {
     key: 'master_property_docs',
     roleSignal: 'Admin/HR',
@@ -624,12 +579,6 @@ function formatIsoReadable(iso: string): string {
   return `${months[m - 1]} ${d}, ${y}`;
 }
 
-/**
- * Scans an intern's complete historical logs from day one, strictly excludes routine
- * daily quota logs (listings, inquiries, posting, housekeeping, one-off meetings),
- * separates distinct responsibilities into concise individual rows (1–2 clear sentences),
- * and populates their formal full name and role from the Intern Directory (or infers a fallback role).
- */
 export function compileInternTurnover(
   internIdentifier: string,
   allTasks: TaskRecord[],
@@ -657,10 +606,8 @@ export function compileInternTurnover(
         : `${formatIsoReadable(firstDate)} – ${formatIsoReadable(lastDate)}`
       : 'No logs recorded yet';
 
-  // Filter strictly to significant, non-routine operational tasks
   const qualifying = internTasks.filter((t) => !isRoutineOrNonTurnoverTask(t));
 
-  // Match logs into distinct, focused responsibility rules
   const ruleMatches = new Map<string, TaskRecord[]>();
   const unbucketed: TaskRecord[] = [];
 
@@ -688,7 +635,6 @@ export function compileInternTurnover(
     Operations: 0,
   };
 
-  // Emit distinct responsibility rows ordered by prominence (core responsibilities first)
   const sortedRules = RESPONSIBILITY_RULES.filter(
     (r) => (ruleMatches.get(r.key)?.length || 0) > 0
   ).sort(
@@ -705,7 +651,6 @@ export function compileInternTurnover(
     });
   }
 
-  // Only include genuinely substantive, recurring or system-level unbucketed project tasks
   const keptUnbucketed: { text: string; tokens: Set<string>; count: number }[] = [];
   const substantiveSignal =
     /\b(?:system|website|prototype|report|tracker|database|credential|canva|figma|spreadsheet|excel|inventory|permit|contract|ocular|presentation|template|manual|guide|form|policy|audit|workflow)\b/i;
@@ -728,7 +673,6 @@ export function compileInternTurnover(
     }
   }
 
-  // Keep extras minimal so the handover table stays sharp and uncluttered
   const maxExtras = rows.length >= 5 ? 0 : Math.min(2, Math.max(0, 5 - rows.length));
   const topUnbucketed = keptUnbucketed
     .sort((a, b) => b.count - a.count || a.text.length - b.text.length)
@@ -742,7 +686,6 @@ export function compileInternTurnover(
     });
   }
 
-  // Fallback starter row if an intern only logged routine listing/posting tasks
   if (rows.length === 0) {
     rows.push({
       id: makeId('tr'),
@@ -751,7 +694,6 @@ export function compileInternTurnover(
     });
   }
 
-  // Infer formal role from dominant non-routine work profile
   let inferredRole = 'Intern Associate';
   const sortedRoles = (Object.entries(roleScores) as [RoleSignal, number][]).sort(
     (a, b) => b[1] - a[1]

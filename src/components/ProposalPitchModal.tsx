@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
-import { 
-  X, 
-  Sparkles, 
-  Clock, 
-  CheckCircle2, 
-  TrendingUp, 
-  FileText, 
-  Users, 
-  ShieldCheck, 
-  ArrowRight, 
-  Download, 
-  Copy, 
-  Check 
+import {
+  X,
+  Sparkles,
+  Clock,
+  CheckCircle2,
+  TrendingUp,
+  FileText,
+  Users,
+  ShieldCheck,
+  ArrowRight,
+  Download,
+  Copy,
+  Check
 } from 'lucide-react';
 
 interface ProposalPitchModalProps {
@@ -60,7 +60,6 @@ PROJECTED RETURN ON INVESTMENT:
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6">
       <div className="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col border border-slate-200 overflow-hidden">
-        {/* Modal Header */}
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-400/30">
@@ -83,9 +82,7 @@ PROJECTED RETURN ON INVESTMENT:
           </button>
         </div>
 
-        {/* Modal Body */}
         <div className="p-6 overflow-y-auto space-y-6 text-slate-700 text-sm">
-          {/* Hero Callout */}
           <div className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200/80 rounded-xl p-5">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
@@ -109,14 +106,12 @@ PROJECTED RETURN ON INVESTMENT:
             </div>
           </div>
 
-          {/* Before vs After Comparison */}
           <div>
             <h4 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
               <Clock className="w-4 h-4 text-slate-500" />
               <span>Current Reality vs. Proposed Automated System</span>
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Before Card */}
               <div className="bg-rose-50/60 border border-rose-200 rounded-lg p-4">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-rose-800 uppercase tracking-wide">
@@ -144,7 +139,6 @@ PROJECTED RETURN ON INVESTMENT:
                 </ul>
               </div>
 
-              {/* After Card */}
               <div className="bg-emerald-50/60 border border-emerald-200 rounded-lg p-4">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-emerald-800 uppercase tracking-wide">
@@ -174,7 +168,6 @@ PROJECTED RETURN ON INVESTMENT:
             </div>
           </div>
 
-          {/* Key Value Pillars */}
           <div>
             <h4 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-slate-500" />
@@ -213,7 +206,6 @@ PROJECTED RETURN ON INVESTMENT:
             </div>
           </div>
 
-          {/* Pitch Strategy Guide */}
           <div className="bg-slate-900 text-white rounded-lg p-5">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2">
               How to Propose this to Sir Mark and Ma'am Jean
@@ -232,7 +224,6 @@ PROJECTED RETURN ON INVESTMENT:
           </div>
         </div>
 
-        {/* Modal Footer */}
         <div className="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between shrink-0">
           <span className="text-xs text-slate-500">
             Alpha Premier Group · Internal Operations Modernization

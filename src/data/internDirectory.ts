@@ -1,11 +1,5 @@
 import { InternProfile } from '../types';
 
-/**
- * Local static Intern Directory extracted from `attendance-backup-20261125-064032.apbackup`
- * combined with legacy/graduated DPR interns from March–August 2026.
- *
- * Strictly local — zero connection to any live Firebase or external database.
- */
 export const APBACKUP_ACTIVE_INTERNS: InternProfile[] = [
   {
     employee_no: '102',
@@ -515,10 +509,6 @@ export const DEFAULT_INTERN_DIRECTORY: InternProfile[] = [
   ...APBACKUP_COMPLETED_INTERNS,
 ];
 
-/**
- * Returns true if the intern profile has an employee number of 89 or below (or is a legacy entry),
- * which should be excluded from the Manage Interns directory while keeping all historical logs intact.
- */
 export function isLegacyOrBelow90EmployeeNo(
   profile: Pick<InternProfile, 'employee_no' | 'source'>
 ): boolean {
@@ -531,22 +521,12 @@ export function isLegacyOrBelow90EmployeeNo(
   return !Number.isNaN(num) && num <= 89;
 }
 
-/**
- * Extracts strictly the first word before the first space in a Full Name,
- * trimmed and converted to uppercase (e.g., "Kizziah Ishi C. De Guerto" -> "KIZZIAH",
- * "John Frederick Ruiz" -> "JOHN", "Ar-Jee Felizarte" -> "AR-JEE").
- */
 export function getFirstName(fullName: string): string {
   const trimmed = (fullName || '').trim();
   if (!trimmed) return '';
   return trimmed.split(/\s+/)[0].toUpperCase();
 }
 
-/**
- * Historical nickname / short-name aliases from legacy DPR logs mapped to canonical `employee_no`
- * so 100% of past tasks, Weekly School Reports, and Intern Turnover drafts remain linked when
- * using the auto-extracted First Name.
- */
 export const HISTORICAL_NAME_TO_EMP_NO: Record<string, string> = {
   DEIGN: '102',
   LORRAINE: '103',
@@ -696,10 +676,6 @@ export function findInternProfile(
   );
 }
 
-/**
- * Assigns the next available employee number starting from 89 downwards (89, 88, 87, ...),
- * skipping any number already owned by someone in the directory.
- */
 export function getNextLegacyPlaceholderId(directory: InternProfile[]): string {
   const usedNumbers = new Set<number>();
   for (const p of directory) {

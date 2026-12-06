@@ -1,13 +1,13 @@
 import React from 'react';
-import { 
-  TrendingUp, 
-  Flame, 
-  MessageSquare, 
-  Share2, 
-  CheckCircle2, 
-  Award, 
-  Building2, 
-  Users 
+import {
+  TrendingUp,
+  Flame,
+  MessageSquare,
+  Share2,
+  CheckCircle2,
+  Award,
+  Building2,
+  Users
 } from 'lucide-react';
 import { TaskItem, TeamMember, Department } from '../types';
 
@@ -22,7 +22,6 @@ export const TeamProductivityView: React.FC<TeamProductivityViewProps> = ({
   members,
   selectedDate,
 }) => {
-  // Aggregate stats
   const totalTasks = tasks.length;
   const completedTasks = tasks.filter((t) => t.status === 'Completed').length;
   const inProgressTasks = tasks.filter((t) => t.status === 'In progress').length;
@@ -34,7 +33,6 @@ export const TeamProductivityView: React.FC<TeamProductivityViewProps> = ({
     .filter((t) => t.category === 'Social Media Posting')
     .reduce((sum, t) => sum + (t.details?.length || 1), 0);
 
-  // Department Breakdown
   const departments: Department[] = ['Marketing', 'IT', 'Admin & HR'];
   const deptStats = departments.map((dept) => {
     const deptMembers = members.filter((m) => m.department === dept);
@@ -55,7 +53,6 @@ export const TeamProductivityView: React.FC<TeamProductivityViewProps> = ({
     };
   });
 
-  // Leaderboard: Top by listings & inquiries
   const memberPerformances = members.map((m) => {
     const mTasks = tasks.filter((t) => t.memberId === m.id);
     const listings = mTasks.reduce((s, t) => s + (t.listingsCount || 0), 0);
@@ -81,7 +78,6 @@ export const TeamProductivityView: React.FC<TeamProductivityViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Header Overview */}
       <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -100,9 +96,7 @@ export const TeamProductivityView: React.FC<TeamProductivityViewProps> = ({
         </div>
       </div>
 
-      {/* KPI 4-Card Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Listings KPI */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
@@ -118,7 +112,6 @@ export const TeamProductivityView: React.FC<TeamProductivityViewProps> = ({
           </p>
         </div>
 
-        {/* Inquiries KPI */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
@@ -134,7 +127,6 @@ export const TeamProductivityView: React.FC<TeamProductivityViewProps> = ({
           </p>
         </div>
 
-        {/* Postings KPI */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
@@ -150,7 +142,6 @@ export const TeamProductivityView: React.FC<TeamProductivityViewProps> = ({
           </p>
         </div>
 
-        {/* Completion Rate KPI */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
@@ -167,7 +158,6 @@ export const TeamProductivityView: React.FC<TeamProductivityViewProps> = ({
         </div>
       </div>
 
-      {/* Department Breakdown */}
       <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">
           Departmental Execution Summary
@@ -193,7 +183,6 @@ export const TeamProductivityView: React.FC<TeamProductivityViewProps> = ({
                   </span>
                 </div>
 
-                {/* Progress bar */}
                 <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
                   <div
                     className="bg-slate-900 h-full rounded-full transition-all"
@@ -211,9 +200,7 @@ export const TeamProductivityView: React.FC<TeamProductivityViewProps> = ({
         </div>
       </div>
 
-      {/* Leaderboards 3-Column Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Top Listings Discoverers */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
           <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
             <Flame className="w-4 h-4 text-amber-600" />
@@ -242,7 +229,6 @@ export const TeamProductivityView: React.FC<TeamProductivityViewProps> = ({
           )}
         </div>
 
-        {/* Top Inquiries Handled */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
           <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
             <MessageSquare className="w-4 h-4 text-blue-600" />
@@ -271,7 +257,6 @@ export const TeamProductivityView: React.FC<TeamProductivityViewProps> = ({
           )}
         </div>
 
-        {/* Top Social Postings */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
           <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
             <Share2 className="w-4 h-4 text-purple-600" />

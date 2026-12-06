@@ -10,12 +10,6 @@ import {
 } from '../data/internDirectory';
 import { INITIAL_TASKS } from '../data/defaultTasks';
 
-/**
- * Strictly namespaced localStorage keys for the Alpha Premier Group
- * Daily Progress Report standalone module (`apg_dpr_*`).
- * Prevents collisions with sibling modules (e.g., Alpha Premier Attendance)
- * when mounted inside a centralized company portal on the same origin.
- */
 export const STORAGE_KEYS = {
   TASKS: 'apg_dpr_tasks_v1',
   TASK_DELTAS: 'apg_dpr_task_deltas_v2',
@@ -51,6 +45,7 @@ export const LEGACY_MIGRATION_KEYS = {
   syncedApbackup20261125: 'apg_synced_apbackup_20261125_v1',
   indexedRowStoreMigratedV2: 'apg_indexed_row_store_v2',
   syncedNov2026GoogleDocV1: 'apg_synced_nov2026_gdoc_v1',
+  cleanedLegacyCompletedFromActiveV1: 'apg_cleaned_legacy_completed_from_active_v1',
 } as const;
 
 export type MigrationFlagKey = keyof typeof LEGACY_MIGRATION_KEYS;
@@ -72,10 +67,6 @@ export interface DprModuleBackup {
   data: DprModuleBackupData;
 }
 
-/**
- * Optional pluggable remote database adapter (e.g. Firebase Firestore, Supabase, or REST API)
- * so row-level atomic operations can replicate to a shared cloud backend without changing any UI components.
- */
 export interface DprDatabaseAdapter {
   upsertTaskRow?: (task: TaskRecord) => void | Promise<void>;
   patchTaskRow?: (taskId: string, patch: Partial<TaskRecord>) => void | Promise<void>;
@@ -202,8 +193,6 @@ function isTaskRecordMap(v: unknown): v is Record<string, TaskRecord> {
   return Object.values(v as Record<string, unknown>).every(isTaskRecord);
 }
 
-// --- Migration Flags (Consolidated under `apg_dpr_migrations_v1`) ---
-
 function loadMigrationFlags(): Partial<Record<MigrationFlagKey, boolean>> {
   const parsed = readJson<unknown>(STORAGE_KEYS.MIGRATIONS);
   if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
@@ -225,7 +214,6 @@ export function hasMigrationFlag(flag: MigrationFlagKey): boolean {
       return true;
     }
   } catch {
-    /* ignore */
   }
   return false;
 }
@@ -235,8 +223,6 @@ export function markMigrationFlag(flag: MigrationFlagKey): void {
   flags[flag] = true;
   writeJson(STORAGE_KEYS.MIGRATIONS, flags);
 }
-
-// --- Debounced Write Queue (Reduces storage write load during rapid typing / stepping) ---
 
 const pendingDebouncedJobs = new Map<string, { timer: ReturnType<typeof setTimeout>; fn: () => void }>();
 
@@ -261,7 +247,6 @@ export function flushPendingWrites(): void {
     try {
       job.fn();
     } catch {
-      /* ignore */
     }
   }
 }
@@ -270,11 +255,6 @@ if (typeof window !== 'undefined') {
   window.addEventListener('beforeunload', flushPendingWrites);
   window.addEventListener('pagehide', flushPendingWrites);
 }
-
-// --- Indexed In-Memory + Delta-Persisted Task Repository ---
-// Avoids serializing all 5,500+ historical tasks on every keystroke by storing
-// row-level modified/added task deltas (`TASK_DELTAS`) and deleted IDs (`TASK_DELETED_IDS`),
-// while keeping secondary indexes by `YYYY-MM`, `YYYY-MM-DD`, and `employeeNo`.
 
 const DEFAULT_EMP_NO_BY_DISPLAY: Record<string, string> = Object.fromEntries(
   DEFAULT_INTERN_DIRECTORY.map((p) => [p.display_name.trim().toUpperCase(), p.employee_no.trim()])
@@ -285,10 +265,10 @@ class IndexedTaskRepository {
   private tasksById = new Map<string, TaskRecord>();
   private deltaRowsById: Record<string, TaskRecord> = {};
   private deletedIds = new Set<string>();
-  private monthIndex = new Map<string, Set<string>>(); // "YYYY-MM" -> Set<taskId>
-  private dateIndex = new Map<string, Set<string>>(); // "YYYY-MM-DD" -> Set<taskId>
-  private empNoIndex = new Map<string, Set<string>>(); // "104" -> Set<taskId>
-  private personIndex = new Map<string, Set<string>>(); // "ISHI" -> Set<taskId>
+  private monthIndex = new Map<string, Set<string>>();
+  private dateIndex = new Map<string, Set<string>>();
+  private empNoIndex = new Map<string, Set<string>>();
+  private personIndex = new Map<string, Set<string>>();
 
   private getMonthKey(year: number, month: number): string {
     return `${year}-${String(month).padStart(2, '0')}`;
@@ -378,7 +358,6 @@ class IndexedTaskRepository {
       return next;
     };
 
-    // Load row-level deltas and deleted IDs if already using V2 row store
     const storedDeltas = readJson<unknown>(STORAGE_KEYS.TASK_DELTAS);
     const storedDeleted = readJson<unknown>(STORAGE_KEYS.TASK_DELETED_IDS);
     const hasDeltaStore = isTaskRecordMap(storedDeltas) || isStringArray(storedDeleted);
@@ -389,7 +368,6 @@ class IndexedTaskRepository {
       this.deletedIds = new Set(isStringArray(storedDeleted) ? storedDeleted : []);
 
       if (needsNov2026GdocSync) {
-        // Clear stale auto-generated apg-202611* overrides/deletions so fresh Nov 3-26 Google Doc logs load cleanly
         for (const id of Array.from(this.deletedIds)) {
           if (id.startsWith('apg-202611')) {
             this.deletedIds.delete(id);
@@ -428,7 +406,6 @@ class IndexedTaskRepository {
       return;
     }
 
-    // One-time migration from legacy full-array storage (`apg_dpr_tasks_v1` / `apg_plain_tasks_v3`)
     const { value: legacyTasks, fromStorage } = readWithLegacyMigration<TaskRecord[]>(
       STORAGE_KEYS.TASKS,
       LEGACY_KEYS.TASKS,
@@ -465,7 +442,6 @@ class IndexedTaskRepository {
         }
       }
 
-      // Include historical pre-September records and newly synced Nov 2026 Google Doc records
       for (const [id, baseTask] of baselineById.entries()) {
         if (!seenInLegacy.has(id)) {
           if (
@@ -766,8 +742,6 @@ class IndexedTaskRepository {
 
 export const taskRepository = new IndexedTaskRepository();
 
-// --- Row-Level & Indexed Task Service Functions ---
-
 export function loadTasks(fallback: TaskRecord[] = INITIAL_TASKS): {
   tasks: TaskRecord[];
   wasLoadedFromStorage: boolean;
@@ -844,16 +818,10 @@ export function batchDeleteTaskRows(taskIds: string[], debounceMs = 200): void {
   taskRepository.batchDeleteRows(taskIds, debounceMs);
 }
 
-/**
- * Legacy bulk save wrapper (kept for backward compatibility with backup restore;
- * normal UI edits use row-level `upsertTaskRow`, `patchTaskRow`, `incrementTaskCountAtomic`, `deleteTaskRow`).
- */
 export function saveTasks(tasks: TaskRecord[]): boolean {
   taskRepository.replaceAllTasks(tasks);
   return true;
 }
-
-// --- Active Intern Roster ---
 
 export function loadInternRoster(fallback: string[]): string[] {
   const { value } = readWithLegacyMigration<string[]>(
@@ -868,8 +836,6 @@ export function saveInternRoster(roster: string[]): boolean {
   return writeJson(STORAGE_KEYS.INTERN_ROSTER, roster);
 }
 
-// --- Archived / Former Interns ---
-
 export function loadArchivedInterns(): string[] {
   const { value } = readWithLegacyMigration<string[]>(
     STORAGE_KEYS.ARCHIVED_INTERNS,
@@ -882,8 +848,6 @@ export function loadArchivedInterns(): string[] {
 export function saveArchivedInterns(archived: string[]): boolean {
   return writeJson(STORAGE_KEYS.ARCHIVED_INTERNS, archived);
 }
-
-// --- Intern Directory & Employee Numbers (Synced from `.apbackup` + Legacy DPR Logs) ---
 
 const VALID_INTERN_STATUSES: ReadonlySet<string> = new Set<InternStatus>(['Active', 'Completed']);
 
@@ -1044,7 +1008,6 @@ export function loadInternDirectory(historicalDisplayNames: string[] = []): Inte
     }
   }
 
-  // Remove legacy interns (employee_no 89 and below) from Manage Interns directory only
   const beforeCount = directory.length;
   directory = directory.filter((p) => !isLegacyOrBelow90EmployeeNo(p));
   const removedLegacyEntries = directory.length !== beforeCount;
@@ -1122,8 +1085,6 @@ export function saveEmployeeNumbers(map: Record<string, string>): boolean {
   return writeJson(STORAGE_KEYS.EMPLOYEE_NUMBERS, map);
 }
 
-// --- Per-Intern (`employeeNo`-keyed) Weekly School Report Edits ---
-
 export function loadSchoolReportEdits(): Record<string, string> {
   const { value } = readWithLegacyMigration<Record<string, string>>(
     STORAGE_KEYS.SCHOOL_REPORT_EDITS,
@@ -1147,10 +1108,6 @@ export function saveSchoolReportEdits(edits: Record<string, string>, debounceMs 
   return writeJson(STORAGE_KEYS.SCHOOL_REPORT_EDITS, edits);
 }
 
-/**
- * Loads an individual intern's Weekly School Report edits keyed by `employeeNo`
- * (falling back transparently to global map entries for backward compatibility).
- */
 export function loadInternSchoolReportEdits(
   employeeNo: string,
   displayName?: string
@@ -1178,10 +1135,6 @@ export function loadInternSchoolReportEdits(
   return scoped;
 }
 
-/**
- * Atomically saves a single Weekly School Report day or week summary edit for one intern
- * keyed by `employeeNo` so concurrent edits by other interns never conflict.
- */
 export function saveInternSchoolReportEditAtomic(
   employeeNo: string,
   entryKey: string,
@@ -1219,8 +1172,6 @@ export function saveInternSchoolReportEditAtomic(
   );
 }
 
-// --- Per-Intern (`employeeNo`-keyed) Intern Turnover Drafts ---
-
 export function loadInternTurnovers(): Record<string, InternTurnoverDocument> {
   const { value } = readWithLegacyMigration<Record<string, InternTurnoverDocument>>(
     STORAGE_KEYS.INTERN_TURNOVERS,
@@ -1229,7 +1180,6 @@ export function loadInternTurnovers(): Record<string, InternTurnoverDocument> {
   );
   const map: Record<string, InternTurnoverDocument> = value ? { ...value } : {};
 
-  // Merge any individual per-intern (`apg_dpr_turnover_emp_<EMP_NO>`) documents
   const store = getSafeStorage();
   if (store) {
     for (let i = 0; i < store.length; i++) {
@@ -1255,10 +1205,6 @@ export function saveInternTurnovers(
   return writeJson(STORAGE_KEYS.INTERN_TURNOVERS, turnovers);
 }
 
-/**
- * Atomically saves a single intern's Turnover Document keyed by `employeeNo`
- * so concurrent saves by other interns never overwrite each other.
- */
 export function saveInternTurnoverAtomic(
   doc: InternTurnoverDocument,
   internDirectory: InternProfile[] = DEFAULT_INTERN_DIRECTORY
@@ -1290,8 +1236,6 @@ export function saveInternTurnoverAtomic(
 
   return perInternOk || globalOk;
 }
-
-// --- Standalone JSON Backup & Restore API ---
 
 export function exportModuleBackup(
   overrides?: Partial<DprModuleBackupData>
@@ -1404,10 +1348,6 @@ export function restoreModuleBackup(backup: DprModuleBackup): DprModuleBackupDat
   return backup.data;
 }
 
-/**
- * Clears ONLY this module's `apg_dpr_*` keys without affecting any other
- * Alpha Premier portal modules sharing the same browser origin.
- */
 export function clearModuleStorage(): void {
   flushPendingWrites();
   taskRepository.clear();
@@ -1424,7 +1364,6 @@ export function clearModuleStorage(): void {
     try {
       store.removeItem(key);
     } catch {
-      /* ignore */
     }
   });
 }

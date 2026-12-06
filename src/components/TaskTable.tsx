@@ -76,7 +76,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
   setNewTaskInputs,
   isListingRow,
 }) => {
-  // Inline checklist item being edited: `${taskId}::${index}`
   const [editingItemKey, setEditingItemKey] = useState<string | null>(null);
   const [editingItemText, setEditingItemText] = useState<string>('');
   const [pendingRemoveGroup, setPendingRemoveGroup] = useState<{
@@ -95,7 +94,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
     }
   }, [editingItemKey]);
 
-  // Lock background page scrolling and bind Escape / auto-focus Cancel while Remove Intern modal is open
   useEffect(() => {
     if (!pendingRemoveGroup) return;
     const prevBodyOverflow = document.body.style.overflow;
@@ -120,14 +118,12 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
     };
   }, [pendingRemoveGroup]);
 
-  // Auto-resize helper for clean Google Docs-style textareas
   const autoResize = (el: HTMLTextAreaElement | null) => {
     if (!el) return;
     el.style.height = 'auto';
     el.style.height = `${el.scrollHeight}px`;
   };
 
-  // Start or append a blank checklist item on any task and focus it immediately
   const handleStartOrAddChecklistItem = (task: TaskRecord) => {
     const current = task.details || [];
     const nextIndex = current.length;
@@ -136,7 +132,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
     setEditingItemText('');
   };
 
-  // Save a checklist item's text cleanly
   const commitChecklistItem = (task: TaskRecord, index: number, value: string, removeIfEmpty = false) => {
     const current = task.details || [];
     const existing = current[index] || '';
@@ -158,7 +153,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
     handleUpdateDetails(task.id, updated);
   };
 
-  // Handle Enter / Backspace / Paste inside a checklist item (Google Docs style)
   const handleChecklistKeyDown = (
     e: React.KeyboardEvent<HTMLInputElement>,
     task: TaskRecord,
@@ -173,7 +167,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
 
       const updated = [...current];
       updated[index] = isDone ? `[x] ${trimmed}` : trimmed;
-      // Insert new blank ☐ item right below current line
       updated.splice(index + 1, 0, '');
       handleUpdateDetails(task.id, updated);
       setEditingItemKey(`${task.id}::${index + 1}`);
@@ -197,7 +190,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
     }
   };
 
-  // Support pasting multiple lines directly into a checklist item
   const handleChecklistPaste = (
     e: React.ClipboardEvent<HTMLInputElement>,
     task: TaskRecord,
@@ -220,7 +212,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
     setEditingItemKey(null);
   };
 
-  // Insert a ☐ checklist line inside the + Add task textarea
   const handleInsertChecklistLineInNewTask = (groupKey: string) => {
     const currentVal = newTaskInputs[groupKey] || '';
     const nextVal = currentVal
@@ -243,7 +234,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
 
   return (
     <div className="bg-[#141416] text-zinc-100">
-      {/* Mobile & Portrait Tablet Card View (< lg) */}
       <div className="lg:hidden divide-y divide-[#383A44]">
         {groupedTasks.length > 0 ? (
           groupedTasks.map((group, groupIdx) => {
@@ -267,7 +257,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                 )}
 
                 <div className="border-b-2 border-b-[#E5B85C]/65 shadow-[inset_4px_0_0_#E5B85C] bg-[#141416]">
-                  {/* Intern Card Header (Clean Standard Sans-Serif Font for Intern Name) */}
                   <div className="px-3.5 py-2.5 bg-[#18191D] border-b border-[#383A44] flex items-center justify-between gap-2">
                     <input
                       type="text"
@@ -297,7 +286,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                     </button>
                   </div>
 
-                  {/* Intern Task Cards List */}
                   <div className="divide-y divide-[#343640]">
                     {group.tasks.map((t) => {
                       const isListing = isListingRow(t, group);
@@ -313,7 +301,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
 
                       return (
                         <div key={`m-${t.id}`} className="px-3.5 py-3 space-y-2.5 text-xs">
-                          {/* Task Title + Checklist */}
                           <div className="space-y-1.5">
                             {editingId === t.id ? (
                               <div className="flex items-start gap-2">
@@ -457,7 +444,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                             )}
                           </div>
 
-                          {/* Listings & Inquiries Steppers (only on Listing Row) */}
                           {isListing && (
                             <div className="grid grid-cols-2 gap-2 pt-0.5">
                               <div className="bg-[#1B1C20] border border-[#383A44] rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">
@@ -536,7 +522,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                             </div>
                           )}
 
-                          {/* Time, Status & Delete Control Row */}
                           <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                             <div className="relative flex items-center flex-1 min-w-[130px] max-w-[200px]">
                               {!t.time && (
@@ -594,7 +579,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                       );
                     })}
 
-                    {/* Mobile Add Task Bar */}
                     <div className="px-3.5 py-2.5 bg-[#18191D]">
                       <div className="flex items-start gap-2">
                         <span className="text-[#E5B85C] font-bold leading-6">•</span>
@@ -670,7 +654,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
         )}
       </div>
 
-      {/* Desktop 7-Column Executive Table (>= lg) */}
       <div className="hidden lg:block overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
@@ -738,7 +721,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                           cursor++;
                         }
                         if (cursor === group.tasks.length) {
-                          blankRowSpan++; // Include the Add Task... row
+                          blankRowSpan++;
                           blankReachesGroupBottom = true;
                         }
                       }
@@ -757,7 +740,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                           key={t.id}
                           className="bg-[#141416] transition-colors align-top border-b border-[#343640]"
                         >
-                          {/* Assigned Person cell - pixel-flush inset gold vertical bar + dark obsidian surface */}
                           {taskIdx === 0 && (
                             <td
                               rowSpan={totalGroupRows}
@@ -792,10 +774,8 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                             </td>
                           )}
 
-                          {/* Task Description & Google Docs-style Checklist (Clean Standard Sans-Serif Font) */}
                           <td className="py-2.5 px-4 min-w-[270px] border-r border-[#383A44] group/cell font-sans">
                             <div className="space-y-1">
-                              {/* Task Line */}
                               {editingId === t.id ? (
                                 <div className="flex items-start gap-2">
                                   <span className="text-[#E5B85C] font-bold leading-5">•</span>
@@ -858,7 +838,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                                 </div>
                               )}
 
-                              {/* Checklist Items (☐) */}
                               {(hasDetails || isChecklistTask) && (
                                 <ul className="pl-5 space-y-1 text-xs text-zinc-300">
                                   {(t.details || []).map((d, dIdx) => {
@@ -927,7 +906,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                                     );
                                   })}
 
-                                  {/* Subtle clickable blank ☐ line */}
                                   <li>
                                     <button
                                       type="button"
@@ -944,7 +922,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                             </div>
                           </td>
 
-                          {/* Time */}
                           <td className="py-2.5 px-3 w-44 min-w-[165px] font-mono text-zinc-300 whitespace-nowrap border-r border-[#383A44] align-middle">
                             <div className="relative flex items-center">
                               {!t.time && (
@@ -963,7 +940,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                             </div>
                           </td>
 
-                          {/* Listings & Inquiries: Steppers on the Listing task row; single merged BLANK cell across columns & rows below */}
                           {isListing ? (
                             <>
                               <td className="py-2.5 px-2 text-center whitespace-nowrap w-24 border-r border-[#383A44] align-middle">
@@ -1035,7 +1011,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                             ></td>
                           ) : null}
 
-                          {/* Status */}
                           <td className="py-2.5 px-2 text-center whitespace-nowrap w-32 border-r border-[#383A44] align-middle font-sans">
                             <select
                               value={t.status || 'In progress'}
@@ -1054,7 +1029,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                             </select>
                           </td>
 
-                          {/* Delete */}
                           <td className="py-2.5 px-2 text-center whitespace-nowrap w-11 align-middle">
                             {!isDefaultListingTask && (
                               <button
@@ -1070,7 +1044,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                       );
                     })}
 
-                    {/* Slim Add Task row */}
                     <tr
                       key={`${group.groupKey}-add-task-row`}
                       className="bg-[#141416] transition-colors border-b-2 border-b-[#E5B85C]/65"
@@ -1161,7 +1134,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
         </table>
       </div>
 
-      {/* Table Footer: Obsidian & Gold Executive Summary Strip */}
       <div className="bg-[#0F1013] px-4 py-2.5 border-t-[2px] border-[#E5B85C]/80 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-300 font-mono tabular-nums gap-1">
         <div>
           Total: <strong className="text-white">{visibleTasks.length}</strong> tasks ({groupedTasks.length} {groupedTasks.length === 1 ? 'intern' : 'interns'})
@@ -1183,7 +1155,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
         </div>
       </div>
 
-      {/* Centered Confirmation Modal Before Removing an Intern from the Day's List */}
       {pendingRemoveGroup && (
         <div
           className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm overscroll-contain flex items-center justify-center p-4"

@@ -1,7 +1,6 @@
 import { TeamMember, TaskItem, PostingScheduleSlot, CleaningDuty, OcularVisit } from '../types';
 
 export const INITIAL_MEMBERS: TeamMember[] = [
-  // Executive & Leads
   {
     id: 'm-mark',
     name: 'Mark Anthony',
@@ -39,7 +38,6 @@ export const INITIAL_MEMBERS: TeamMember[] = [
     avatarColor: 'bg-indigo-600',
   },
 
-  // Marketing Associates & Interns
   {
     id: 'm-fred',
     name: 'Frederik',
@@ -126,7 +124,6 @@ export const INITIAL_MEMBERS: TeamMember[] = [
     avatarColor: 'bg-amber-700',
   },
 
-  // IT Team
   {
     id: 'm-deign',
     name: 'Deign',
@@ -184,7 +181,6 @@ export const INITIAL_MEMBERS: TeamMember[] = [
     avatarColor: 'bg-teal-700',
   },
 
-  // HR & Admin Associates
   {
     id: 'm-khristelle',
     name: 'Khristelle',
@@ -252,7 +248,6 @@ export const INITIAL_MEMBERS: TeamMember[] = [
 ];
 
 export const INITIAL_TASKS: TaskItem[] = [
-  // Today's Date (November 3, 2026 - matches local context date)
   {
     id: 't-nov3-noeme-1',
     date: '2026-11-03',
@@ -516,7 +511,6 @@ export const INITIAL_TASKS: TaskItem[] = [
 ];
 
 export const INITIAL_SCHEDULE: PostingScheduleSlot[] = [
-  // Warehouse Team
   { id: 'sch-w-1', team: 'WAREHOUSE TEAM', type: 'Posting', time: '9:00 AM', status: 'Completed', completedBy: 'Frederik' },
   { id: 'sch-w-2', team: 'WAREHOUSE TEAM', type: 'Joining', time: '9:30 AM', status: 'Completed', completedBy: 'Maricon' },
   { id: 'sch-w-3', team: 'WAREHOUSE TEAM', type: 'Posting', time: '11:00 AM', status: 'Completed', completedBy: 'Frederik' },
@@ -526,7 +520,6 @@ export const INITIAL_SCHEDULE: PostingScheduleSlot[] = [
   { id: 'sch-w-7', team: 'WAREHOUSE TEAM', type: 'Posting', time: '3:00 PM', status: 'In progress', completedBy: 'Frederik' },
   { id: 'sch-w-8', team: 'WAREHOUSE TEAM', type: 'Joining', time: '3:30 PM', status: 'In progress' },
 
-  // Commercial Space Team
   { id: 'sch-c-1', team: 'COMMERCIAL SPACE TEAM', type: 'Joining', time: '8:30 AM', status: 'Completed', completedBy: 'Bianca' },
   { id: 'sch-c-2', team: 'COMMERCIAL SPACE TEAM', type: 'Posting', time: '10:00 AM', status: 'Completed', completedBy: 'Allaena' },
   { id: 'sch-c-3', team: 'COMMERCIAL SPACE TEAM', type: 'Joining', time: '11:00 AM', status: 'Completed', completedBy: 'Arjee' },
@@ -536,7 +529,6 @@ export const INITIAL_SCHEDULE: PostingScheduleSlot[] = [
   { id: 'sch-c-7', team: 'COMMERCIAL SPACE TEAM', type: 'Posting', time: '4:00 PM', status: 'In progress', completedBy: 'Noeme' },
   { id: 'sch-c-8', team: 'COMMERCIAL SPACE TEAM', type: 'Joining', time: '5:00 PM', status: 'In progress' },
 
-  // Office Space Team
   { id: 'sch-o-1', team: 'OFFICE SPACE TEAM', type: 'Posting', time: '8:00 AM', status: 'Completed', completedBy: 'Margaux' },
   { id: 'sch-o-2', team: 'OFFICE SPACE TEAM', type: 'Posting', time: '10:30 AM', status: 'Completed', completedBy: 'Margaux' },
   { id: 'sch-o-3', team: 'OFFICE SPACE TEAM', type: 'Joining', time: '10:00 AM', status: 'Completed', completedBy: 'Sophia' },

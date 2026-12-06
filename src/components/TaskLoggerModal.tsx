@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  X, 
-  Plus, 
-  CheckCircle2, 
-  Clock, 
-  Building2, 
-  Tag, 
-  Users, 
-  Flame, 
-  Trash2 
+import {
+  X,
+  Plus,
+  CheckCircle2,
+  Clock,
+  Building2,
+  Tag,
+  Users,
+  Flame,
+  Trash2
 } from 'lucide-react';
 import { TeamMember, TaskItem, TaskCategory, TaskStatus } from '../types';
 import { COMMON_HOT_LISTINGS } from '../data/initialData';
@@ -73,7 +73,6 @@ export const TaskLoggerModal: React.FC<TaskLoggerModalProps> = ({
     }
   }, [isOpen, currentUser]);
 
-  // Quick auto-populate title when category changes
   const handleCategoryChange = (newCat: TaskCategory) => {
     setCategory(newCat);
     if (!title || title.startsWith('Look for') || title.startsWith('Posting') || title.startsWith('Clean')) {
@@ -133,7 +132,6 @@ export const TaskLoggerModal: React.FC<TaskLoggerModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6">
       <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[92vh] flex flex-col border border-slate-200 overflow-hidden">
-        {/* Header */}
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
@@ -156,9 +154,7 @@ export const TaskLoggerModal: React.FC<TaskLoggerModalProps> = ({
           </button>
         </div>
 
-        {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-5 text-xs text-slate-700">
-          {/* Member & Group Task Selection */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-900 mb-1">
@@ -204,7 +200,6 @@ export const TaskLoggerModal: React.FC<TaskLoggerModalProps> = ({
             </div>
           </div>
 
-          {/* Category Picker */}
           <div>
             <label className="block text-xs font-semibold text-slate-900 mb-1.5">
               Task Category
@@ -228,7 +223,6 @@ export const TaskLoggerModal: React.FC<TaskLoggerModalProps> = ({
             </div>
           </div>
 
-          {/* Title & Time */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="sm:col-span-2">
               <label className="block text-xs font-semibold text-slate-900 mb-1">
@@ -257,7 +251,6 @@ export const TaskLoggerModal: React.FC<TaskLoggerModalProps> = ({
             </div>
           </div>
 
-          {/* Special Category Box: Listings & Inquiries Counters */}
           {category === 'Listings & Inquiries' && (
             <div className="bg-amber-50/70 border border-amber-200 rounded-lg p-3 space-y-3">
               <div className="flex items-center justify-between">
@@ -269,7 +262,6 @@ export const TaskLoggerModal: React.FC<TaskLoggerModalProps> = ({
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                {/* Listings Counter */}
                 <div className="bg-white p-2.5 rounded-lg border border-amber-200">
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-xs font-semibold text-slate-700">Listings Found</span>
@@ -295,7 +287,6 @@ export const TaskLoggerModal: React.FC<TaskLoggerModalProps> = ({
                   </div>
                 </div>
 
-                {/* Inquiries Counter */}
                 <div className="bg-white p-2.5 rounded-lg border border-amber-200">
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-xs font-semibold text-slate-700">Inquiries Handled</span>
@@ -324,7 +315,6 @@ export const TaskLoggerModal: React.FC<TaskLoggerModalProps> = ({
             </div>
           )}
 
-          {/* Property Items / Sub-Bullets (Common in Postings & Drive) */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="text-xs font-semibold text-slate-900">
@@ -356,7 +346,6 @@ export const TaskLoggerModal: React.FC<TaskLoggerModalProps> = ({
               </button>
             </div>
 
-            {/* Hot Property Tag Shortcuts */}
             <div className="flex flex-wrap gap-1 pt-1">
               {COMMON_HOT_LISTINGS.slice(0, 8).map((hot) => (
                 <button
@@ -370,7 +359,6 @@ export const TaskLoggerModal: React.FC<TaskLoggerModalProps> = ({
               ))}
             </div>
 
-            {/* List of Details Added */}
             {details.length > 0 && (
               <div className="mt-2 space-y-1 p-2 bg-slate-50 border border-slate-200 rounded-lg max-h-36 overflow-y-auto">
                 {details.map((d, idx) => (
@@ -389,7 +377,6 @@ export const TaskLoggerModal: React.FC<TaskLoggerModalProps> = ({
             )}
           </div>
 
-          {/* Group Task Toggle */}
           <div className="pt-2 border-t border-slate-100">
             <label className="flex items-center gap-2 cursor-pointer">
               <input
@@ -435,7 +422,6 @@ export const TaskLoggerModal: React.FC<TaskLoggerModalProps> = ({
             )}
           </div>
 
-          {/* Modal Actions */}
           <div className="pt-4 border-t border-slate-200 flex items-center justify-end gap-2 shrink-0">
             <button
               type="button"

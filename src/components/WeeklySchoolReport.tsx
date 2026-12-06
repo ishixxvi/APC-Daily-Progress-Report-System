@@ -62,9 +62,9 @@ interface WeeklySchoolReportModalProps {
 }
 
 interface SchoolReportDayRow {
-  dateKey: string; // YYYY-MM-DD
-  formattedDate: string; // e.g., June 29, 2026
-  dayName: string; // e.g., Monday
+  dateKey: string;
+  formattedDate: string;
+  dayName: string;
   loggedTasks: TaskRecord[];
   defaultBullets: string;
 }
@@ -92,13 +92,9 @@ function formatPickerTriggerDate(iso: string): string {
   return `${shortMonth} ${d.getDate()}, ${d.getFullYear()} (${dowLabel})`;
 }
 
-/**
- * Compute Monday–Friday date range containing the given anchor date.
- * If anchor lands on a weekend at the start of the month, advances to the first Monday.
- */
 function getWorkweekRange(year: number, month: number, day: number): { start: string; end: string } {
   const anchor = new Date(year, month - 1, day);
-  const dow = anchor.getDay(); // 0=Sun..6=Sat
+  const dow = anchor.getDay();
   let diffToMonday: number;
   if (dow === 0) {
     diffToMonday = day <= 2 ? 1 : -6;
@@ -238,7 +234,6 @@ const WeekdayDatePicker: React.FC<WeekdayDatePickerProps> = ({
             align === 'right' ? 'right-0' : 'left-0'
           }`}
         >
-          {/* Month & Year Navigation */}
           <div className="flex items-center justify-between gap-1 mb-2 pb-2 border-b border-[#2A2B30]">
             <button
               type="button"
@@ -284,7 +279,6 @@ const WeekdayDatePicker: React.FC<WeekdayDatePickerProps> = ({
             </button>
           </div>
 
-          {/* Weekday Headers */}
           <div className="grid grid-cols-7 gap-1 mb-1 text-center">
             {CALENDAR_HEADER_LABELS.map((dayLbl, idx) => {
               const isWknd = idx === 0 || idx === 6;
@@ -301,7 +295,6 @@ const WeekdayDatePicker: React.FC<WeekdayDatePickerProps> = ({
             })}
           </div>
 
-          {/* Calendar Day Cells (Sat & Sun strictly disabled · Solid Gold = Real-Time Today · Soft Gold = Logged Tasks · No Dots) */}
           <div className="grid grid-cols-7 gap-1">
             {Array.from({ length: firstDayOfMonth }).map((_, idx) => (
               <div key={`empty-${idx}`} className="h-7" />
@@ -439,7 +432,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
   initialMonth,
   initialDay,
 }) => {
-  // Split into Active Interns and Completed / Inactive Interns (includes archived + any intern with logged historical data)
   const { activeInterns, pastInterns, allInterns } = useMemo(() => {
     const activeSet = new Set<string>();
     internRoster.forEach((n) => {
@@ -555,7 +547,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     return formatInternApgId(year, selectedEmployeeNo);
   }, [selectedProfile, selectedEmployeeNo]);
 
-  // On-demand query: fetch only the selected intern's historical dates (indexed by employeeNo) when modal is open
   const internHistoryTasks = useMemo(() => {
     if (!isOpen || !selectedIntern) return [];
     const fromRepo = queryTasksByInternHistory(selectedEmployeeNo, selectedDisplayName);
@@ -569,7 +560,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     });
   }, [isOpen, selectedIntern, selectedEmployeeNo, selectedDisplayName, tasks]);
 
-  // Set of YYYY-MM-DD dates where the selected intern has logged tasks (for calendar highlights)
   const internTaskDateSet = useMemo(() => {
     const set = new Set<string>();
     internHistoryTasks.forEach((t) => {
@@ -581,7 +571,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     return set;
   }, [internHistoryTasks]);
 
-  // Dynamic list of available years from 2025 up to current system year + any future/saved years (newest to oldest)
   const availablePickerYears = useMemo(() => {
     const currentSysYear = new Date().getFullYear();
     const maxBaseYear = Math.max(2025, currentSysYear, initialYear);
@@ -606,12 +595,10 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     return Array.from(yearSet).sort((a, b) => b - a);
   }, [initialYear, tasks, internHistoryTasks, startDate, endDate]);
 
-  // User-edited activities keyed per intern (`employeeNo` + `displayName` fallback) with debounced atomic writes
   const [customActivities, setCustomActivities] = useState<Record<string, string>>(() =>
     loadSchoolReportEdits()
   );
 
-  // Sync default intern and workweek range whenever the modal opens
   useEffect(() => {
     if (!isOpen) return;
     const anchorDay = initialDay === 'all' ? 1 : initialDay;
@@ -638,7 +625,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     }
   }, [isOpen, initialYear, initialMonth, initialDay, activeInterns, tasks, selectedIntern]);
 
-  // Build rows for the selected intern within [startDate, endDate] using on-demand range query
   const reportRows = useMemo<SchoolReportDayRow[]>(() => {
     if (!isOpen || !startDate || !endDate || !selectedIntern) return [];
     const start = parseIsoDate(startDate);
@@ -674,7 +660,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
         return t.assignedPerson.trim().toUpperCase() === selectedDisplayName;
       });
 
-      // Strictly Mon–Fri office days only (exclude Saturday and Sunday)
       if (!isWeekend) {
         const formattedDate = `${MONTH_NAMES[m - 1]} ${d}, ${y}`;
         const dayName = cursor.toLocaleDateString('en-US', { weekday: 'long' });
@@ -701,7 +686,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     internHistoryTasks,
   ]);
 
-  // Period display string
   const formattedPeriodRange = useMemo(() => {
     if (!startDate || !endDate) return '';
     const s = parseIsoDate(startDate);
@@ -711,7 +695,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     return sLabel === eLabel ? sLabel : `${sLabel} – ${eLabel}`;
   }, [startDate, endDate]);
 
-  // Combined tasks & metrics across the selected Mon–Fri date range for Whole Week Summary mode
   const allWeekTasks = useMemo(
     () => reportRows.flatMap((r) => r.loggedTasks),
     [reportRows]
@@ -787,7 +770,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
 
   const filledDaysCount = reportRows.filter((row) => getActivityText(row).trim().length > 0).length;
 
-  // Convert ALL visible rows to cohesive narrative paragraphs
   const handleConvertAllToParagraph = () => {
     let convertedCount = 0;
     setCustomActivities((prev) => {
@@ -820,7 +802,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     setTimeout(() => setFeedback(null), 3500);
   };
 
-  // Reset visible rows back to original daily report bullets
   const handleResetToBullets = () => {
     setCustomActivities((prev) => {
       const next = { ...prev };
@@ -838,7 +819,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     setTimeout(() => setFeedback(null), 3000);
   };
 
-  // Export clean formal PDF for university submission
   const handleDownloadPdf = () => {
     if (reportRows.length === 0) return;
 
@@ -846,11 +826,9 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     const pageWidth = doc.internal.pageSize.getWidth();
     const marginX = 40;
 
-    // Gold top hairline
     doc.setFillColor(201, 162, 39);
     doc.rect(marginX, 34, pageWidth - marginX * 2, 3, 'F');
 
-    // Header
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(14);
     doc.setTextColor(18, 19, 22);
@@ -861,7 +839,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     doc.setTextColor(138, 101, 12);
     doc.text('ALPHA PREMIER GROUP OF COMPANIES', pageWidth / 2, 74, { align: 'center' });
 
-    // Metadata block
     doc.setDrawColor(216, 193, 126);
     doc.setFillColor(255, 251, 234);
     doc.roundedRect(marginX, 88, pageWidth - marginX * 2, 46, 4, 4, 'FD');
@@ -881,7 +858,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     doc.setTextColor(18, 19, 22);
     doc.text(formattedPeriodRange, marginX + 96, 124);
 
-    // Table: Daily Breakdown (3-col) OR Whole Week Summary (2-col single row)
     if (reportMode === 'weekly') {
       const summaryContent =
         weeklySummaryText.trim() || 'No recorded activities for the selected period.';
@@ -954,7 +930,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
       });
     }
 
-    // Signature Block
     const docWithTable = doc as unknown as { lastAutoTable?: { finalY: number } };
     let sigY = (docWithTable.lastAutoTable?.finalY ?? 450) + 46;
     const pageHeight = doc.internal.pageSize.getHeight();
@@ -996,7 +971,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     setTimeout(() => setFeedback(null), 3500);
   };
 
-  // Export clean native Microsoft Word (.docx) document for university submission
   const handleDownloadDocx = async () => {
     if (reportRows.length === 0 || isExportingDocx) return;
     setIsExportingDocx(true);
@@ -1374,10 +1348,8 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
     >
       <div className="rounded-[16px] border border-[#E5B85C]/45 bg-[#1B1C20] p-[3px] shadow-[0_24px_64px_rgba(0,0,0,0.75)] max-w-5xl w-full text-zinc-100">
         <div className="bg-[#141416] rounded-[13px] overflow-hidden flex flex-col max-h-[96dvh] sm:max-h-[94vh]">
-          {/* Gold Top Hairline */}
           <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#E5B85C] to-[#8A640D] shrink-0" />
 
-          {/* Compact Modal Header */}
           <div className="px-3 sm:px-4 py-2 bg-[#0F1013] border-b border-[#E5B85C]/45 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2 min-w-0">
               <div className="w-6 h-6 rounded-md bg-gradient-to-br from-[#F7E192] to-[#C29720] text-zinc-950 flex items-center justify-center shrink-0">
@@ -1397,12 +1369,9 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
             </button>
           </div>
 
-          {/* Modal Body */}
           <div className="px-2.5 sm:px-4 py-2 flex flex-col gap-1.5 text-xs overflow-hidden flex-1">
-            {/* Unified Compact Top Controls + Integrated Single-Line Intern Identity & Tabs Sub-Header */}
             <div className="relative z-20 bg-[#1B1C20] border border-[#2A2B30] rounded-xl px-2.5 py-2 space-y-1.5 shrink-0">
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-end gap-1.5 sm:gap-2">
-                {/* Intern Name (Searchable & Browseable Active Interns Dropdown) */}
                 <div
                   ref={internDropdownRef}
                   className="relative w-full sm:flex-1 sm:min-w-[190px] space-y-0.5"
@@ -1548,7 +1517,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                   )}
                 </div>
 
-                {/* Start & End Date Pickers (Side-by-side on mobile, inline on sm+) */}
                 <div className="grid grid-cols-2 gap-1.5 sm:contents">
                   <WeekdayDatePicker
                     id="modal-school-start"
@@ -1598,7 +1566,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                   />
                 </div>
 
-                {/* Convert Bullets to Paragraph + Reset (or Regenerate Summary in Weekly mode) */}
                 <div className="flex items-center gap-1 shrink-0 w-full sm:w-auto sm:ml-auto">
                   {reportMode === 'daily' ? (
                     <>
@@ -1634,7 +1601,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                 </div>
               </div>
 
-              {/* Integrated Slim Single-Line Sub-Header: Full Name, Role Badge, Emp. No. + Compact Mode Tabs & Week Totals */}
               <div className="pt-1.5 border-t border-[#2A2B30]/90 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <div className="flex flex-wrap items-center gap-1.5 min-w-0 text-[11px]">
                   <span className="font-tech text-[9px] font-bold uppercase tracking-wider text-zinc-400">
@@ -1707,10 +1673,8 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
               </div>
             )}
 
-            {/* Preview Area: Responsive Cards (< md) + Formal Table (>= md) */}
             {reportMode === 'daily' ? (
               <div className="border border-[#2A2B30] rounded-xl overflow-hidden flex-1 flex flex-col min-h-[180px] bg-[#141416]">
-                {/* Mobile Stacked Daily Cards (< md) */}
                 <div className="md:hidden overflow-y-auto flex-1 divide-y divide-[#26272C] bg-[#141416]">
                   {reportRows.length > 0 ? (
                     reportRows.map((row) => {
@@ -1743,7 +1707,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                   )}
                 </div>
 
-                {/* Desktop & Tablet Table (>= md) */}
                 <div className="hidden md:block overflow-y-auto overflow-x-auto flex-1">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead className="sticky top-0 z-10">
@@ -1799,7 +1762,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
               </div>
             ) : (
               <div className="border border-[#2A2B30] rounded-xl overflow-hidden flex-1 flex flex-col min-h-[180px] bg-[#141416]">
-                {/* Mobile Stacked Whole Week Summary (< md) */}
                 <div className="md:hidden overflow-y-auto flex-1 bg-[#141416]">
                   <div className="px-3.5 py-2.5 bg-[#18191D] border-b border-[#26272C] shadow-[inset_3px_0_0_#E5B85C] space-y-0.5">
                     <div className="font-tech text-[10px] font-bold uppercase tracking-wider text-[#E5B85C]">
@@ -1828,7 +1790,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
                   </div>
                 </div>
 
-                {/* Desktop & Tablet Table (>= md) */}
                 <div className="hidden md:block overflow-y-auto overflow-x-auto flex-1">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead className="sticky top-0 z-10">
@@ -1869,7 +1830,6 @@ export const WeeklySchoolReportModal: React.FC<WeeklySchoolReportModalProps> = (
               </div>
             )}
 
-            {/* Footer Buttons: Download Word (.docx), Download PDF, Close */}
             <div className="pt-2 border-t border-[#2A2B30] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 shrink-0">
               <span className="text-[11px] text-zinc-400 truncate">
                 {selectedIntern || '—'} · <strong className="text-zinc-200">{formattedPeriodRange}</strong> ·{' '}

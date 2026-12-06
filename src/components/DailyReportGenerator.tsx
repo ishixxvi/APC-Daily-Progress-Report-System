@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  FileText, 
-  Copy, 
-  Check, 
-  Printer, 
-  Download, 
-  Sparkles, 
-  Calendar, 
-  User, 
-  Share2, 
-  Settings2, 
-  CheckCircle2, 
+import {
+  FileText,
+  Copy,
+  Check,
+  Printer,
+  Download,
+  Sparkles,
+  Calendar,
+  User,
+  Share2,
+  Settings2,
+  CheckCircle2,
   Send,
   Edit3,
   RotateCcw,
@@ -47,11 +47,9 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
   const [copyState, setCopyState] = useState<'idle' | 'official' | 'viber' | 'edited'>('idle');
   const [showConfig, setShowConfig] = useState<boolean>(false);
 
-  // Live editable text state
   const [liveReportText, setLiveReportText] = useState<string>('');
   const [isManuallyEdited, setIsManuallyEdited] = useState<boolean>(false);
 
-  // Format date display (e.g. "November 3, 2026")
   const formatDateDisplay = (dateStr: string) => {
     try {
       const [year, month, day] = dateStr.split('-');
@@ -64,11 +62,9 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
 
   const formattedDate = formatDateDisplay(selectedDate);
 
-  // Group tasks into individual and group tasks
   const individualTasks = tasks.filter((t) => !t.isGroupTask);
   const groupTasks = tasks.filter((t) => t.isGroupTask);
 
-  // Group individual tasks by member
   const tasksByMember = members
     .map((member) => {
       const memberTasks = individualTasks.filter((t) => t.memberId === member.id);
@@ -76,7 +72,6 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
     })
     .filter((group) => group.tasks.length > 0);
 
-  // Generate plain text report matching the EXACT format from the attachment
   const generateOfficialPlainText = () => {
     let out = `Daily Progress Report\n${formattedDate}\n\n`;
     out += `REMINDERS\n\t${config.remindersText}\n\n\n`;
@@ -162,7 +157,6 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
     return out;
   };
 
-  // Generate Viber / Messenger friendly text with bold formatting and cleaner spacing
   const generateViberText = () => {
     let out = `🏢 *ALPHA PREMIER GROUP*\n📋 *Daily Progress Report — ${formattedDate}*\n\n`;
     out += `📢 *REMINDERS:* ${config.remindersText}\n\n`;
@@ -210,7 +204,6 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
     return out;
   };
 
-  // Sync auto-compiled text to live editor when tasks or config change, unless user manually edited
   useEffect(() => {
     if (!isManuallyEdited) {
       setLiveReportText(generateOfficialPlainText());
@@ -243,7 +236,6 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Action Bar */}
       <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -261,9 +253,7 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
           </p>
         </div>
 
-        {/* View Switcher & Action Buttons */}
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {/* Toggle between Table View & Live Doc Editor */}
           <div className="flex items-center p-1 bg-slate-100 rounded-lg">
             <button
               onClick={() => setActiveViewMode('preview')}
@@ -328,7 +318,6 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
         </div>
       </div>
 
-      {/* Config Drawer (Expandable) */}
       {showConfig && (
         <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 text-xs text-slate-700 space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-slate-200">
@@ -437,7 +426,6 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
         </div>
       )}
 
-      {/* VIEW MODE 1: LIVE DOCUMENT EDITOR (Free-form editing with no limits) */}
       {activeViewMode === 'live-editor' && (
         <div className="bg-white border border-slate-300 rounded-xl shadow-sm p-4 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
@@ -495,10 +483,8 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
         </div>
       )}
 
-      {/* VIEW MODE 2: FORMAL TABLE PREVIEW CONTAINER (Matching Official Historical DPR Format) */}
       {activeViewMode === 'preview' && (
         <div className="bg-white border border-slate-300 rounded-xl shadow-sm p-6 sm:p-10 font-sans print:border-none print:shadow-none print:p-0">
-          {/* Document Header */}
           <div className="border-b border-slate-200 pb-4 mb-6">
             <div className="flex items-start justify-between">
               <div>
@@ -529,7 +515,6 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
             </div>
           </div>
 
-          {/* Section 1: Individual Tasks */}
           <div className="mb-8">
             <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">
               1. INDIVIDUAL TASKS
@@ -548,7 +533,6 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
                 <tbody className="divide-y divide-slate-100">
                   {tasksByMember.map(({ member, tasks: mTasks }) => (
                     <tr key={member.id} className="hover:bg-slate-50/60 align-top">
-                      {/* Person */}
                       <td className="py-3 px-3 font-semibold text-slate-900 whitespace-nowrap bg-slate-50/30">
                         <div>
                           <span>{member.name}</span>
@@ -558,13 +542,11 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
                         </div>
                       </td>
 
-                      {/* Tasks List */}
                       <td className="py-3 px-3">
                         <div className="space-y-2">
                           {mTasks.map((t) => (
                             <div key={t.id} className="text-slate-800">
                               <div className="font-medium">• {t.title}</div>
-                              {/* Listing / Inquiry counts */}
                               {(t.listingsCount || t.inquiriesCount) && (
                                 <div className="text-xs text-amber-700 font-semibold pl-3 font-mono">
                                   {[
@@ -575,7 +557,6 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
                                     .join(', ')}
                                 </div>
                               )}
-                              {/* Sub details */}
                               {t.details && t.details.length > 0 && (
                                 <ul className="pl-4 mt-1 space-y-0.5 text-xs text-slate-600">
                                   {t.details.map((d, dIdx) => (
@@ -590,7 +571,6 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
                         </div>
                       </td>
 
-                      {/* Times */}
                       <td className="py-3 px-3 text-slate-600 font-mono text-xs">
                         {mTasks.map((t) => (
                           <div key={t.id} className="h-6 flex items-center">
@@ -599,7 +579,6 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
                         ))}
                       </td>
 
-                      {/* Statuses */}
                       <td className="py-3 px-3">
                         {mTasks.map((t) => (
                           <div key={t.id} className="h-6 flex items-center">
@@ -624,7 +603,6 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
             </div>
           </div>
 
-          {/* Section 2: Group Tasks */}
           {config.includeGroupTasks && (
             <div className="mb-8">
               <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">
@@ -689,7 +667,6 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
             </div>
           )}
 
-          {/* Section 3: Posting & Joining Timetable */}
           {config.includePostingTimetable && (
             <div className="mb-8">
               <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">
@@ -731,7 +708,6 @@ export const DailyReportGenerator: React.FC<DailyReportGeneratorProps> = ({
             </div>
           )}
 
-          {/* Prepared By Sign-Off */}
           <div className="pt-6 border-t border-slate-200">
             <div className="w-64">
               <div className="text-xs text-slate-500 mb-2">Prepared By:</div>

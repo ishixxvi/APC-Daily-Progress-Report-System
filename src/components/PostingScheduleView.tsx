@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
-import { 
-  Clock, 
-  CheckCircle2, 
-  Circle, 
-  Copy, 
-  Check, 
-  Flame, 
-  Tag, 
-  Share2, 
-  Users, 
-  Building 
+import {
+  Clock,
+  CheckCircle2,
+  Circle,
+  Copy,
+  Check,
+  Flame,
+  Tag,
+  Share2,
+  Users,
+  Building
 } from 'lucide-react';
 import { PostingScheduleSlot, TeamMember } from '../types';
 import { COMMON_HOT_LISTINGS } from '../data/initialData';
@@ -52,7 +52,6 @@ export const PostingScheduleView: React.FC<PostingScheduleViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Overview Card */}
       <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -70,7 +69,6 @@ export const PostingScheduleView: React.FC<PostingScheduleViewProps> = ({
           </p>
         </div>
 
-        {/* Team filter controls */}
         <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0">
           {teams.map((t) => (
             <button
@@ -88,7 +86,6 @@ export const PostingScheduleView: React.FC<PostingScheduleViewProps> = ({
         </div>
       </div>
 
-      {/* Timetable Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {(['WAREHOUSE TEAM', 'COMMERCIAL SPACE TEAM', 'OFFICE SPACE TEAM'] as const).map((tm) => {
           if (selectedTeam !== 'ALL') {
@@ -103,7 +100,6 @@ export const PostingScheduleView: React.FC<PostingScheduleViewProps> = ({
 
           return (
             <div key={tm} className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs flex flex-col">
-              {/* Team Card Header */}
               <div className="p-4 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between">
                 <div>
                   <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
@@ -118,7 +114,6 @@ export const PostingScheduleView: React.FC<PostingScheduleViewProps> = ({
                 </div>
               </div>
 
-              {/* Slots List */}
               <div className="p-3 divide-y divide-slate-100 flex-1">
                 {slots.map((s) => {
                   const isDone = s.status === 'Completed';
@@ -175,7 +170,6 @@ export const PostingScheduleView: React.FC<PostingScheduleViewProps> = ({
         })}
       </div>
 
-      {/* Hot Listings Copy Deck */}
       <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">

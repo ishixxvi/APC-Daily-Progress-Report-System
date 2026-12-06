@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
-import { 
-  Sparkles, 
-  Car, 
-  Building, 
-  CreditCard, 
-  Clock, 
-  HeartHandshake, 
-  Plus, 
-  CheckCircle2, 
-  Users, 
-  MapPin, 
-  Check 
+import {
+  Sparkles,
+  Car,
+  Building,
+  CreditCard,
+  Clock,
+  HeartHandshake,
+  Plus,
+  CheckCircle2,
+  Users,
+  MapPin,
+  Check
 } from 'lucide-react';
 import { CleaningDuty, OcularVisit, TeamMember, TaskStatus } from '../types';
 
@@ -66,7 +66,6 @@ export const OperationsBoard: React.FC<OperationsBoardProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -93,7 +92,6 @@ export const OperationsBoard: React.FC<OperationsBoardProps> = ({
         </button>
       </div>
 
-      {/* New Ocular Modal / Form */}
       {showOcularForm && (
         <form onSubmit={handleCreateOcular} className="bg-slate-50 border border-slate-200 rounded-xl p-5 text-xs text-slate-700 space-y-4 shadow-sm">
           <div className="flex items-center justify-between pb-2 border-b border-slate-200">
@@ -227,9 +225,7 @@ export const OperationsBoard: React.FC<OperationsBoardProps> = ({
         </form>
       )}
 
-      {/* 2-Column Grid: Cleaners Duty & Ocular Visits */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Cleaners Duty Schedule */}
         <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
           <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -299,7 +295,6 @@ export const OperationsBoard: React.FC<OperationsBoardProps> = ({
           </div>
         </div>
 
-        {/* Ocular Site Visits */}
         <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
           <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -371,9 +366,7 @@ export const OperationsBoard: React.FC<OperationsBoardProps> = ({
         </div>
       </div>
 
-      {/* Routine Logistics & Administration Quick Reference */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {/* Banking & Cheques */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
           <div className="flex items-center gap-2 mb-2 pb-2 border-b border-slate-100">
             <CreditCard className="w-4 h-4 text-emerald-600" />
@@ -391,7 +384,6 @@ export const OperationsBoard: React.FC<OperationsBoardProps> = ({
           </ul>
         </div>
 
-        {/* DTR & Payroll Cross-Check */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
           <div className="flex items-center gap-2 mb-2 pb-2 border-b border-slate-100">
             <Clock className="w-4 h-4 text-blue-600" />
@@ -409,7 +401,6 @@ export const OperationsBoard: React.FC<OperationsBoardProps> = ({
           </ul>
         </div>
 
-        {/* Safe Space to Share & Morale */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
           <div className="flex items-center gap-2 mb-2 pb-2 border-b border-slate-100">
             <HeartHandshake className="w-4 h-4 text-rose-600" />

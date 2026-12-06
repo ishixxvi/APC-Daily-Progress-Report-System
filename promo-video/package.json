@@ -1,0 +1,24 @@
+{
+  "name": "apg-dpr-promo-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion promotional and walkthrough video for the APG Daily Progress Report System",
+  "scripts": {
+    "studio": "remotion studio --port=3100",
+    "render": "remotion render src/index.ts APGDailyProgressPromo out/APG-Daily-Progress-Report-Promo.mp4 --codec=h264 --crf=22 --pixel-format=yuv420p",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/google-fonts": "^4.0.0",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.0"
+  }
+}

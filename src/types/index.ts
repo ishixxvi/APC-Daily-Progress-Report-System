@@ -3,21 +3,21 @@ export type TaskStatus = 'In progress' | 'Blocked' | 'Completed';
 export type InternStatus = 'Active' | 'Completed';
 
 export interface InternProfile {
-  employee_no: string;   // Primary Unique Key (e.g., "104", "89")
-  full_name: string;     // Formal full name for document headers (e.g., "Kizziah Ishi De Guerto")
-  display_name: string;  // Short name / nickname for tables & pickers (e.g., "ISHI")
-  role: string;          // Role / Position subtitle for Turnover header (e.g., "IT / Marketing Associate")
-  status: InternStatus;  // "Active" | "Completed"
-  user_id?: string;      // Optional original .apbackup ID (e.g., "APG-2026-104")
+  employee_no: string;
+  full_name: string;
+  display_name: string;
+  role: string;
+  status: InternStatus;
+  user_id?: string;
   source?: 'apbackup' | 'legacy' | 'custom';
 }
 
 export interface TaskRecord {
   id: string;
   year: number;
-  month: number; // 1 to 12
-  day: number;   // 1 to 31
-  date: string;  // YYYY-MM-DD
+  month: number;
+  day: number;
+  date: string;
   assignedPerson: string;
   employeeNo?: string;
   task: string;
@@ -39,10 +39,9 @@ export interface MonthSummary {
   totalListings: number;
 }
 
-// Backward-compatible types for modular system extensions
 export type Department = 'Marketing' | 'IT' | 'Admin & HR' | 'Operations' | 'Executive';
 
-export type TaskCategory = 
+export type TaskCategory =
   | 'Listings & Inquiries'
   | 'Social Media Posting'
   | 'Drive & Catalog'
@@ -126,7 +125,7 @@ export interface DailyReportConfig {
 
 export interface TurnoverSubDetail {
   id: string;
-  label: string; // e.g., "Reference Link", "Account/System Details", "Notes"
+  label: string;
   value: string;
 }
 
@@ -138,12 +137,11 @@ export interface TurnoverRow {
 }
 
 export interface InternTurnoverDocument {
-  internKey: string;   // Normalized uppercase intern identifier (e.g., "ISHI")
-  employeeNo?: string; // Linked Primary Unique Key (e.g., "104")
-  fullName: string;    // Editable full name on Line 1 of merged header
-  role: string;        // Editable role/position on Line 2 of merged header
+  internKey: string;
+  employeeNo?: string;
+  fullName: string;
+  role: string;
   rows: TurnoverRow[];
-  updatedAt: string;   // ISO timestamp of last manual save
+  updatedAt: string;
   isSavedDraft: boolean;
 }
-

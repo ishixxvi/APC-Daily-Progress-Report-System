@@ -1,11 +1,6 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/*
- * Scoped module styles for the Alpha Premier Group Daily Progress Report.
- * All rules are scoped to `.apg-dpr-root` inside Tailwind v4 layers so mounting
- * inside a centralized parent portal never leaks global `body`, `*`, or `table` overrides.
- */
 @layer base {
   .apg-dpr-root {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -53,7 +48,7 @@
 }
 
 @layer components {
-  /* Subtle gold diagonal sheen for dark executive bars */
+
   .apg-dpr-root .bg-obsidian-luxury {
     background-color: #101115;
     background-image:

@@ -1,15 +1,15 @@
 import React from 'react';
 import { TeamMember } from '../types';
-import { 
-  Building2, 
-  Calendar, 
-  CheckSquare, 
-  FileText, 
-  Clock, 
-  Sparkles, 
-  BarChart3, 
-  Briefcase, 
-  Plus, 
+import {
+  Building2,
+  Calendar,
+  CheckSquare,
+  FileText,
+  Clock,
+  Sparkles,
+  BarChart3,
+  Briefcase,
+  Plus,
   UserCheck
 } from 'lucide-react';
 
@@ -38,10 +38,8 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   return (
     <header className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-      {/* Top Main Navigation Bar conforming to Top Bar Contract */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-6">
-          {/* Zone 1: Single text wordmark/brand element */}
           <div className="flex items-center gap-3 shrink-0">
             <div className="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center text-amber-400 font-bold text-lg shadow-xs">
               <Building2 className="w-5 h-5 text-amber-400" />
@@ -56,7 +54,6 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </div>
 
-          {/* Zone 2: Navigation Links (Single-line, concise) */}
           <nav className="hidden md:flex items-center gap-1 text-sm font-medium">
             <button
               onClick={() => setActiveTab('tracker')}
@@ -119,7 +116,6 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
           </nav>
 
-          {/* Zone 3: Primary Action & User Selector */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               onClick={onOpenPitchModal}
@@ -142,10 +138,8 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Sub-bar: Date Picker, Quick User Switcher, and Mobile Tab Navigation */}
       <div className="bg-slate-50 border-t border-slate-100 px-4 sm:px-6 lg:px-8 py-2">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          {/* Date Selector */}
           <div className="flex items-center gap-2">
             <span className="text-xs text-slate-500 font-medium flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5 text-slate-400" />
@@ -160,7 +154,6 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="text-xs text-slate-400 hidden lg:inline">· Alpha Premier Realty Brokerage Hub</span>
           </div>
 
-          {/* Logged in as / Quick Member Switcher */}
           <div className="flex items-center gap-2">
             <span className="text-xs text-slate-500 font-medium flex items-center gap-1">
               <UserCheck className="w-3.5 h-3.5 text-slate-400" />
@@ -206,7 +199,6 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Mobile Tabs */}
         <div className="md:hidden flex items-center justify-between gap-1 mt-2 overflow-x-auto pb-1 pt-1 border-t border-slate-200/60">
           {[
             { id: 'tracker', label: 'Tasks', icon: CheckSquare },

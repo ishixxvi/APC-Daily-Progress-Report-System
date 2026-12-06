@@ -66,9 +66,6 @@ function makeUid(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
-/**
- * Splits a single line containing optional `**bold**` markers into typed runs.
- */
 function parseBoldSegments(line: string): TextSegment[] {
   if (!line) return [];
   const segments: TextSegment[] = [];
@@ -92,16 +89,10 @@ function parseBoldSegments(line: string): TextSegment[] {
   return segments;
 }
 
-/**
- * Strips `**bold**` markers for plain-text measurement / fallback.
- */
 function stripBoldMarkup(text: string): string {
   return text.replace(/\*\*(.+?)\*\*/g, '$1');
 }
 
-/**
- * Safely populates a contentEditable element using DOM nodes only (no raw HTML injection).
- */
 function hydrateEditableElement(el: HTMLDivElement, value: string): void {
   el.replaceChildren();
   if (!value) return;
@@ -124,9 +115,6 @@ function hydrateEditableElement(el: HTMLDivElement, value: string): void {
   });
 }
 
-/**
- * Serializes a contentEditable element back into clean plain text with `**bold**` markers.
- */
 function serializeEditableElement(root: HTMLDivElement): string {
   const plainCheck = (root.textContent || '').replace(/\u200B/g, '');
   if (!plainCheck.trim() && !plainCheck.includes('\n')) {
@@ -172,7 +160,6 @@ function serializeEditableElement(root: HTMLDivElement): string {
       const tag = el.tagName;
 
       if (tag === 'BR') {
-        // Ignore a single browser-inserted trailing sentinel <br> at the end of root
         const isTrailingSentinel = isRoot && idx === children.length - 1;
         if (!isTrailingSentinel) {
           pushLine();
@@ -220,10 +207,6 @@ function serializeEditableElement(root: HTMLDivElement): string {
     .join('\n');
 }
 
-/**
- * Merges any legacy saved `subDetails` into the single clean `jobTask` text box
- * so previously saved turnover drafts migrate seamlessly with zero data loss.
- */
 function normalizeRow(row: TurnoverRow): TurnoverRow {
   const filledDetails = (row.subDetails || []).filter(
     (sd) => sd.label.trim() && sd.value.trim()
@@ -246,13 +229,6 @@ function normalizeRow(row: TurnoverRow): TurnoverRow {
   };
 }
 
-/**
- * Clean, auto-expanding rich-text box for JOB TASKS cells.
- * - Justified alignment (`text-justify`) with zero scrollbars and no manual resize.
- * - Supports pressing Enter for links, credentials, or notes right inside the cell.
- * - Supports bold formatting via Ctrl/Cmd+B or a quiet `B` button shown only while focused.
- * - Sanitizes pasted input to plain text to keep formatting crisp.
- */
 interface RichJobTaskEditorProps {
   value: string;
   onChange: (value: string) => void;
@@ -271,7 +247,6 @@ const RichJobTaskEditor: React.FC<RichJobTaskEditorProps> = ({
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const [isBoldActive, setIsBoldActive] = useState<boolean>(false);
 
-  // Sync external updates (e.g., intern switch or Re-compile) without disrupting cursor while typing
   useLayoutEffect(() => {
     const el = editorRef.current;
     if (!el || isFocusedRef.current) return;
@@ -332,7 +307,7 @@ const RichJobTaskEditor: React.FC<RichJobTaskEditorProps> = ({
         <button
           type="button"
           onMouseDown={(e) => {
-            e.preventDefault(); // Keep current text selection highlighted
+            e.preventDefault();
             handleToggleBold();
           }}
           title="Bold selected text (Ctrl+B)"
@@ -380,9 +355,6 @@ const RichJobTaskEditor: React.FC<RichJobTaskEditorProps> = ({
   );
 };
 
-/**
- * Auto-expanding centered textarea for the TURNOVER recipient column.
- */
 interface CenteredAutoGrowProps {
   value: string;
   onChange: (value: string) => void;
@@ -469,11 +441,6 @@ function buildInternFilePrefix(
   return empNo ? `${empNo}-${safeName}` : safeName;
 }
 
-/**
- * Computes exact wrapped visual lines for a rich-text (`**bold**`-aware) paragraph block
- * inside a jsPDF table cell so BOTH cell height calculation (for strict page breaks) and
- * justified rendering share the exact same layout metrics.
- */
 interface PdfWordToken {
   text: string;
   bold: boolean;
@@ -719,7 +686,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
     return undefined;
   };
 
-  // Current editable working document for the selected intern
   const [fullName, setFullName] = useState<string>('');
   const [role, setRole] = useState<string>('');
   const [rows, setRows] = useState<TurnoverRow[]>([]);
@@ -728,7 +694,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
   const [confirmRecompile, setConfirmRecompile] = useState<boolean>(false);
   const [isExporting, setIsExporting] = useState<'docx' | 'pdf' | null>(null);
 
-  // Close modal on Escape key press
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -740,7 +705,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  // On-demand query: fetch only the currently selected intern's historical logs (filtered by employeeNo) when Intern Turnover is open
   const compiledMeta = useMemo(() => {
     if (!isOpen || !selectedIntern) return null;
     const internLogs = queryTasksByInternHistory(
@@ -751,7 +715,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
     return compileInternTurnover(selectedIntern, sourceLogs, internDirectory);
   }, [isOpen, selectedIntern, selectedProfile, tasks, internDirectory]);
 
-  // Sync storage on open and load saved draft (or auto-compiled rows) for the selected intern
   useEffect(() => {
     if (!isOpen) return;
 
@@ -818,7 +781,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
     setSaveFeedback(null);
   };
 
-  // Row mutations
   const handleUpdateJobTask = (rowId: string, value: string) => {
     setRows((prev) => prev.map((r) => (r.id === rowId ? { ...r, jobTask: value } : r)));
     markDirty();
@@ -844,7 +806,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
     markDirty();
   };
 
-  // Persist customized turnover per-intern (keyed by employeeNo) so concurrent saves never overwrite each other
   const handleSaveTurnover = () => {
     if (!selectedIntern) return;
     const cleanRows: TurnoverRow[] = rows.map((r) => ({
@@ -879,7 +840,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
     }
   };
 
-  // Re-compile fresh from on-demand historical logs for this intern
   const handleRecompileFromLogs = () => {
     if (!selectedIntern) return;
     const internLogs = queryTasksByInternHistory(
@@ -896,8 +856,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
     setSaveFeedback('Re-compiled from historical logs — click Save Turnover to store');
   };
 
-  // Export clean formal 2-column Word Document (.docx)
-  // Left column: Justified with bold support | Right column: Horizontally & vertically centered
   const handleDownloadDocx = async () => {
     if (!selectedIntern) return;
     setIsExporting('docx');
@@ -919,7 +877,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
       };
       const cellMargins = { top: 150, bottom: 150, left: 200, right: 200 };
 
-      // Single Page-1 Top Title Box (Bold Name + Bold Role — NOT repeated on Page 2+)
       const headerTitleTable = new Table({
         width: { size: 100, type: WidthType.PERCENTAGE },
         rows: [
@@ -971,7 +928,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
         ],
       });
 
-      // Row 2: 2-Column Header (50% JOB TASKS | 50% TURNOVER)
       const columnHeaderRow = new TableRow({
         tableHeader: true,
         children: [
@@ -1020,7 +976,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
         ],
       });
 
-      // Body rows
       const dataRows = rows.map((row) => {
         const rawLines = (row.jobTask || '').split(/\r?\n/);
         const leftParagraphs: Paragraph[] = rawLines.map((line, idx) => {
@@ -1056,7 +1011,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
           );
         }
 
-        // Right column: Horizontally & vertically centered (never exports placeholder)
         const rightLines = (row.turnoverTo || '').trim()
           ? row.turnoverTo.trim().split(/\r?\n/)
           : [''];
@@ -1164,10 +1118,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
     }
   };
 
-  // Export crisp Printable PDF (.pdf)
-  // - Merged [Intern Name] & [Role] rendered ONCE on Page 1 only
-  // - Repeats ONLY JOB TASKS | TURNOVER header on Page 2+
-  // - Strict rowPageBreak: 'avoid' + exact precomputed heights prevent mid-row cuts & border overflow
   const handleDownloadPdf = () => {
     if (!selectedIntern) return;
     setIsExporting('pdf');
@@ -1182,7 +1132,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
       const tableWidth = pageWidth - marginX * 2;
       const colWidth = tableWidth / 2;
 
-      // Top company heading (Page 1 only)
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
       doc.setTextColor(138, 101, 12);
@@ -1193,7 +1142,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
       doc.setTextColor(0, 0, 0);
       doc.text('INTERN TURNOVER DOCUMENT', pageWidth / 2, 58, { align: 'center' });
 
-      // Single Page-1 Merged [Intern Name] & [Role] Title Box (NOT inside repeating thead)
       const titleBoxY = 72;
       const titleBoxHeight = 46;
       doc.setFillColor(251, 248, 238);
@@ -1211,7 +1159,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
       doc.setTextColor(35, 35, 35);
       doc.text(displayRole, pageWidth / 2, titleBoxY + 35, { align: 'center' });
 
-      // Pre-compute exact visual wrapped lines & pixel-accurate row heights for every task
       const padX = 11;
       const padTop = 10;
       const padBottom = 11;
@@ -1230,7 +1177,7 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
       });
 
       const tableBody = rows.map((row) => [
-        '', // Drawn manually from precomputedLayouts with exact justified rich-text metrics
+        '',
         (row.turnoverTo || '').trim(),
       ]);
 
@@ -1332,10 +1279,8 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
     >
       <div className="rounded-[16px] border border-[#E5B85C]/45 bg-[#1B1C20] p-[3px] shadow-[0_24px_64px_rgba(0,0,0,0.75)] max-w-5xl w-full text-zinc-100">
         <div className="bg-[#141416] rounded-[13px] overflow-hidden flex flex-col max-h-[96dvh] sm:max-h-[94vh]">
-          {/* Gold Top Hairline */}
           <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#E5B85C] to-[#8A640D] shrink-0" />
 
-          {/* Compact Modal Header Bar (Matching Weekly School Report) */}
           <div className="px-3 sm:px-4 py-2 bg-[#0F1013] border-b border-[#E5B85C]/45 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2 min-w-0">
               <div className="w-6 h-6 rounded-md bg-gradient-to-br from-[#F7E192] to-[#C29720] text-zinc-950 flex items-center justify-center shrink-0">
@@ -1359,13 +1304,10 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
             </button>
           </div>
 
-          {/* Modal Body */}
           <div className="px-2.5 sm:px-4 py-2 flex flex-col gap-1.5 text-xs overflow-hidden flex-1">
-            {/* Unified Compact Top Controls + Integrated Slim Single-Line Sub-Header */}
             <div className="relative z-20 bg-[#1B1C20] border border-[#2A2B30] rounded-xl px-2.5 py-2 space-y-1.5 shrink-0">
               <div className="flex flex-col md:flex-row md:flex-wrap items-stretch md:items-end justify-between gap-1.5 sm:gap-2">
                 <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-end gap-1.5 sm:gap-2 flex-1 min-w-0">
-                  {/* Intern Name Selector (Searchable & Browseable Active Interns Dropdown) */}
                   <div
                     ref={internDropdownRef}
                     className="relative w-full sm:flex-1 sm:min-w-[200px] sm:max-w-xs space-y-0.5"
@@ -1516,7 +1458,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                     )}
                   </div>
 
-                  {/* Gold Re-compile from Logs Button (with inline confirmation if edits/draft exist) */}
                   <div className="flex items-center gap-2 shrink-0">
                     {confirmRecompile ? (
                       <div className="w-full sm:w-auto h-7 flex flex-wrap items-center justify-between sm:justify-start gap-2 px-2 py-0.5 rounded-md bg-[#141416] border border-[#E5B85C]/45">
@@ -1561,7 +1502,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                   </div>
                 </div>
 
-                {/* Subtle Status Info (Date Range, Logs Scanned, Saved / Unsaved Indicator) */}
                 {compiledMeta && (
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-zinc-400 tabular-nums pb-0.5">
                     <span className="font-semibold text-zinc-200">{compiledMeta.dateRangeLabel}</span>
@@ -1585,7 +1525,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                 )}
               </div>
 
-              {/* Integrated Slim Single-Line Sub-Header: Editable Full Name, Role Badge & Employee No. */}
               {selectedIntern && (
                 <div className="pt-1.5 border-t border-[#2A2B30]/90 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px]">
                   <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
@@ -1629,22 +1568,18 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
               )}
             </div>
 
-            {/* Confirmation / Action Feedback Strip */}
             {saveFeedback && (
               <div className="bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 px-3 py-1 rounded-lg text-center font-semibold shrink-0">
                 ✓ {saveFeedback}
               </div>
             )}
 
-            {/* Scrollable Clean 2-Column Document Body */}
             <div className="border border-[#2A2B30] rounded-xl overflow-hidden flex-1 flex flex-col min-h-[180px] bg-[#101114]">
               <div className="overflow-y-auto overflow-x-auto flex-1 p-2 sm:p-3.5">
                 {selectedIntern ? (
                   <div className="space-y-2.5">
-                    {/* Clean Formal Obsidian & Gold Handover Sheet */}
                     <div>
 
-                      {/* Mobile Stacked Formal Handover Sheet (< sm) */}
                       <div className="sm:hidden border border-[#2A2B30] divide-y divide-[#2A2B30] bg-[#141416]">
                         {rows.length > 0 ? (
                           rows.map((row, rowIndex) => (
@@ -1695,14 +1630,12 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                         )}
                       </div>
 
-                      {/* Desktop & Tablet Formal 2-Column Handover Table (>= sm) */}
                       <table className="hidden sm:table w-full border-collapse border border-[#2A2B30] table-fixed">
                         <colgroup>
                           <col className="w-1/2" />
                           <col className="w-1/2" />
                         </colgroup>
                         <thead>
-                          {/* Column Headers Row */}
                           <tr>
                             <th className="w-1/2 border border-[#2A2B30] bg-[#0F1013] px-4 py-2.5 text-center font-tech text-xs font-bold tracking-wider uppercase text-[#E5B85C]">
                               JOB TASKS
@@ -1719,7 +1652,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                               key={row.id}
                               className="group break-inside-avoid [page-break-inside:avoid]"
                             >
-                              {/* Left Column (50%): Single Clean Justified Editable Box */}
                               <td className="border border-[#2A2B30] px-4 py-3.5 sm:px-5 sm:py-4 align-top bg-[#141416]">
                                 <RichJobTaskEditor
                                   value={row.jobTask}
@@ -1729,7 +1661,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                                 />
                               </td>
 
-                              {/* Right Column (50%): Horizontally & Vertically Centered Name + Hover Delete */}
                               <td className="border border-[#2A2B30] px-5 py-3.5 sm:px-6 sm:py-4 align-middle text-center bg-[#141416] relative">
                                 <CenteredAutoGrow
                                   value={row.turnoverTo}
@@ -1767,7 +1698,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
                       </table>
                     </div>
 
-                    {/* Minimal Row Controls */}
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                       <button
                         type="button"
@@ -1795,7 +1725,6 @@ export const InternTurnoverView: React.FC<InternTurnoverViewProps> = ({
               </div>
             </div>
 
-            {/* Modal Footer Bar (Matching Weekly School Report) */}
             <div className="pt-2 border-t border-[#2A2B30] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 shrink-0">
               <span className="text-[11px] text-zinc-400 truncate">
                 <strong className="text-zinc-100">{selectedIntern || '—'}</strong> •{' '}

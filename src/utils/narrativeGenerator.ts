@@ -1,8 +1,5 @@
 import { TaskRecord } from '../types';
 
-/**
- * Format an intern's logged tasks for a single day into a clean editable bullet list.
- */
 export function formatTasksAsBullets(dayTasks: TaskRecord[]): string {
   if (!dayTasks || dayTasks.length === 0) return '';
 
@@ -42,9 +39,6 @@ interface ParsedBulletGroup {
   subItems: string[];
 }
 
-/**
- * Parse raw editable text (bullets, dashed lines, or plain lines) into grouped tasks.
- */
 function parseBulletText(rawText: string): ParsedBulletGroup[] {
   const rawLines = rawText
     .split('\n')
@@ -72,9 +66,6 @@ function parseBulletText(rawText: string): ParsedBulletGroup[] {
   return groups;
 }
 
-/**
- * Join a list of items cleanly in formal English ("A, B, and C").
- */
 function joinNaturalList(items: string[]): string {
   if (items.length === 0) return '';
   if (items.length === 1) return items[0];
@@ -82,9 +73,6 @@ function joinNaturalList(items: string[]): string {
   return `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`;
 }
 
-/**
- * Format a clean, natural metric string like "3 listings and 2 inquiries" or "2 inquiries".
- */
 function formatMetricNoteNatural(metricNote: string): string {
   const parts = metricNote
     .split(',')
@@ -93,12 +81,7 @@ function formatMetricNoteNatural(metricNote: string): string {
   return joinNaturalList(parts);
 }
 
-/**
- * Canonical casing dictionary for organizations, platforms, acronyms, places,
- * calendar terms, and standard real-estate/office abbreviations.
- */
 const PROPER_NOUN_PATTERNS: Array<[RegExp, string]> = [
-  // Organizations & Brands
   [/\balpha premier group of companies\b/gi, 'Alpha Premier Group of Companies'],
   [/\balpha premier group\b/gi, 'Alpha Premier Group'],
   [/\bpresello\b/gi, 'Presello'],
@@ -106,7 +89,6 @@ const PROPER_NOUN_PATTERNS: Array<[RegExp, string]> = [
   [/\bvirtual office\b/gi, 'Virtual Office'],
   [/\bmental health awareness\b/gi, 'Mental Health Awareness'],
 
-  // Platforms & Software Tools
   [/\bg[\s-]?drive\b/gi, 'Google Drive'],
   [/\bgoogle drive\b/gi, 'Google Drive'],
   [/\bgoogle sheets?\b/gi, 'Google Sheets'],
@@ -135,7 +117,6 @@ const PROPER_NOUN_PATTERNS: Array<[RegExp, string]> = [
   [/\bphotoshop\b/gi, 'Photoshop'],
   [/\bfigma\b/gi, 'Figma'],
 
-  // Acronyms & Standard Codes
   [/\bdtr['’]?s\b/gi, 'DTRs'],
   [/\bdtr\b/gi, 'DTR'],
   [/\bid['’]?s\b/gi, 'IDs'],
@@ -152,7 +133,6 @@ const PROPER_NOUN_PATTERNS: Array<[RegExp, string]> = [
   [/\bbgc\b/gi, 'BGC'],
   [/\b(b[1-6])\b/gi, (_m: string, code: string) => code.toUpperCase()] as unknown as [RegExp, string],
 
-  // Places & Philippine Cities
   [/\bmetro manila\b/gi, 'Metro Manila'],
   [/\bquezon city\b/gi, 'Quezon City'],
   [/\bsan juan\b/gi, 'San Juan'],
@@ -180,7 +160,6 @@ const PROPER_NOUN_PATTERNS: Array<[RegExp, string]> = [
   [/\bdavao\b/gi, 'Davao'],
   [/\bphilippines\b/gi, 'Philippines'],
 
-  // Months & Days
   [/\bjanuary\b/gi, 'January'],
   [/\bfebruary\b/gi, 'February'],
   [/\bmarch\b/gi, 'March'],
@@ -203,15 +182,10 @@ const PROPER_NOUN_PATTERNS: Array<[RegExp, string]> = [
   [/\bsanta\b/gi, 'Santa'],
 ];
 
-/**
- * Fix common typos, shorthand, and Taglish/casual Filipino office terms into clean formal English.
- */
 const TYPO_AND_TAGLISH_REPLACEMENTS: Array<[RegExp, string]> = [
-  // Quotes & punctuation cleanup
   [/[‘’]/g, "'"],
   [/[“”]/g, '"'],
 
-  // Common typos
   [/\boccular\b/gi, 'ocular'],
   [/\bb-?day\b/gi, 'birthday'],
   [/\bboard room\b/gi, 'boardroom'],
@@ -240,7 +214,6 @@ const TYPO_AND_TAGLISH_REPLACEMENTS: Array<[RegExp, string]> = [
   [/\bsystems pdf\b/gi, "system's PDF"],
   [/\bstarting to (\d+(?:st|nd|rd|th)) to this day\b/gi, 'from the $1 to the present'],
 
-  // Shorthand & Filipino office terms -> formal English
   [/\bgc['’]?s\b/gi, 'group chats'],
   [/\bgcs\b/gi, 'group chats'],
   [/\bgc\b/gi, 'group chat'],
@@ -261,7 +234,6 @@ const TYPO_AND_TAGLISH_REPLACEMENTS: Array<[RegExp, string]> = [
   [/\bthrow (?:the )?(?:garbage|trash)\b/gi, 'disposed of office waste'],
   [/\b(?:garbage|trash)\b/gi, 'office waste'],
 
-  // Taglish verb prefixes & casual Filipino phrases -> formal past-tense English
   [/\bnag-?post(?:ing)?\b/gi, 'posted'],
   [/\bnag-?linis\b/gi, 'cleaned'],
   [/\bnag-?ayos\b/gi, 'organized'],
@@ -304,21 +276,13 @@ const TYPO_AND_TAGLISH_REPLACEMENTS: Array<[RegExp, string]> = [
   [/\bpo\b/gi, ''],
 ];
 
-/**
- * Normalize casing (eliminates ALL CAPS / random Title Case), fix typos & Taglish,
- * and restore proper capitalization for names, honorifics, organizations, platforms, and places.
- */
 function normalizeInlinePhrase(raw: string): string {
-  // Step 1: Lowercase everything to erase accidental ALL CAPS or inconsistent capitalization
   let text = raw.replace(/\s+/g, ' ').trim().toLowerCase();
 
-  // Step 2: Apply typo, shorthand, and Taglish replacements
   for (const [pattern, replacement] of TYPO_AND_TAGLISH_REPLACEMENTS) {
     text = text.replace(pattern, replacement);
   }
 
-  // Step 3: Normalize honorifics + automatically capitalize the person's name right after
-  // Matches "sir mark", "sr deign", "maam bea", "mam bianca", "ma'am jean"
   text = text.replace(
     /\b(sr\.?|sir)\s+([a-z][a-z'’-]*)/gi,
     (_m, _hon, name: string) => `Sir ${name.charAt(0).toUpperCase()}${name.slice(1)}`
@@ -327,26 +291,21 @@ function normalizeInlinePhrase(raw: string): string {
     /\b(ma['’]?am|mam)\s+([a-z][a-z'’-]*)/gi,
     (_m, _hon, name: string) => `Ma'am ${name.charAt(0).toUpperCase()}${name.slice(1)}`
   );
-  // Standalone "ma'am" / "mam" / "maam" without a trailing name
   text = text.replace(/\b(?:ma['’]?am|mam)\b/gi, "Ma'am");
 
-  // Standard titles (Mr., Ms., Mrs., Dr., Engr., Atty.) + name
   text = text.replace(
     /\b(mr|ms|mrs|dr|engr|atty)\.?\s+([a-z][a-z'’-]*)/gi,
     (_m, title: string, name: string) =>
       `${title.charAt(0).toUpperCase()}${title.slice(1).toLowerCase()}. ${name.charAt(0).toUpperCase()}${name.slice(1)}`
   );
 
-  // Account handles ending in "alpha" (e.g., "khristelle alpha" -> "Khristelle Alpha")
   text = text.replace(
     /\b([a-z]+)\s+alpha\b/gi,
     (_m, first: string) => `${first.charAt(0).toUpperCase()}${first.slice(1).toLowerCase()} Alpha`
   );
 
-  // Group numbers (e.g., "group 1" -> "Group 1")
   text = text.replace(/\bgroup\s+(\d+)\b/gi, 'Group $1');
 
-  // Step 4: Restore canonical capitalization for platforms, acronyms, organizations, places, months, days
   for (const [pattern, replacement] of PROPER_NOUN_PATTERNS) {
     if (typeof replacement === 'function') {
       text = text.replace(pattern, replacement as unknown as (sub: string, ...args: string[]) => string);
@@ -355,19 +314,13 @@ function normalizeInlinePhrase(raw: string): string {
     }
   }
 
-  // Capitalize standalone pronoun "I"
   text = text.replace(/\bi\b/g, 'I');
   text = text.replace(/\bi'([a-z]+)\b/gi, (_m, suffix: string) => `I'${suffix.toLowerCase()}`);
 
-  // Clean up whitespace
   text = text.replace(/\s+/g, ' ').trim();
   return text;
 }
 
-/**
- * Comprehensive verb-to-past-tense map for converting base/present/gerund task verbs
- * into crisp, formal academic past-tense English.
- */
 const VERB_TO_PAST: Record<string, string> = {
   look: 'searched',
   looking: 'searched',
@@ -554,22 +507,15 @@ const VERB_TO_PAST: Record<string, string> = {
   successfully: 'successfully',
 };
 
-/**
- * Transform an individual bullet group into a polished formal past-tense English clause.
- * Intentionally generalizes Posting / Drive locations (no individual property addresses)
- * while preserving specific Listing and Inquiry counts whenever present.
- */
 function toFormalPastClause(group: ParsedBulletGroup): string {
   const raw = group.main.replace(/\.$/, '').trim();
 
-  // Extract optional parenthetical metrics ONLY when they describe listings/inquiries
   const metricMatch = raw.match(/\(([^)]*(?:listing|inquir)[^)]*)\)\s*$/i);
   const metricNote = metricMatch ? formatMetricNoteNatural(metricMatch[1].trim()) : '';
   const coreRaw = metricMatch ? raw.slice(0, metricMatch.index).trim() : raw;
   const normalized = normalizeInlinePhrase(coreRaw);
   const lower = normalized.toLowerCase();
 
-  // 1. Look for listings and inquiries (preserve exact counts)
   if (lower.includes('listing') && lower.includes('inquir')) {
     const base = 'searched for property listings and monitored client inquiries';
     return metricNote ? `${base}, successfully recording ${metricNote}` : base;
@@ -591,12 +537,10 @@ function toFormalPastClause(group: ParsedBulletGroup): string {
     return metricNote ? `${base}, successfully recording ${metricNote}` : base;
   }
 
-  // 2. Internship recruitment postings
   if (lower.includes('lf intern') || lower.includes('intern hiring')) {
     return 'created and published internship recruitment postings across online platforms';
   }
 
-  // 3. Facebook Page Album maintenance & posting (generalized, no individual addresses)
   if (lower.includes('facebook page album')) {
     if (lower.includes('delet') || lower.includes('sold')) {
       return 'updated the company Facebook Page album by removing sold property listings';
@@ -604,7 +548,6 @@ function toFormalPastClause(group: ParsedBulletGroup): string {
     return 'created, published, and shared property postings on the company Facebook Page album';
   }
 
-  // 4. Posting / social media listings — ALWAYS generalize (do NOT list individual property addresses)
   if (
     lower === 'posting' ||
     lower === 'postings' ||
@@ -616,14 +559,12 @@ function toFormalPastClause(group: ParsedBulletGroup): string {
     return metricNote ? `${base}, successfully recording ${metricNote}` : base;
   }
 
-  // 5. Added to Drive / Google Drive uploads — generalize property locations
   if (lower.includes('google drive') || lower.includes('upload')) {
     const base =
       'organized and uploaded property listing files and visual assets to the company Google Drive repository';
     return metricNote ? `${base}, recording ${metricNote}` : base;
   }
 
-  // 6. Follow-up shorthand ("Up viber concerns", "Up messenger concerns", "Up the daily progress")
   if (/^up\s+viber\s+concerns?$/i.test(normalized)) {
     return 'followed up on pending client concerns via Viber';
   }
@@ -634,7 +575,6 @@ function toFormalPastClause(group: ParsedBulletGroup): string {
     return 'updated and monitored the daily progress report';
   }
 
-  // 7. Replying / Client Group Chats / Viber / Messenger communication
   if (
     lower.includes('reply') ||
     lower.includes('group chat') ||
@@ -650,7 +590,6 @@ function toFormalPastClause(group: ParsedBulletGroup): string {
     return metricNote ? `${base}, successfully recording ${metricNote}` : base;
   }
 
-  // 8. Property ocular inspections
   if (lower === 'ocular' || lower === 'ocular inspection') {
     return 'assisted with scheduled property ocular inspections';
   }
@@ -658,7 +597,6 @@ function toFormalPastClause(group: ParsedBulletGroup): string {
     return 'updated documentation and assisted with property ocular inspection activities';
   }
 
-  // 9. Meetings & briefings
   if (lower.includes('meeting') || lower.includes('briefing') || lower.includes('huddle')) {
     const cleanedTopic = normalized
       .replace(/^(?:attended|attending|joined|joining)\s+(?:a\s+|the\s+)?/i, '')
@@ -672,22 +610,18 @@ function toFormalPastClause(group: ParsedBulletGroup): string {
     return `participated in a team meeting regarding ${cleanedTopic}`;
   }
 
-  // 10. Cleaner's duty / office cleaning
   if (lower === "cleaner's duty" || lower === 'cleaners duty') {
     return 'performed assigned office cleanliness and workspace organization duties';
   }
 
-  // 11. Virtual Office
   if (lower === 'virtual office') {
     return 'handled virtual office administrative and listing support tasks';
   }
 
-  // 12. Excuse letter preparation
   if (/^make\s+an?\s+excuse\s+letter$/i.test(normalized)) {
     return 'prepared an official excuse letter';
   }
 
-  // 13. Cross-check / double-check multi-word verb openings
   if (/^cross[\s-]check\b/i.test(normalized)) {
     const rest = normalized.replace(/^cross[\s-]check(?:ed|ing)?\s*/i, '');
     return `cross-checked ${rest}`;
@@ -697,7 +631,6 @@ function toFormalPastClause(group: ParsedBulletGroup): string {
     return `double-checked ${rest}`;
   }
 
-  // 14. Handle "Sir/Ma'am X taught me..." or "Sir/Ma'am X ask me..."
   if (/^(?:Sir|Ma'am)\s+[A-Z][a-z'’-]*\s+taught\s+me\s+/i.test(normalized)) {
     const match = normalized.match(/^((?:Sir|Ma'am)\s+[A-Z][a-z'’-]*)\s+taught\s+me\s+(.+)$/i);
     if (match) {
@@ -723,7 +656,6 @@ function toFormalPastClause(group: ParsedBulletGroup): string {
     }
   }
 
-  // 15. Handle "helped <person> <base-verb>..." -> "assisted <person> in <gerund>..."
   const helpVerbMatch = normalized.match(
     /^(?:help|helped|helping|assist|assisted|assisting)\s+((?:Sir|Ma'am)\s+[A-Z][a-z'’-]*|my\s+fellow\s+interns?|fellow\s+interns?)\s+(print|find|throw|organize|sort|clean|prepare|edit|fix|move|encode|scan)\b(.*)$/i
   );
@@ -748,7 +680,6 @@ function toFormalPastClause(group: ParsedBulletGroup): string {
     return `assisted ${person} in ${gerundMap[baseVerb] || `${baseVerb}ing`}${rest}`;
   }
 
-  // 16. Generic smooth past-tense conversion
   const firstWordMatch = normalized.match(/^([A-Za-z'-]+)\b(.*)$/);
   let phrase = normalized;
 
@@ -768,21 +699,16 @@ function toFormalPastClause(group: ParsedBulletGroup): string {
     }
   }
 
-  // Smooth compound present verbs after "and" (e.g. "edited and print" -> "edited and printed")
   phrase = phrase.replace(
     /\band\s+(print|scan|send|check|update|create|edit|clean|fix|upload|organize|prepare|write|give|share|post)\b/gi,
     (_m, v: string) => `and ${VERB_TO_PAST[v.toLowerCase()] || v}`
   );
 
-  // Clean casual "some files" / "some documents" -> "office files" / "office documents"
   phrase = phrase.replace(/\bsome\s+(files|documents|papers)\b/gi, 'office $1');
 
   return metricNote ? `${phrase}, successfully recording ${metricNote}` : phrase;
 }
 
-/**
- * Final sentence-case & punctuation polish pass for any generated paragraph.
- */
 function polishFinalParagraph(paragraph: string): string {
   let result = paragraph
     .replace(/\s+/g, ' ')
@@ -792,7 +718,6 @@ function polishFinalParagraph(paragraph: string): string {
     .replace(/\b(the|a|an|and|to|in|for|of)\s+\1\b/gi, '$1')
     .trim();
 
-  // Capitalize start of paragraph and start of every sentence after ". "
   result = result.replace(/(^|[.!?]\s+)([a-z])/g, (_m, prefix: string, ch: string) => {
     return `${prefix}${ch.toUpperCase()}`;
   });
@@ -819,15 +744,10 @@ const SECOND_SENTENCE_TRANSITIONS = [
   'Additionally, I',
 ];
 
-/**
- * Convert short bullet-point tasks into a formal, cohesive past-tense narrative paragraph
- * suitable for an academic internship weekly report.
- */
 export function convertBulletsToParagraph(rawText: string, seedIndex = 0): string {
   const trimmed = rawText.trim();
   if (!trimmed) return '';
 
-  // Avoid re-wrapping if it already looks like a single polished paragraph with no bullet markers
   const hasBulletMarkers = /(?:^|\n)\s*(?:•|-|\*|☐|☑|\[[xX\s]?\])\s*/.test(trimmed);
   const lineCount = trimmed.split('\n').filter((l) => l.trim().length > 0).length;
   if (!hasBulletMarkers && lineCount === 1 && trimmed.length > 90 && trimmed.endsWith('.')) {
@@ -837,7 +757,6 @@ export function convertBulletsToParagraph(rawText: string, seedIndex = 0): strin
   const groups = parseBulletText(trimmed);
   if (groups.length === 0) return trimmed;
 
-  // Deduplicate identical polished clauses on the same day
   const clauses: string[] = [];
   const seen = new Set<string>();
   groups.forEach((g) => {
@@ -862,7 +781,6 @@ export function convertBulletsToParagraph(rawText: string, seedIndex = 0): strin
     return polishFinalParagraph(`${lead} ${clauses[0]}${connector} ${clauses[1]}.`);
   }
 
-  // 3 or more tasks: split gracefully into two cohesive formal past-tense sentences
   const firstConnector = clauses[0].includes(',') ? ', and' : ' and';
   const firstTwo = `${lead} ${clauses[0]}${firstConnector} ${clauses[1]}.`;
   const remaining = clauses.slice(2);
@@ -872,11 +790,6 @@ export function convertBulletsToParagraph(rawText: string, seedIndex = 0): strin
   return polishFinalParagraph(`${firstTwo} ${secondSentence}`);
 }
 
-/**
- * Combine an entire week's logged tasks for an intern into ONE cohesive, formal
- * past-tense narrative paragraph summarizing weekly totals (listings & inquiries),
- * general posting/Drive/communication duties, meetings attended, and other deliverables.
- */
 export function generateWholeWeekSummary(
   weekTasks: TaskRecord[],
   periodLabel: string
@@ -985,7 +898,6 @@ export function generateWholeWeekSummary(
     }
   });
 
-  // Build weekly metric summary phrase
   const metricParts: string[] = [];
   if (totalListings > 0) {
     metricParts.push(`${totalListings} property listing${totalListings === 1 ? '' : 's'}`);
@@ -996,7 +908,6 @@ export function generateWholeWeekSummary(
   const metricPhrase =
     metricParts.length > 0 ? `, successfully recording a total of ${joinNaturalList(metricParts)}` : '';
 
-  // Core weekly duties (Sentence 1 — formal past tense)
   const coreClauses: string[] = [];
   if (hasListingSearch || metricParts.length > 0) {
     coreClauses.push(
@@ -1014,7 +925,6 @@ export function generateWholeWeekSummary(
     );
   }
 
-  // Secondary weekly accomplishments (Sentence 2 — formal past tense)
   const secondaryClauses: string[] = [];
   if (hasClientComm) {
     const platSuffix = commPlatform ? ` via ${commPlatform}` : '';

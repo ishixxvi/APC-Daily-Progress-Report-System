@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
-import { 
-  Search, 
-  Plus, 
-  CheckCircle2, 
-  Clock, 
-  AlertCircle, 
-  Trash2, 
-  UserPlus, 
-  Edit2, 
-  Check, 
-  X, 
+import {
+  Search,
+  Plus,
+  CheckCircle2,
+  Clock,
+  AlertCircle,
+  Trash2,
+  UserPlus,
+  Edit2,
+  Check,
+  X,
   CornerDownLeft,
   Building,
   MessageSquare,
@@ -54,11 +54,9 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
   const [statusFilter, setStatusFilter] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Quick task input state by memberId
   const [quickInputs, setQuickInputs] = useState<Record<string, string>>({});
   const [quickCategories, setQuickCategories] = useState<Record<string, TaskCategory>>({});
 
-  // Editing state for task titles & bullets: { taskId, field, index?, value }
   const [editingTitleId, setEditingTitleId] = useState<string | null>(null);
   const [editingTitleValue, setEditingTitleValue] = useState<string>('');
 
@@ -83,7 +81,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
     'General Task',
   ];
 
-  // Handle Quick Add Submit
   const handleQuickAddSubmit = (memberId: string, e: React.FormEvent) => {
     e.preventDefault();
     const text = (quickInputs[memberId] || '').trim();
@@ -93,7 +90,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
     setQuickInputs((prev) => ({ ...prev, [memberId]: '' }));
   };
 
-  // Filter tasks
   const filteredTasks = tasks.filter((t) => {
     const member = members.find((m) => m.id === t.memberId);
     if (!member) return false;
@@ -113,7 +109,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
     return true;
   });
 
-  // Group by member
   const membersWithTasks = members
     .filter((m) => selectedDept === 'All' || m.department === selectedDept)
     .map((member) => {
@@ -124,9 +119,7 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Control Strip & Filters */}
       <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        {/* Search */}
         <div className="relative w-full md:w-72">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -138,9 +131,7 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
           />
         </div>
 
-        {/* Filter Controls */}
         <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
-          {/* Department Filter Tabs */}
           <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto">
             {departments.map((dept) => (
               <button
@@ -157,7 +148,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
             ))}
           </div>
 
-          {/* Status Filter Dropdown */}
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
@@ -170,7 +160,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
             ))}
           </select>
 
-          {/* Add Intern / Associate Button (Free-form, no limit) */}
           <button
             onClick={onOpenAddMember}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
@@ -180,7 +169,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
             <span>+ Add Intern / Staff</span>
           </button>
 
-          {/* New Task Button */}
           <button
             onClick={onOpenTaskModal}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg shadow-xs transition-colors whitespace-nowrap shrink-0"
@@ -191,7 +179,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
         </div>
       </div>
 
-      {/* Task Summary Badges & Quick Tip */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-500 px-1 gap-2">
         <div className="flex items-center gap-2">
           <span>
@@ -210,7 +197,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
         </div>
       </div>
 
-      {/* Member Cards */}
       {membersWithTasks.length > 0 ? (
         <div className="space-y-5">
           {membersWithTasks.map(({ member, tasks: mTasks }) => {
@@ -221,7 +207,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
                 key={member.id}
                 className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs hover:border-slate-300 transition-colors"
               >
-                {/* Member Header */}
                 <div className="p-4 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className={`w-8 h-8 rounded-full ${member.avatarColor} text-white flex items-center justify-center font-bold text-xs shadow-xs`}>
@@ -264,7 +249,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
                   </div>
                 </div>
 
-                {/* Tasks for this Member */}
                 {mTasks.length > 0 ? (
                   <div className="divide-y divide-slate-100">
                     {mTasks.map((task) => (
@@ -273,7 +257,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
                         className="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3 hover:bg-slate-50/50 transition-colors group"
                       >
                         <div className="flex-1 space-y-2">
-                          {/* Title with Inline Editing */}
                           <div className="flex items-center gap-2 flex-wrap">
                             {editingTitleId === task.id ? (
                               <div className="flex items-center gap-1.5 flex-1 min-w-[240px]">
@@ -312,7 +295,7 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
                               </div>
                             ) : (
                               <div className="flex items-center gap-1.5">
-                                <span 
+                                <span
                                   onClick={() => {
                                     setEditingTitleId(task.id);
                                     setEditingTitleValue(task.title);
@@ -348,9 +331,7 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
                             )}
                           </div>
 
-                          {/* Quick Interactive Counters Steppers */}
                           <div className="flex items-center gap-3 text-xs font-mono flex-wrap">
-                            {/* Listings Stepper */}
                             <div className="inline-flex items-center gap-1 bg-amber-50 border border-amber-200/70 rounded-md px-1.5 py-0.5">
                               <span className="text-amber-800 font-semibold mr-1">
                                 {task.listingsCount ?? 0} listings
@@ -371,7 +352,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
                               </button>
                             </div>
 
-                            {/* Inquiries Stepper */}
                             <div className="inline-flex items-center gap-1 bg-blue-50 border border-blue-200/70 rounded-md px-1.5 py-0.5">
                               <span className="text-blue-800 font-semibold mr-1">
                                 {task.inquiriesCount ?? 0} inquiries
@@ -393,7 +373,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
                             </div>
                           </div>
 
-                          {/* Details / Bullets List with In-Place Editing */}
                           <div className="space-y-1 pl-3 text-xs text-slate-600">
                             {task.details && task.details.map((d, dIdx) => (
                               <div key={dIdx} className="flex items-center gap-2 group/bullet">
@@ -445,7 +424,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
                               </div>
                             ))}
 
-                            {/* Quick Add Bullet Input */}
                             <div className="pt-1 flex items-center gap-1.5 max-w-md">
                               <input
                                 type="text"
@@ -481,7 +459,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
                           </div>
                         </div>
 
-                        {/* Status Switcher & Delete */}
                         <div className="flex items-center gap-2 shrink-0 self-end sm:self-start mt-2 sm:mt-0">
                           <div className="flex items-center gap-1 p-0.5 bg-slate-100 rounded-md">
                             {(['Completed', 'In progress', 'Blocked'] as TaskStatus[]).map((st) => (
@@ -520,7 +497,6 @@ export const TasksListView: React.FC<TasksListViewProps> = ({
                   </div>
                 )}
 
-                {/* Inline Fast Task Creator for this Member */}
                 <form
                   onSubmit={(e) => handleQuickAddSubmit(member.id, e)}
                   className="p-3 bg-slate-50/50 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
