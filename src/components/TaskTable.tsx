@@ -70,7 +70,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
   handleUpdateStatus,
   handleDeleteTask,
   handleRemovePersonFromDay,
-  hasPersonLoggedWork,
   handleUpdatePersonName,
   handleAddTaskForPerson,
   newTaskInputs,
@@ -80,7 +79,13 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
   // Inline checklist item being edited: `${taskId}::${index}`
   const [editingItemKey, setEditingItemKey] = useState<string | null>(null);
   const [editingItemText, setEditingItemText] = useState<string>('');
-  const [confirmRemoveGroupKey, setConfirmRemoveGroupKey] = useState<string | null>(null);
+  const [pendingRemoveGroup, setPendingRemoveGroup] = useState<{
+    person: string;
+    year: number;
+    month: number;
+    day: number;
+  } | null>(null);
+  const cancelRemoveBtnRef = useRef<HTMLButtonElement | null>(null);
   const itemInputRef = useRef<HTMLInputElement | null>(null);
   const addTextareaRefs = useRef<Record<string, HTMLTextAreaElement | null>>({});
 
@@ -89,6 +94,31 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
       itemInputRef.current.focus();
     }
   }, [editingItemKey]);
+
+  // Lock background page scrolling and bind Escape / auto-focus Cancel while Remove Intern modal is open
+  useEffect(() => {
+    if (!pendingRemoveGroup) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    cancelRemoveBtnRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setPendingRemoveGroup(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [pendingRemoveGroup]);
 
   // Auto-resize helper for clean Google Docs-style textareas
   const autoResize = (el: HTMLTextAreaElement | null) => {
@@ -249,61 +279,22 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                       title="Click to rename intern"
                     />
 
-                    {confirmRemoveGroupKey === group.groupKey ? (
-                      <div className="flex items-center gap-1.5 bg-rose-950/60 border border-rose-500/40 rounded-lg px-2 py-1 text-[10px] shrink-0">
-                        <span className="font-semibold text-rose-300">Remove?</span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            handleRemovePersonFromDay(
-                              group.person,
-                              group.year,
-                              group.month,
-                              group.day
-                            );
-                            setConfirmRemoveGroupKey(null);
-                          }}
-                          className="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-700 text-white font-bold cursor-pointer"
-                        >
-                          Yes
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmRemoveGroupKey(null)}
-                          className="px-1.5 py-0.5 rounded bg-[#1B1C20] hover:bg-[#25262C] text-zinc-200 border border-[#2A2B30] font-semibold cursor-pointer"
-                        >
-                          No
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (
-                            hasPersonLoggedWork(
-                              group.person,
-                              group.year,
-                              group.month,
-                              group.day
-                            )
-                          ) {
-                            setConfirmRemoveGroupKey(group.groupKey);
-                          } else {
-                            handleRemovePersonFromDay(
-                              group.person,
-                              group.year,
-                              group.month,
-                              group.day
-                            );
-                          }
-                        }}
-                        className="p-1.5 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-950/50 transition-colors cursor-pointer shrink-0"
-                        title={`Remove ${group.person} from this day's list`}
-                        aria-label={`Remove ${group.person} from this day's list`}
-                      >
-                        <X className="w-3.5 h-3.5" />
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPendingRemoveGroup({
+                          person: group.person,
+                          year: group.year,
+                          month: group.month,
+                          day: group.day,
+                        })
+                      }
+                      className="p-1.5 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-950/50 transition-colors cursor-pointer shrink-0"
+                      title={`Remove ${group.person} from this day's list`}
+                      aria-label={`Remove ${group.person} from this day's list`}
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
                   </div>
 
                   {/* Intern Task Cards List */}
@@ -772,35 +763,22 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                               rowSpan={totalGroupRows}
                               className="relative group/person py-3.5 pl-3.5 pr-2.5 font-bold text-zinc-100 shadow-[inset_4px_0_0_#E5B85C] border-r border-r-[#383A44] border-b-2 border-b-[#E5B85C]/65 bg-[#18191D] align-middle text-center select-none w-36 min-w-[134px]"
                             >
-                              {confirmRemoveGroupKey !== group.groupKey && (
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    if (
-                                      hasPersonLoggedWork(
-                                        group.person,
-                                        group.year,
-                                        group.month,
-                                        group.day
-                                      )
-                                    ) {
-                                      setConfirmRemoveGroupKey(group.groupKey);
-                                    } else {
-                                      handleRemovePersonFromDay(
-                                        group.person,
-                                        group.year,
-                                        group.month,
-                                        group.day
-                                      );
-                                    }
-                                  }}
-                                  className="absolute top-1.5 right-1.5 p-0.5 rounded-md text-zinc-500 opacity-45 group-hover/person:opacity-100 focus:opacity-100 hover:text-rose-400 hover:bg-rose-950/50 transition-all cursor-pointer"
-                                  title={`Remove ${group.person} from this day's list`}
-                                  aria-label={`Remove ${group.person} from this day's list`}
-                                >
-                                  <X className="w-3.5 h-3.5" />
-                                </button>
-                              )}
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setPendingRemoveGroup({
+                                    person: group.person,
+                                    year: group.year,
+                                    month: group.month,
+                                    day: group.day,
+                                  })
+                                }
+                                className="absolute top-1.5 right-1.5 p-0.5 rounded-md text-zinc-500 opacity-45 group-hover/person:opacity-100 focus:opacity-100 hover:text-rose-400 hover:bg-rose-950/50 transition-all cursor-pointer"
+                                title={`Remove ${group.person} from this day's list`}
+                                aria-label={`Remove ${group.person} from this day's list`}
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
 
                               <input
                                 type="text"
@@ -811,38 +789,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                                 className="font-sans font-bold text-xs uppercase tracking-wider text-zinc-100 bg-transparent hover:bg-[#232429] focus:bg-[#141416] focus:outline-hidden focus:ring-1 focus:ring-[#E5B85C] rounded-lg px-1.5 py-1 w-full text-center cursor-pointer transition-colors"
                                 title="Click to rename intern"
                               />
-
-                              {confirmRemoveGroupKey === group.groupKey && (
-                                <div className="mt-1.5 flex flex-col items-center gap-1 bg-rose-950/60 border border-rose-500/40 rounded-lg px-2 py-1.5 text-[10px]">
-                                  <span className="font-semibold text-rose-300 leading-tight">
-                                    Remove from day?
-                                  </span>
-                                  <div className="flex items-center gap-1">
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        handleRemovePersonFromDay(
-                                          group.person,
-                                          group.year,
-                                          group.month,
-                                          group.day
-                                        );
-                                        setConfirmRemoveGroupKey(null);
-                                      }}
-                                      className="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-700 text-white font-bold cursor-pointer transition-colors"
-                                    >
-                                      Remove
-                                    </button>
-                                    <button
-                                      type="button"
-                                      onClick={() => setConfirmRemoveGroupKey(null)}
-                                      className="px-1.5 py-0.5 rounded bg-[#1B1C20] hover:bg-[#25262C] text-zinc-200 border border-[#2A2B30] font-semibold cursor-pointer transition-colors"
-                                    >
-                                      Cancel
-                                    </button>
-                                  </div>
-                                </div>
-                              )}
                             </td>
                           )}
 
@@ -1236,6 +1182,64 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
           </span>
         </div>
       </div>
+
+      {/* Centered Confirmation Modal Before Removing an Intern from the Day's List */}
+      {pendingRemoveGroup && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm overscroll-contain flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setPendingRemoveGroup(null);
+          }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="remove-intern-modal-title"
+        >
+          <div className="rounded-[18px] border border-[#E5B85C]/55 bg-[#1B1C20] p-[3px] shadow-[0_24px_64px_rgba(0,0,0,0.75)] max-w-md w-full text-zinc-100">
+            <div className="bg-[#141416] rounded-[14px] border border-[#32343E] overflow-hidden">
+              <div className="h-[3px] w-full bg-gradient-to-r from-[#8A640D] via-[#E5B85C] to-[#8A640D]" />
+              <div className="p-4 sm:p-5 space-y-3 text-xs">
+                <div
+                  id="remove-intern-modal-title"
+                  className="font-display font-bold text-sm sm:text-base text-white"
+                >
+                  Remove Intern?
+                </div>
+                <p className="text-zinc-300 leading-relaxed">
+                  Are you sure you want to remove{' '}
+                  <strong className="text-[#E5B85C]">{pendingRemoveGroup.person}</strong> from the
+                  list? All tasks will be deleted.
+                </p>
+                <div className="pt-2 flex items-center justify-end gap-2">
+                  <button
+                    ref={cancelRemoveBtnRef}
+                    type="button"
+                    autoFocus
+                    onClick={() => setPendingRemoveGroup(null)}
+                    className="px-4 py-1.5 rounded-lg bg-[#1B1C20] hover:bg-[#25262C] text-zinc-200 border border-[#383A44] focus:outline-hidden focus:ring-2 focus:ring-[#E5B85C]/50 font-semibold cursor-pointer transition-colors"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleRemovePersonFromDay(
+                        pendingRemoveGroup.person,
+                        pendingRemoveGroup.year,
+                        pendingRemoveGroup.month,
+                        pendingRemoveGroup.day
+                      );
+                      setPendingRemoveGroup(null);
+                    }}
+                    className="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold cursor-pointer transition-colors shadow-xs"
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 });
