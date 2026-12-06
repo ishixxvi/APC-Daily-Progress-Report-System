@@ -5,7 +5,6 @@ import {
   Clock,
   Square,
   Plus,
-  Trash2,
   X,
 } from 'lucide-react';
 import { TaskRecord, TaskStatus } from '../types';
@@ -40,7 +39,6 @@ interface TaskTableProps {
   handleAdjustCount: (taskId: string, field: 'listingsCount' | 'inquiriesCount', delta: number) => void;
   handleSetCount: (taskId: string, field: 'listingsCount' | 'inquiriesCount', val: number) => void;
   handleUpdateStatus: (taskId: string, status: TaskStatus) => void;
-  handleDeleteTask: (taskId: string) => void;
   handleRemovePersonFromDay: (personName: string, year: number, month: number, day: number) => void;
   hasPersonLoggedWork: (personName: string, year: number, month: number, day: number) => boolean;
   handleUpdatePersonName: (oldName: string, newName: string, day: number) => void;
@@ -68,7 +66,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
   handleAdjustCount,
   handleSetCount,
   handleUpdateStatus,
-  handleDeleteTask,
   handleRemovePersonFromDay,
   handleUpdatePersonName,
   handleAddTaskForPerson,
@@ -294,10 +291,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                         hasDetails ||
                         t.task.toLowerCase().includes('post') ||
                         t.task.toLowerCase().includes('drive');
-                      const lowerTask = t.task.toLowerCase();
-                      const isDefaultListingTask =
-                        /\blook(?:ing)?\s+for\b/.test(lowerTask) &&
-                        (lowerTask.includes('listing') || lowerTask.includes('inquir'));
 
                       return (
                         <div key={`m-${t.id}`} className="px-3.5 py-3 space-y-2.5 text-xs">
@@ -562,17 +555,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                                   Completed
                                 </option>
                               </select>
-
-                              {!isDefaultListingTask && (
-                                <button
-                                  type="button"
-                                  onClick={() => handleDeleteTask(t.id)}
-                                  className="p-1.5 text-zinc-500 hover:text-rose-400 hover:bg-rose-950/50 rounded-lg transition-colors cursor-pointer"
-                                  title="Delete task"
-                                >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                </button>
-                              )}
                             </div>
                           </div>
                         </div>
@@ -673,11 +655,8 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
               <th className="py-3.5 px-2 text-center align-middle w-24 border-r border-[#383A44]">
                 Inquiries
               </th>
-              <th className="py-3.5 px-3 text-center align-middle w-32 border-r border-[#383A44]">
+              <th className="py-3.5 px-3 text-center align-middle w-32">
                 Status
-              </th>
-              <th className="py-3.5 px-2 text-center align-middle w-11">
-                Del
               </th>
             </tr>
           </thead>
@@ -699,7 +678,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                     {showDayDivider && (
                       <tr className="bg-[#1B1C20]">
                         <td
-                          colSpan={7}
+                          colSpan={6}
                           className="py-2 px-4 text-[11px] font-tech font-bold text-[#E5B85C] border-y border-[#E5B85C]/65 shadow-[inset_4px_0_0_#E5B85C] uppercase tracking-wider"
                         >
                           {MONTH_NAMES[group.month - 1]} {group.day}, {group.year}
@@ -730,10 +709,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                         hasDetails ||
                         t.task.toLowerCase().includes('post') ||
                         t.task.toLowerCase().includes('drive');
-                      const lowerTask = t.task.toLowerCase();
-                      const isDefaultListingTask =
-                        /\blook(?:ing)?\s+for\b/.test(lowerTask) &&
-                        (lowerTask.includes('listing') || lowerTask.includes('inquir'));
 
                       return (
                         <tr
@@ -1011,7 +986,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                             ></td>
                           ) : null}
 
-                          <td className="py-2.5 px-2 text-center whitespace-nowrap w-32 border-r border-[#383A44] align-middle font-sans">
+                          <td className="py-2.5 px-2 text-center whitespace-nowrap w-32 align-middle font-sans">
                             <select
                               value={t.status || 'In progress'}
                               onChange={(e) => handleUpdateStatus(t.id, e.target.value as TaskStatus)}
@@ -1027,18 +1002,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                               <option value="Blocked" className="bg-[#141416] text-zinc-100">Blocked</option>
                               <option value="Completed" className="bg-[#141416] text-zinc-100">Completed</option>
                             </select>
-                          </td>
-
-                          <td className="py-2.5 px-2 text-center whitespace-nowrap w-11 align-middle">
-                            {!isDefaultListingTask && (
-                              <button
-                                onClick={() => handleDeleteTask(t.id)}
-                                className="p-1 text-zinc-500 hover:text-rose-400 hover:bg-rose-950/50 rounded-lg transition-colors cursor-pointer"
-                                title="Delete task"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
-                            )}
                           </td>
                         </tr>
                       );
@@ -1110,7 +1073,6 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
                         isListingRow(group.tasks[group.tasks.length - 1], group)) && (
                         <td colSpan={2} className="border-r border-[#383A44]"></td>
                       )}
-                      <td className="border-r border-[#383A44]"></td>
                       <td></td>
                     </tr>
                   </React.Fragment>
@@ -1118,7 +1080,7 @@ export const TaskTable: React.FC<TaskTableProps> = React.memo(({
               })
             ) : (
               <tr>
-                <td colSpan={7} className="py-12 text-center text-zinc-400">
+                <td colSpan={6} className="py-12 text-center text-zinc-400">
                   <div className="max-w-md mx-auto space-y-1">
                     <p className="font-display font-semibold text-zinc-200 text-xs">
                       No interns logged for {MONTH_NAMES[selectedMonth - 1]} {selectedDay !== 'all' ? `Day ${selectedDay}, ` : ''}{selectedYear}.

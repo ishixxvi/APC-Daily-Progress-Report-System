@@ -39,7 +39,6 @@ import dailyLogo from '../daily.png';
 import {
   batchDeleteTaskRows,
   batchUpsertTaskRows,
-  deleteTaskRow,
   getAvailableTaskYears,
   incrementTaskCountAtomic,
   loadInternDirectory,
@@ -1003,11 +1002,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
         return { ...t, status };
       })
     );
-  }, []);
-
-  const handleDeleteTask = useCallback((taskId: string) => {
-    deleteTaskRow(taskId, 150);
-    setTasks((prev) => prev.filter((t) => t.id !== taskId));
   }, []);
 
   const hasPersonLoggedWork = useCallback(
@@ -2203,7 +2197,6 @@ export function DailyProgressApp({ className = '' }: DailyProgressAppProps = {})
               handleAdjustCount={handleAdjustCount}
               handleSetCount={handleSetCount}
               handleUpdateStatus={handleUpdateStatus}
-              handleDeleteTask={handleDeleteTask}
               handleRemovePersonFromDay={handleRemovePersonFromDay}
               hasPersonLoggedWork={hasPersonLoggedWork}
               handleUpdatePersonName={handleUpdatePersonName}
